@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0f141e" />
   <link rel="icon" type="image/png" href="/icon-192.png?v=2" /><link rel="icon" type="image/png" href="/icon-192.png?v=2" /><link rel="manifest" href="manifest.json" />
   <title>Cozy Vibe Sounds • Relax & Sono</title>
@@ -116,6 +116,10 @@
     .mini-preset-chip.active { background: rgba(56,189,248,0.32); border-color: #38bdf8; transform: scale(1.06); }
     .share-float-btn { position: fixed; z-index: 10; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(15, 20, 30, 0.55); backdrop-filter: blur(10px); color: rgba(248, 250, 252, 0.88); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; padding: 0; }
     .share-float-btn:hover { background: rgba(255, 255, 255, 0.2); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+    html, body { width: 100%; max-width: 100vw; height: 100dvh; overflow: hidden !important; overscroll-behavior: none; touch-action: manipulation; }
+    .player-card { max-width: calc(100vw - 24px) !important; box-sizing: border-box; }
+    .status { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mini-bar { max-width: calc(100vw - 115px) !important; box-sizing: border-box; }
   </style>
 </head>
 <body>
@@ -273,13 +277,24 @@
       const list = isNight ? autoTracks.wallpapersNight : autoTracks.wallpapersDay;
       return (list && list.length) ? list : (autoTracks.wallpapers || []);
     }
+    let activeWallLoader = null;
     function setWallpaper(idx) {
       const walls = getActiveWallpapers();
       if (!walls.length) return;
       wallIdx = ((idx % walls.length) + walls.length) % walls.length;
-      const img = new Image();
-      img.onload = () => { document.body.style.backgroundImage = `url('${walls[wallIdx]}')`; updateMediaSession(); const nextImg = new Image(); nextImg.src = walls[(wallIdx + 1) % walls.length]; };
-      img.src = walls[wallIdx];
+      const targetUrl = walls[wallIdx];
+      if (activeWallLoader) { activeWallLoader.onload = null; activeWallLoader.onerror = null; activeWallLoader.src = ""; }
+      const loader = new Image();
+      activeWallLoader = loader;
+      loader.onload = () => {
+        if (activeWallLoader !== loader) return;
+        document.body.style.backgroundImage = `url("${targetUrl}")`;
+        activeWallLoader = null;
+      };
+      loader.onerror = () => {
+        if (activeWallLoader === loader) activeWallLoader = null;
+      };
+      loader.src = targetUrl;
     }
     function nextWallpaper() { setWallpaper(wallIdx + 1); clearInterval(wallTimer); wallTimer = setInterval(nextWallpaper, 60000); }
     function prevWallpaper() { setWallpaper(wallIdx - 1); clearInterval(wallTimer); wallTimer = setInterval(nextWallpaper, 60000); }
