@@ -750,6 +750,45 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     setInterval(autoBalanceAudio, 250);
     musicAudio.addEventListener('play', autoBalanceAudio);
     musicAudio.addEventListener('pause', autoBalanceAudio);
+    function closeAnyModal() {
+      const openM = document.querySelector('.track-modal.open');
+      if (openM) { openM.classList.remove('open'); return true; }
+      return false;
+    }
+
+    let _fromPop = false;
+    const _obsMenu = new MutationObserver(() => {
+      const isMenuOpen = !card.classList.contains('minimized');
+      if (isMenuOpen && !history.state?.menuOpen) {
+        history.pushState({ menuOpen: true }, '');
+      } else if (!isMenuOpen && history.state?.menuOpen && !_fromPop) {
+        history.back();
+      }
+      _fromPop = false;
+    });
+    _obsMenu.observe(card, { attributes: true, attributeFilter: ['class'] });
+
+    window.addEventListener('popstate', () => {
+      if (closeAnyModal()) {
+        history.pushState({ menuOpen: true }, '');
+        return;
+      }
+      if (!card.classList.contains('minimized')) {
+        _fromPop = true;
+        if (typeof minimizeBtn !== 'undefined') minimizeBtn.click();
+        else { card.classList.add('minimized'); miniBar.classList.add('visible'); restoreMenuBtn.classList.add('visible'); }
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (closeAnyModal()) return;
+        if (!card.classList.contains('minimized')) {
+          if (typeof minimizeBtn !== 'undefined') minimizeBtn.click();
+          else { card.classList.add('minimized'); miniBar.classList.add('visible'); restoreMenuBtn.classList.add('visible'); }
+        }
+      }
+    });
     resetHideTimer();
   </script>
 </body>
