@@ -284,7 +284,7 @@
     function nextWallpaper() { setWallpaper(wallIdx + 1); clearInterval(wallTimer); wallTimer = setInterval(nextWallpaper, 60000); }
     function prevWallpaper() { setWallpaper(wallIdx - 1); clearInterval(wallTimer); wallTimer = setInterval(nextWallpaper, 60000); }
     function pickRandomWallpaper() { const w = getActiveWallpapers(); setWallpaper(w.length > 1 ? Math.floor(Math.random() * w.length) : 0); }
-    if (!savedPrefs.candleMode && !new URLSearchParams(location.search).has('w')) pickRandomWallpaper();
+    const _initW = new URLSearchParams(location.search).get('w'); if (!savedPrefs.candleMode && _initW === null) pickRandomWallpaper();
     wallTimer = setInterval(nextWallpaper, 60000);
     let clickTimer = null;
 const tapInd = document.createElement('div');
@@ -510,7 +510,16 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     const hr = new Date().getHours();
     const autoNight = (hr >= 18 || hr < 6);
     const startNight = qp.has('night') ? qp.get('night') === '1' : (savedPrefs.candleMode ?? autoNight);
-    if (startNight) setTimeout(() => setCandleMode(true), 100);
+    const sharedW = qp.has('w') ? parseInt(qp.get('w'), 10) : null;
+
+    if (startNight) {
+      setTimeout(() => {
+        setCandleMode(true);
+        if (sharedW !== null && !isNaN(sharedW)) { setWallpaper(sharedW); clearInterval(wallTimer); wallTimer = setInterval(nextWallpaper, 60000); }
+      }, 120);
+    } else if (sharedW !== null && !isNaN(sharedW)) {
+      setTimeout(() => { setWallpaper(sharedW); clearInterval(wallTimer); wallTimer = setInterval(nextWallpaper, 60000); }, 120);
+    }
     candleBtn.onclick = () => setCandleMode(!document.body.classList.contains('candle-mode'));
 
     const initT = getTracks();
@@ -521,12 +530,7 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
       trackIdx = Math.floor(Math.random() * initT.length);
     }
 
-    const isSharedLink = qp.has('t') || qp.has('mix') || qp.has('w');
-    if (qp.has('w')) {
-      const wi = parseInt(qp.get('w'), 10);
-      if (!isNaN(wi) && wi >= 0) setTimeout(() => { setWallpaper(wi); clearInterval(wallTimer); wallTimer = setInterval(nextWallpaper, 60000); }, 250);
-    }
-    if (isSharedLink) {
+    if (qp.has('t') || qp.has('mix') || qp.has('w')) {
       const map = {};
       if (qp.has('mix')) {
         qp.get('mix').split(',').forEach(p => { const [k, v] = p.split(':'); if (k && v) map[k] = parseFloat(v); });
@@ -537,15 +541,14 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
           setPlayingState(true);
           statusMsg.textContent = 'Tocando: ' + cleanName(musicAudio.src);
         }).catch(() => {
-          statusMsg.textContent = '✨ Toque em qualquer lugar da tela para iniciar';
+          statusMsg.textContent = '✨ Toque na tela para iniciar a cena';
           const unlock = () => {
             if (!isPlaying) togglePlay();
             ambAudios.forEach(x => { if (x.active && !ambGlobalMuted) x.audio.play().catch(() => {}); });
-            window.removeEventListener('pointerdown', unlock);
           };
           window.addEventListener('pointerdown', unlock, { once: true });
         });
-      }, 220);
+      }, 260);
     }
 
     const shareBtnEl = document.getElementById('shareSceneBtn');
@@ -561,7 +564,9 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     }
     alignShareBtn();
     window.addEventListener('resize', alignShareBtn);
-    shareBtnEl.onclick = async () => {
+
+    shareBtnEl.onclick = async (e) => {
+      e.stopPropagation();
       const u = new URL(location.origin + location.pathname);
       u.searchParams.set('t', trackIdx);
       u.searchParams.set('w', wallIdx);
@@ -569,47 +574,49 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
       const activeMix = ambAudios.filter(x => x.active && x.baseVol > 0).map(x => `${x.id}:${x.baseVol.toFixed(2)}`);
       if (activeMix.length) u.searchParams.set('mix', activeMix.join(','));
       const shareUrl = u.toString();
+
+      // Copia o link imediatamente enquanto o clique do usuario esta ativo
+      try { await navigator.clipboard.writeText(shareUrl); } catch (err) {}
+
       const tracks = getTracks();
       const songTitle = tracks[trackIdx] ? cleanName(tracks[trackIdx]) : 'Cozy Vibe Sounds';
       const ambNames = ambiences.filter(a => ambAudios.find(x => x.id === a.id && x.active)).map(a => a.name).join('  •  ') || 'Lofi & Relax';
+      const msgText = `Ouça essa vibe no Cozy Vibe Sounds: ${songTitle}\n${shareUrl}`;
 
-      const cvs = document.createElement('canvas'); cvs.width = 720; cvs.height = 960;
-      const ctx = cvs.getContext('2d');
-      const grd = ctx.createLinearGradient(0, 0, 720, 960);
-      grd.addColorStop(0, '#0f172a'); grd.addColorStop(1, '#1e1b4b');
-      ctx.fillStyle = grd; ctx.fillRect(0, 0, 720, 960);
-      try {
-        const walls = getActiveWallpapers();
-        if (walls[wallIdx]) {
-          const im = new Image(); im.crossOrigin = 'anonymous'; im.src = walls[wallIdx];
-          await new Promise((res, rej) => { im.onload = res; im.onerror = rej; setTimeout(rej, 1500); });
-          const sc = Math.max(720 / im.width, 960 / im.height);
-          ctx.drawImage(im, (720 - im.width * sc) / 2, (960 - im.height * sc) / 2, im.width * sc, im.height * sc);
-        }
-      } catch (e) {}
-      const ov = ctx.createLinearGradient(0, 380, 0, 960);
-      ov.addColorStop(0, 'rgba(9,13,22,0.1)'); ov.addColorStop(1, 'rgba(9,13,22,0.94)');
-      ctx.fillStyle = ov; ctx.fillRect(0, 0, 720, 960);
-      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 34px system-ui, sans-serif';
-      ctx.fillText('Cozy Vibe Sounds', 48, 760);
-      ctx.fillStyle = '#cbd5e1'; ctx.font = '24px system-ui, sans-serif';
-      ctx.fillText('🎵 ' + songTitle.slice(0, 42), 48, 815);
-      ctx.fillStyle = '#7dd3fc'; ctx.font = '22px system-ui, sans-serif';
-      ctx.fillText(ambNames.slice(0, 48), 48, 862);
-      ctx.fillStyle = 'rgba(248,250,252,0.55)'; ctx.font = '18px system-ui, sans-serif';
-      ctx.fillText(location.host, 48, 912);
-
-      const blob = await new Promise(res => cvs.toBlob(res, 'image/jpeg', 0.86));
-      const file = blob ? new File([blob], 'cozy-vibe.jpg', { type: 'image/jpeg' }) : null;
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      if (isMobile && navigator.share && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ title: 'Cozy Vibe Sounds', text: `Ouça essa vibe: ${songTitle}\n${shareUrl}`, files: [file] }); return; } catch (e) {}
+      if (isMobile && navigator.share) {
+        try {
+          const cvs = document.createElement('canvas'); cvs.width = 720; cvs.height = 960;
+          const ctx = cvs.getContext('2d');
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 720, 960);
+          const walls = getActiveWallpapers();
+          if (walls[wallIdx]) {
+            const im = new Image(); im.src = walls[wallIdx];
+            await new Promise((res) => { im.onload = res; im.onerror = res; setTimeout(res, 1200); });
+            if (im.naturalWidth) {
+              const sc = Math.max(720 / im.naturalWidth, 960 / im.naturalHeight);
+              ctx.drawImage(im, (720 - im.naturalWidth * sc) / 2, (960 - im.naturalHeight * sc) / 2, im.naturalWidth * sc, im.naturalHeight * sc);
+            }
+          }
+          const ov = ctx.createLinearGradient(0, 420, 0, 960);
+          ov.addColorStop(0, 'rgba(9,13,22,0.1)'); ov.addColorStop(1, 'rgba(9,13,22,0.95)');
+          ctx.fillStyle = ov; ctx.fillRect(0, 0, 720, 960);
+          ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 34px system-ui, sans-serif'; ctx.fillText('Cozy Vibe Sounds', 48, 760);
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '24px system-ui, sans-serif'; ctx.fillText('🎵 ' + songTitle.slice(0, 42), 48, 815);
+          ctx.fillStyle = '#7dd3fc'; ctx.font = '22px system-ui, sans-serif'; ctx.fillText(ambNames.slice(0, 48), 48, 862);
+          ctx.fillStyle = 'rgba(248,250,252,0.55)'; ctx.font = '18px system-ui, sans-serif'; ctx.fillText(location.host, 48, 912);
+          const blob = await new Promise(res => cvs.toBlob(res, 'image/jpeg', 0.85));
+          const file = blob ? new File([blob], 'cozy-vibe.jpg', { type: 'image/jpeg' }) : null;
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: 'Cozy Vibe Sounds', text: msgText, files: [file] });
+            return;
+          }
+        } catch (err) {}
       }
-      if (navigator.clipboard) await navigator.clipboard.writeText(shareUrl).catch(() => {});
-      if (blob) {
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cozy-vibe.jpg'; a.click();
-      }
-      statusMsg.textContent = '🔗 Link copiado e cartão salvo! Cole no WhatsApp.'; showTap('✅');
+
+      statusMsg.textContent = '🔗 Link copiado! Abrindo WhatsApp...';
+      showTap('✅');
+      window.open('https://whatsapp.com' + encodeURIComponent(msgText), '_blank', 'noopener');
     };
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js"); let deferredPrompt; const installBtn = document.getElementById("installAppBtn"); window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; installBtn.style.display = "inline-block"; }); installBtn.onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; installBtn.style.display = "none"; }; loadTrack(false);
