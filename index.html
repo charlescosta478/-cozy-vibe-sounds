@@ -601,11 +601,15 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
 
       const blob = await new Promise(res => cvs.toBlob(res, 'image/jpeg', 0.86));
       const file = blob ? new File([blob], 'cozy-vibe.jpg', { type: 'image/jpeg' }) : null;
-      if (navigator.share && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ title: 'Cozy Vibe Sounds', text: `Ouça essa vibe: ${songTitle}`, url: shareUrl, files: [file] }); return; } catch (e) {}
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isMobile && navigator.share && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ title: 'Cozy Vibe Sounds', text: `Ouça essa vibe: ${songTitle}\n${shareUrl}`, files: [file] }); return; } catch (e) {}
       }
       if (navigator.clipboard) await navigator.clipboard.writeText(shareUrl).catch(() => {});
-      statusMsg.textContent = '🔗 Link da cena copiado! Cole no WhatsApp para enviar.'; showTap('🔗');
+      if (blob) {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cozy-vibe.jpg'; a.click();
+      }
+      statusMsg.textContent = '🔗 Link copiado e cartão salvo! Cole no WhatsApp.'; showTap('✅');
     };
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js"); let deferredPrompt; const installBtn = document.getElementById("installAppBtn"); window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; installBtn.style.display = "inline-block"; }); installBtn.onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; installBtn.style.display = "none"; }; loadTrack(false);
