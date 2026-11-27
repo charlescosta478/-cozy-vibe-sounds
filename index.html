@@ -702,6 +702,10 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
       aCtx.shadowBlur = 0;
       requestAnimationFrame(drawAtmos);
     })();
+    musicAudio.addEventListener('play', () => document.body.classList.add('playing-state'));
+    musicAudio.addEventListener('playing', () => document.body.classList.add('playing-state'));
+    musicAudio.addEventListener('pause', () => document.body.classList.remove('playing-state'));
+    musicAudio.addEventListener('ended', () => document.body.classList.remove('playing-state'));
     resetHideTimer();
   </script>
 </body>
