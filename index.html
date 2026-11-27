@@ -732,6 +732,21 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
         requestAnimationFrame(drawWave);
       })();
     }
+    function autoBalanceAudio() {
+      const activeList = ambAudios.filter(x => x.active && !ambGlobalMuted && x.baseVol > 0);
+      const count = activeList.length;
+      if (!count) return;
+      const musicActive = !musicAudio.paused && !musicAudio.muted && musicAudio.volume > 0.05;
+      const duckFactor = musicActive ? 0.55 : 0.90;
+      const layerFactor = 1 / Math.sqrt(count);
+      activeList.forEach(x => {
+        const target = Math.min(1, Math.max(0, x.baseVol * masterVol * ambMasterVol * duckFactor * layerFactor));
+        x.audio.volume = target;
+      });
+    }
+    setInterval(autoBalanceAudio, 250);
+    musicAudio.addEventListener('play', autoBalanceAudio);
+    musicAudio.addEventListener('pause', autoBalanceAudio);
     resetHideTimer();
   </script>
 </body>
