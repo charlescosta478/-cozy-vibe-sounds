@@ -247,7 +247,7 @@
     <div class="track-modal" id="customMixModal"><div class="modal-header"><span>🎚️ Faça seu mix</span><button class="close-modal" id="closeCustomMixBtn">✕</button></div><div class="track-list" id="ambienceList"></div><button type="button" class="choose-track-btn" id="closeCustomMixBottomBtn" style="margin-top:10px;">Concluir</button></div>
   </div>
     <div class="center-stage" id="centerStage">
-    <div class="sound-waves" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <canvas id="waveCanvas" width="260" height="36" style="width:260px;height:36px;display:block;"></canvas>
     <span class="mini-title" id="miniTitle">Cozy Vibe Sounds</span>
   </div>
   <div class="mini-bar" id="miniBar"><div class="mini-presets" id="miniPresets" title="Arraste para ver mais mixes"><button type="button" class="mini-preset-chip" data-preset="chuva" title="Noite de Chuva">🌧️</button><button type="button" class="mini-preset-chip" data-preset="neve" title="Cabana na Neve">❄️</button><button type="button" class="mini-preset-chip" data-preset="floresta" title="Floresta Calma">🍃</button><button type="button" class="mini-preset-chip" data-preset="praia" title="Praia Serena">🌊</button><button type="button" class="mini-preset-chip" data-preset="acampamento" title="Acampamento">🔥</button><button type="button" class="mini-preset-chip" data-preset="tempestade" title="Tempestade">⛈️</button><button type="button" class="mini-preset-chip" data-preset="rio" title="Beira do Rio">🏞️</button><button type="button" class="mini-preset-chip" data-preset="amanhecer" title="Amanhecer">🐦</button><button type="button" class="mini-preset-chip" data-preset="lareira" title="Frio & Lareira">🌌</button></div><div class="mini-player-row"><button class="mini-ctrl" id="miniPrevBtn" title="Anterior">⏮</button><button class="mini-play" id="miniPlayBtn" title="Play / Pause">▶</button><button class="mini-ctrl" id="miniNextBtn" title="Próxima">⏭</button></div><div class="mini-wave"></div></div>
@@ -296,7 +296,7 @@
       const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
       return (h > 0 ? String(h).padStart(2,'0') + ':' : '') + String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
     }
-    function cleanName(src) { return decodeURIComponent(src.split('/').pop()).replace(/\.mp3$/i, ''); }
+    function cleanName(u) { try { return decodeURIComponent(u.split('/').pop()).replace(/\.mp3$/i,'').replace(/\./g,' ').replace(/\s+/g,' ').trim(); } catch(e) { return 'Cozy Vibe Sounds'; } }
 
     musicAudio.ontimeupdate = () => { if (!isSeeking && musicAudio.duration) { seekBar.value = (musicAudio.currentTime / musicAudio.duration) * 100; curTime.textContent = fmtTime(musicAudio.currentTime); } };
     musicAudio.onloadedmetadata = () => { durTime.textContent = fmtTime(musicAudio.duration); };
@@ -709,6 +709,27 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     musicAudio.addEventListener('playing', () => document.body.classList.add('playing-state'));
     musicAudio.addEventListener('pause', () => document.body.classList.remove('playing-state'));
     musicAudio.addEventListener('ended', () => document.body.classList.remove('playing-state'));
+    const wCvs = document.getElementById('waveCanvas'), wCtx = wCvs ? wCvs.getContext('2d') : null;
+    let wPhase = 0, wAmp = 0.08;
+    if (wCtx) {
+      (function drawWave() {
+        const W = wCvs.width, H = wCvs.height, mid = H / 2;
+        wCtx.clearRect(0, 0, W, H);
+        const pl = document.body.classList.contains('playing-state');
+        wAmp += ((pl ? 1 : 0.06) - wAmp) * 0.06;
+        wPhase += pl ? 0.075 : 0.015;
+        wCtx.beginPath();
+        for (let x = 0; x <= W; x++) {
+          const n = (x / W) * 2 - 1, env = Math.pow(Math.max(0, 1 - n * n), 2.2);
+          const y = mid + (Math.sin(x * 0.14 + wPhase) + Math.sin(x * 0.27 - wPhase * 1.35) * 0.55 + Math.sin(x * 0.06 + wPhase * 0.6) * 0.45) * 0.5 * (mid - 3) * env * wAmp;
+          x === 0 ? wCtx.moveTo(x, y) : wCtx.lineTo(x, y);
+        }
+        wCtx.strokeStyle = document.body.classList.contains('candle-mode') ? 'rgba(253,224,71,0.88)' : 'rgba(255,255,255,0.88)';
+        wCtx.lineWidth = 1.25; wCtx.lineCap = 'round'; wCtx.shadowBlur = 6; wCtx.shadowColor = 'rgba(0,0,0,0.65)';
+        wCtx.stroke(); wCtx.shadowBlur = 0;
+        requestAnimationFrame(drawWave);
+      })();
+    }
     resetHideTimer();
   </script>
 </body>
