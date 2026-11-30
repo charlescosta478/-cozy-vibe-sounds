@@ -850,5 +850,39 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     if (isUnified) document.body.classList.remove('hk-theme');
   }, 300);
 </script>
+<script>
+  (() => {
+    const _hist = [];
+    let _cur = typeof trackIdx !== 'undefined' ? trackIdx : 0;
+    let _isBack = false;
+
+    if (typeof musicAudio !== 'undefined') {
+      musicAudio.addEventListener('loadstart', () => {
+        if (typeof trackIdx === 'undefined') return;
+        if (!_isBack && _cur !== trackIdx) {
+          _hist.push(_cur);
+          if (_hist.length > 50) _hist.shift();
+        }
+        _cur = trackIdx;
+        _isBack = false;
+      });
+    }
+
+    ['prevBtn', 'miniPrevBtn'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (typeof getTracks !== 'function' || typeof loadTrack !== 'function') return;
+        const total = getTracks().length;
+        if (!total) return;
+        _isBack = true;
+        trackIdx = _hist.length > 0 ? _hist.pop() : (trackIdx - 1 + total) % total;
+        loadTrack(true);
+      }, true);
+    });
+  })();
+</script>
 </body>
 </html>
