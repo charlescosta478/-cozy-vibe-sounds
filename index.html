@@ -155,6 +155,7 @@
     #contactModal .modal-header { margin-bottom: 4px !important; }
     #contactModal .contact-info, #contactModal .contact-notice { padding: 10px 12px !important; margin: 0 !important; font-size: 12.5px !important; line-height: 1.4 !important; }
     #contactModal .choose-track-btn { margin-top: 2px !important; padding: 8px !important; }
+    .player-card, .mini-bar, .top-icon-btn, .share-float-btn, .restore-menu-btn { -webkit-backdrop-filter: blur(12px); transform: translateZ(0); }
   </style>
 </head>
 <body>
@@ -361,7 +362,7 @@ document.body.append(prevWallBtn, nextWallBtn);
 document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) || restoreMenuBtn.contains(e.target) || candleBtn.contains(e.target) || document.getElementById('shareSceneBtn').contains(e.target) || miniBar.contains(e.target) || prevWallBtn.contains(e.target) || nextWallBtn.contains(e.target)) return; togglePlay(); showTap(!isPlaying ? '⏸' : '▶'); });
 
     ambiences.forEach(amb => {
-      const a = new Audio(amb.file); a.preload = 'none'; a.loop = true; a.volume = amb.defaultVol * ambMasterLevel * masterLevel; a.muted = true;
+      const a = ((u) => { const a = new Audio(u); a.preload = 'none'; return a; })(amb.file); a.preload = 'none'; a.loop = true; a.volume = amb.defaultVol * ambMasterLevel * masterLevel; a.muted = true;
       const box = document.createElement('div'); box.className = 'slider-group';
       box.innerHTML = `<div class="slider-label"><span>${amb.name}</span><button class="mute-btn muted" id="btn-${amb.id}">MUTADO</button></div><div class="volume-box"><span>🔈</span><input type="range" id="vol-${amb.id}" min="0" max="1" step="0.01" value="${amb.defaultVol}" /><span>🔊</span></div>`;
       ambienceList.appendChild(box);
@@ -708,7 +709,7 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
         aCtx.fill();
       });
       aCtx.shadowBlur = 0;
-      requestAnimationFrame(drawAtmos);
+      setTimeout(() => requestAnimationFrame(drawAtmos), 33);
     })();
     musicAudio.addEventListener('play', () => document.body.classList.add('playing-state'));
     musicAudio.addEventListener('playing', () => document.body.classList.add('playing-state'));
@@ -732,7 +733,7 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
         wCtx.strokeStyle = document.body.classList.contains('candle-mode') ? 'rgba(253,224,71,0.88)' : 'rgba(255,255,255,0.88)';
         wCtx.lineWidth = 1.25; wCtx.lineCap = 'round'; wCtx.shadowBlur = 6; wCtx.shadowColor = 'rgba(0,0,0,0.65)';
         wCtx.stroke(); wCtx.shadowBlur = 0;
-        requestAnimationFrame(drawWave);
+        setTimeout(() => requestAnimationFrame(drawWave), 33);
       })();
     }
     function autoBalanceAudio() {
