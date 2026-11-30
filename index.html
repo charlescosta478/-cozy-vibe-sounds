@@ -913,7 +913,6 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     const _played = new Set();
 
     function pickUnplayedRandom(total, current) {
-      if (_played.size >= total) _played.clear();
       _played.add(current);
       if (_played.size >= total) {
         _played.clear();
@@ -928,34 +927,28 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
       return chosen;
     }
 
+    function playNextSmart() {
+      if (typeof getTracks !== 'function' || typeof loadTrack !== 'function') return;
+      const total = getTracks().length;
+      if (!total) return;
+      if (typeof isShuffle !== 'undefined' && isShuffle) {
+        trackIdx = pickUnplayedRandom(total, trackIdx);
+      } else {
+        trackIdx = (trackIdx + 1) % total;
+      }
+      loadTrack(true);
+    }
+
     if (typeof musicAudio !== 'undefined') {
       musicAudio.addEventListener('loadstart', () => {
         if (typeof trackIdx !== 'undefined') _played.add(trackIdx);
       });
-      musicAudio.addEventListener('ended', (e) => {
-        if (typeof isShuffle !== 'undefined' && isShuffle && typeof getTracks === 'function' && typeof loadTrack === 'function') {
-          e.stopImmediatePropagation();
-          const total = getTracks().length;
-          if (!total) return;
-          trackIdx = pickUnplayedRandom(total, trackIdx);
-          loadTrack(true);
-        }
-      }, true);
+      musicAudio.onended = playNextSmart;
     }
 
     ['nextBtn', 'miniNextBtn'].forEach(id => {
       const btn = document.getElementById(id);
-      if (!btn) return;
-      btn.addEventListener('click', (e) => {
-        if (typeof isShuffle !== 'undefined' && !isShuffle) return;
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        if (typeof getTracks !== 'function' || typeof loadTrack !== 'function') return;
-        const total = getTracks().length;
-        if (!total) return;
-        trackIdx = pickUnplayedRandom(total, trackIdx);
-        loadTrack(true);
-      }, true);
+      if (btn) btn.onclick = playNextSmart;
     });
   })();
 </script>
