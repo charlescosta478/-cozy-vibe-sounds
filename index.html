@@ -159,6 +159,10 @@
     body.hk-theme.candle-mode .candle-overlay { background: radial-gradient(circle at 50% 45%, rgba(244, 63, 94, 0.06), rgba(9, 13, 22, 0.22) 90%) !important; }
     #candleBtn svg { width: 19px; height: 19px; display: block; }
   </style>
+<style>
+  body.no-daynight #candleBtn { display: none !important; }
+  body.no-daynight #shareSceneBtn { left: auto !important; right: 16px !important; top: 16px !important; width: 42px !important; height: 42px !important; }
+</style>
 </head>
 <body>
   <canvas id="atmosCanvas"></canvas>
@@ -833,5 +837,18 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     });
     resetHideTimer();
   </script>
+<script>
+  setInterval(() => {
+    const mt = document.getElementById('miniTitle');
+    if (!mt || typeof autoTracks === 'undefined' || !autoTracks.packs) return;
+    const norm = s => s.toLowerCase().replace(/[_-]+/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const title = norm(mt.textContent || '');
+    const key = Object.keys(autoTracks.packs).filter(k => norm(k) !== 'paisagens').sort((a, b) => b.length - a.length).find(k => title.includes(norm(k)));
+    const p = key ? autoTracks.packs[key] : null;
+    const isUnified = Boolean(p && (norm(key) === 'hollow knight' || (JSON.stringify(p.day) === JSON.stringify(p.night))));
+    document.body.classList.toggle('no-daynight', isUnified);
+    if (isUnified) document.body.classList.remove('hk-theme');
+  }, 300);
+</script>
 </body>
 </html>
