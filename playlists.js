@@ -30,6 +30,38 @@ const autoTracks = {
   "wallpapersDay": [],
   "wallpapersNight": [],
   "packs": {
+    "hollow_knight": {
+      "day": [
+        "wallpapers/hollow_knight/d29d0375a7bca3483c0955646b510c0ea.jpg",
+        "wallpapers/hollow_knight/d4625e614e54a2ce8989149f5659355e6.jpg",
+        "wallpapers/hollow_knight/d5e693b75962324d94a0917ae6857212d.jpg",
+        "wallpapers/hollow_knight/d77c99c21c06156248fef7975e3736cb9.jpg",
+        "wallpapers/hollow_knight/d7c120cbccb20873faf53f899d8c252c0.jpg",
+        "wallpapers/hollow_knight/da722ad0293d16371f697506fdb35a5d2.jpg",
+        "wallpapers/hollow_knight/da960cdb9073bf21497cc2a3db9486a52.jpg",
+        "wallpapers/hollow_knight/db8dcea9cd66b9580ae31a5fb135e9041.jpg",
+        "wallpapers/hollow_knight/dba2597903eec2a8873c40e25130fd6ea.jpg",
+        "wallpapers/hollow_knight/dbb493b28e7c6bb82a042f30d625bb384.jpg",
+        "wallpapers/hollow_knight/dbfa0cbb73df06034d4cdca3939178f5f.jpg",
+        "wallpapers/hollow_knight/dc8e97466101b16054fe2cc5eadcabcda.jpg",
+        "wallpapers/hollow_knight/dd730fe09edc372c77fac016ed9d968a5.jpg",
+        "wallpapers/hollow_knight/de34c72b713e2da3ce808872bbdd81e39.jpg",
+        "wallpapers/hollow_knight/ded07419f577f699cf02fbfbd7ee17e46.jpg",
+        "wallpapers/hollow_knight/df6fe1523dcea8b0d1c2fe1d85d42622a.jpg",
+        "wallpapers/hollow_knight/dfe8d2a92aaf4ac1b0422ce6e738d9079.jpg"
+      ],
+      "night": [
+        "wallpapers/hollow_knight/n0eb059158cf51b3cd00fc3d8ecd74df0.jpg",
+        "wallpapers/hollow_knight/n2b4b2e6895482c5196740139a7aec994.jpg",
+        "wallpapers/hollow_knight/n2f4940077f1428aa22063376a389a80b.jpg",
+        "wallpapers/hollow_knight/n3a072f978a3dfe955f7fd31e54f57eac.jpg",
+        "wallpapers/hollow_knight/n5hf6h5fgh5fg6h5fg6h5fg6h5d.jpg",
+        "wallpapers/hollow_knight/n6b05627a9e5c34e53618e89002afdc9c.jpg",
+        "wallpapers/hollow_knight/n6s6d4g6s4hs54a4sd64a66aa246.jpg",
+        "wallpapers/hollow_knight/n752530ec00a7441d5b8fda3a7965e085.jpg",
+        "wallpapers/hollow_knight/n8hd56s64h5df4jds5d45g4s5h4s5dg.jpg"
+      ]
+    },
     "paisagens": {
       "day": [
         "wallpapers/paisagens/d008871822df7eb64f14f4313e062176b.jpg",
