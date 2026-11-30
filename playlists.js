@@ -5,7 +5,6 @@ const autoTracks = {
     "https://github.com/charlescosta478/-cozy-vibe-sounds/releases/download/audio-v1/Cozy.Fall.Lofi.-.Crisp.Autumn.Days.mp3",
     "https://github.com/charlescosta478/-cozy-vibe-sounds/releases/download/audio-v1/Digimon.Lofi.-.Seasons.1-10.mp3",
     "https://github.com/charlescosta478/-cozy-vibe-sounds/releases/download/audio-v1/Digimon.Lofi.-.Seasons.1-4.mp3",
-    "https://github.com/charlescosta478/-cozy-vibe-sounds/releases/download/audio-v1/Digimon.World.1.-.File.City.Day.mp3",
     "https://github.com/charlescosta478/-cozy-vibe-sounds/releases/download/audio-v1/Donkey.Kong.Country.-.Aquatic.Ambience.mp3",
     "https://github.com/charlescosta478/-cozy-vibe-sounds/releases/download/audio-v1/Donkey.Kong.Country.-.Mangrove.Cove.Underwater.mp3",
     "https://github.com/charlescosta478/-cozy-vibe-sounds/releases/download/audio-v1/Donkey.Kong.Country.2.-.Forest.Interlude.mp3",
