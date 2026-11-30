@@ -428,7 +428,6 @@ const autoTracks = {
         "wallpapers/paisagens/d2c285ec1cc1a9686ccf34ea5df502c97.jpg",
         "wallpapers/paisagens/d30baf463174bde07f2e662994cf4cb12.jpg",
         "wallpapers/paisagens/d35cefd0761880a4a21bfbc4201dab16b.jpg",
-        "wallpapers/paisagens/d39b123ed746a69db413867fec22b383b.jpg",
         "wallpapers/paisagens/d39f8bacb1ccaa86d6c9c87d97545e7ef.jpg",
         "wallpapers/paisagens/d48f060f0d6ec3a93af74e589e6708316.jpg",
         "wallpapers/paisagens/d4c1ca59467d7522a5e0cd23d8005c334.jpg",
