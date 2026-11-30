@@ -340,7 +340,7 @@
       const norm = s => s.toLowerCase().replace(/[_-]+/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       const title = norm(tracks[trackIdx] ? cleanName(tracks[trackIdx]) : '');
       const packs = (typeof autoTracks !== 'undefined' && autoTracks.packs) ? autoTracks.packs : {};
-      const _al = { final_fantasy_vii: ['final fantasy 7', 'final fantasy vii', 'ff7', 'ffvii'] }; const key = Object.keys(packs).filter(k => norm(k) !== 'paisagens').sort((a, b) => b.length - a.length).find(k => title.includes(norm(k)) || (_al[k] && _al[k].some(a => title.includes(a))));
+      const _al = { final_fantasy_vii: ['final fantasy 7', 'final fantasy vii', 'ff7', 'ffvii'], final_fantasy_xvi: ['final fantasy 16', 'final fantasy xvi', 'ff16', 'ffxvi'] }; const key = Object.keys(packs).filter(k => norm(k) !== 'paisagens').sort((a, b) => b.length - a.length).find(k => title.includes(norm(k)) || (_al[k] && _al[k].some(a => title.includes(a))));
       const chosen = key ? packs[key] : (packs['paisagens'] || packs['Paisagens'] || packs['pokemon'] || null);
       if (chosen) {
         const pri = isNight ? (chosen.night || []) : (chosen.day || []);
@@ -847,7 +847,7 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     if (!mt || typeof autoTracks === 'undefined' || !autoTracks.packs) return;
     const norm = s => s.toLowerCase().replace(/[_-]+/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const title = norm(mt.textContent || '');
-    const _al = { final_fantasy_vii: ['final fantasy 7', 'final fantasy vii', 'ff7', 'ffvii'] }; const key = Object.keys(autoTracks.packs).filter(k => norm(k) !== 'paisagens').sort((a, b) => b.length - a.length).find(k => title.includes(norm(k)) || (_al[k] && _al[k].some(a => title.includes(a))));
+    const _al = { final_fantasy_vii: ['final fantasy 7', 'final fantasy vii', 'ff7', 'ffvii'], final_fantasy_xvi: ['final fantasy 16', 'final fantasy xvi', 'ff16', 'ffxvi'] }; const key = Object.keys(autoTracks.packs).filter(k => norm(k) !== 'paisagens').sort((a, b) => b.length - a.length).find(k => title.includes(norm(k)) || (_al[k] && _al[k].some(a => title.includes(a))));
     const p = key ? autoTracks.packs[key] : null;
     const isUnified = Boolean(p && (norm(key) === 'hollow knight' || (JSON.stringify(p.day) === JSON.stringify(p.night))));
     document.body.classList.toggle('no-daynight', isUnified);
