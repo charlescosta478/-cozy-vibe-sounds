@@ -30,6 +30,34 @@ const autoTracks = {
   "wallpapersDay": [],
   "wallpapersNight": [],
   "packs": {
+    "chrono_trigger": {
+      "day": [
+        "wallpapers/chrono_trigger/01fdedaee8f07dd4ac4373d29a0d6b07.jpg",
+        "wallpapers/chrono_trigger/3de77905f48c7820dbe099350cd18832.jpg",
+        "wallpapers/chrono_trigger/4e3851e91e68697a4baf8b5fdd42e49d.jpg",
+        "wallpapers/chrono_trigger/585b9da1f054bdb750752e61f8ef68d5.jpg",
+        "wallpapers/chrono_trigger/64b871666ff155c03127d5eed9aacdfa.jpg",
+        "wallpapers/chrono_trigger/67f78df313c1e35127f15cb1c2ff9b5b.jpg",
+        "wallpapers/chrono_trigger/8b68bcabbb9c60a8e50cfb8aad34f68a.jpg",
+        "wallpapers/chrono_trigger/9510b431383dbeca16ed9b663c17d148.jpg",
+        "wallpapers/chrono_trigger/bb719b3ba8a9c6339efcc3c219b2e525.jpg",
+        "wallpapers/chrono_trigger/bbcd9b64e2b3fdf1c9d48977f0e250d6.jpg",
+        "wallpapers/chrono_trigger/c034319b8562b1ed6130c737df4c4260.jpg"
+      ],
+      "night": [
+        "wallpapers/chrono_trigger/01fdedaee8f07dd4ac4373d29a0d6b07.jpg",
+        "wallpapers/chrono_trigger/3de77905f48c7820dbe099350cd18832.jpg",
+        "wallpapers/chrono_trigger/4e3851e91e68697a4baf8b5fdd42e49d.jpg",
+        "wallpapers/chrono_trigger/585b9da1f054bdb750752e61f8ef68d5.jpg",
+        "wallpapers/chrono_trigger/64b871666ff155c03127d5eed9aacdfa.jpg",
+        "wallpapers/chrono_trigger/67f78df313c1e35127f15cb1c2ff9b5b.jpg",
+        "wallpapers/chrono_trigger/8b68bcabbb9c60a8e50cfb8aad34f68a.jpg",
+        "wallpapers/chrono_trigger/9510b431383dbeca16ed9b663c17d148.jpg",
+        "wallpapers/chrono_trigger/bb719b3ba8a9c6339efcc3c219b2e525.jpg",
+        "wallpapers/chrono_trigger/bbcd9b64e2b3fdf1c9d48977f0e250d6.jpg",
+        "wallpapers/chrono_trigger/c034319b8562b1ed6130c737df4c4260.jpg"
+      ]
+    },
     "digimon": {
       "day": [
         "wallpapers/digimon/00b0224bdca350eed6364a9943f76a0f.jpg",
