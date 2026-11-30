@@ -94,6 +94,42 @@ const autoTracks = {
         "wallpapers/final_fantasy_vii/fea48e58bae9cc52e1ae29edad90f40f.jpg"
       ]
     },
+    "final_fantasy_xv": {
+      "day": [
+        "wallpapers/final_fantasy_xv/0083d3d27a3b37859a096a08eac6459a.jpg",
+        "wallpapers/final_fantasy_xv/089fa508c4686973755784b9ab4d24e7.jpg",
+        "wallpapers/final_fantasy_xv/28e3e861294239d148b3273b4ac59f46.jpg",
+        "wallpapers/final_fantasy_xv/366c3b96c61553c142fffe7e14e6aa97.jpg",
+        "wallpapers/final_fantasy_xv/3a41c427606c162f838d8b8b283d87fe.jpg",
+        "wallpapers/final_fantasy_xv/4179ead92fe205e9a33ed40605396562.jpg",
+        "wallpapers/final_fantasy_xv/51e6b721a14df8dd834edf413db3600f.jpg",
+        "wallpapers/final_fantasy_xv/523078d86db31bc120ffda32a2df3637.jpg",
+        "wallpapers/final_fantasy_xv/66f989cfe8543d1fd0741b4b2f22b993.jpg",
+        "wallpapers/final_fantasy_xv/7e3756a158a589e83e71bb03c706ccfc.jpg",
+        "wallpapers/final_fantasy_xv/848a879e99b5e6581163eb6bff60b63f.jpg",
+        "wallpapers/final_fantasy_xv/93e5f601c3dee7360fcc94463b9e5031.jpg",
+        "wallpapers/final_fantasy_xv/a8720657a97bc5552ec5e4b56c0d82ed.jpg",
+        "wallpapers/final_fantasy_xv/b0714fd06778401fbbd29710e71585c8.jpg",
+        "wallpapers/final_fantasy_xv/cf9756b3e6c7363a0075018cb2e03750.jpg"
+      ],
+      "night": [
+        "wallpapers/final_fantasy_xv/0083d3d27a3b37859a096a08eac6459a.jpg",
+        "wallpapers/final_fantasy_xv/089fa508c4686973755784b9ab4d24e7.jpg",
+        "wallpapers/final_fantasy_xv/28e3e861294239d148b3273b4ac59f46.jpg",
+        "wallpapers/final_fantasy_xv/366c3b96c61553c142fffe7e14e6aa97.jpg",
+        "wallpapers/final_fantasy_xv/3a41c427606c162f838d8b8b283d87fe.jpg",
+        "wallpapers/final_fantasy_xv/4179ead92fe205e9a33ed40605396562.jpg",
+        "wallpapers/final_fantasy_xv/51e6b721a14df8dd834edf413db3600f.jpg",
+        "wallpapers/final_fantasy_xv/523078d86db31bc120ffda32a2df3637.jpg",
+        "wallpapers/final_fantasy_xv/66f989cfe8543d1fd0741b4b2f22b993.jpg",
+        "wallpapers/final_fantasy_xv/7e3756a158a589e83e71bb03c706ccfc.jpg",
+        "wallpapers/final_fantasy_xv/848a879e99b5e6581163eb6bff60b63f.jpg",
+        "wallpapers/final_fantasy_xv/93e5f601c3dee7360fcc94463b9e5031.jpg",
+        "wallpapers/final_fantasy_xv/a8720657a97bc5552ec5e4b56c0d82ed.jpg",
+        "wallpapers/final_fantasy_xv/b0714fd06778401fbbd29710e71585c8.jpg",
+        "wallpapers/final_fantasy_xv/cf9756b3e6c7363a0075018cb2e03750.jpg"
+      ]
+    },
     "final_fantasy_xvi": {
       "day": [
         "wallpapers/final_fantasy_xvi/0faf19d2a5760f3a0e337130279522ab.jpg",
