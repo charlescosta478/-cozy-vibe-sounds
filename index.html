@@ -888,5 +888,25 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     });
   })();
 </script>
+<script>
+  (() => {
+    let _lastTrack = -1;
+    if (typeof musicAudio !== 'undefined') {
+      musicAudio.addEventListener('loadstart', () => {
+        if (typeof trackIdx === 'undefined' || trackIdx === _lastTrack) return;
+        _lastTrack = trackIdx;
+        if (typeof getActiveWallpapers === 'function' && typeof setWallpaper === 'function') {
+          const list = getActiveWallpapers();
+          if (list.length > 1) {
+            const cur = typeof wallIdx !== 'undefined' ? wallIdx : 0;
+            let next = Math.floor(Math.random() * list.length);
+            if (next === cur) next = (cur + 1) % list.length;
+            setWallpaper(next);
+          }
+        }
+      });
+    }
+  })();
+</script>
 </body>
 </html>
