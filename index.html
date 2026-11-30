@@ -908,5 +908,56 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     }
   })();
 </script>
+<script>
+  (() => {
+    const _played = new Set();
+
+    function pickUnplayedRandom(total, current) {
+      if (_played.size >= total) _played.clear();
+      _played.add(current);
+      if (_played.size >= total) {
+        _played.clear();
+        _played.add(current);
+      }
+      const pool = [];
+      for (let i = 0; i < total; i++) {
+        if (!_played.has(i)) pool.push(i);
+      }
+      const chosen = pool.length ? pool[Math.floor(Math.random() * pool.length)] : (current + 1) % total;
+      _played.add(chosen);
+      return chosen;
+    }
+
+    if (typeof musicAudio !== 'undefined') {
+      musicAudio.addEventListener('loadstart', () => {
+        if (typeof trackIdx !== 'undefined') _played.add(trackIdx);
+      });
+      musicAudio.addEventListener('ended', (e) => {
+        if (typeof isShuffle !== 'undefined' && isShuffle && typeof getTracks === 'function' && typeof loadTrack === 'function') {
+          e.stopImmediatePropagation();
+          const total = getTracks().length;
+          if (!total) return;
+          trackIdx = pickUnplayedRandom(total, trackIdx);
+          loadTrack(true);
+        }
+      }, true);
+    }
+
+    ['nextBtn', 'miniNextBtn'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener('click', (e) => {
+        if (typeof isShuffle !== 'undefined' && !isShuffle) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (typeof getTracks !== 'function' || typeof loadTrack !== 'function') return;
+        const total = getTracks().length;
+        if (!total) return;
+        trackIdx = pickUnplayedRandom(total, trackIdx);
+        loadTrack(true);
+      }, true);
+    });
+  })();
+</script>
 </body>
 </html>
