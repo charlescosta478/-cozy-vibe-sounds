@@ -30,6 +30,13 @@ const autoTracks = {
   "wallpapersDay": [],
   "wallpapersNight": [],
   "packs": {
+    "final_fantasy_vii": {
+      "day": [
+        "wallpapers/final_fantasy_vii/d7ab74f694b094f9a908a03303e5ca52.jpg",
+        "wallpapers/final_fantasy_vii/d99640f477fff8846dabdc4aa43c7473.jpg"
+      ],
+      "night": []
+    },
     "hollow_knight": {
       "day": [
         "wallpapers/hollow_knight/d29d0375a7bca3483c0955646b510c0ea.jpg",
