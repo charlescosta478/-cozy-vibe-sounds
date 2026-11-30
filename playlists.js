@@ -74,6 +74,44 @@ const autoTracks = {
         "wallpapers/digimon/ee210dbf743b51dcf88968adb2e225b9.jpg"
       ]
     },
+    "donkey_kong": {
+      "day": [
+        "wallpapers/donkey_kong/13d8065d9619f75bcb266ac44f569217.jpg",
+        "wallpapers/donkey_kong/1b40166ac7545eb8e1bec8ecd7331906.jpg",
+        "wallpapers/donkey_kong/4c7a2b0cf4988974443c1c2bd932d809.jpg",
+        "wallpapers/donkey_kong/520ff93b9c69323c4038f1e28dd8e1c5.jpg",
+        "wallpapers/donkey_kong/6f9e8fa0fa568a93b686ef9fe157bb47.jpg",
+        "wallpapers/donkey_kong/8322468ddd0c0c46de6c6ff3e6fd0d0e.jpg",
+        "wallpapers/donkey_kong/838a205caafdfcd995301418b8e46159.jpg",
+        "wallpapers/donkey_kong/88eab5e98b65ac3d6ba019f32563f91e.jpg",
+        "wallpapers/donkey_kong/8ab5ce127efdd87aa2591850708fde0c.jpg",
+        "wallpapers/donkey_kong/9995db6d9ca83634b68618436215dff8.jpg",
+        "wallpapers/donkey_kong/9b6a3065674a4f802bc3527222a92780.jpg",
+        "wallpapers/donkey_kong/ad5a70d7c4ddea025a55955c25d33f58.jpg",
+        "wallpapers/donkey_kong/d31f28df52f77bc7871eaf173c287073.jpg",
+        "wallpapers/donkey_kong/f39ee88050a331bb320973afc92ea436.jpg",
+        "wallpapers/donkey_kong/f40536342195415b3f31a26531109c1e.jpg",
+        "wallpapers/donkey_kong/f960af15753a97cefd82944c958a9a57.jpg"
+      ],
+      "night": [
+        "wallpapers/donkey_kong/13d8065d9619f75bcb266ac44f569217.jpg",
+        "wallpapers/donkey_kong/1b40166ac7545eb8e1bec8ecd7331906.jpg",
+        "wallpapers/donkey_kong/4c7a2b0cf4988974443c1c2bd932d809.jpg",
+        "wallpapers/donkey_kong/520ff93b9c69323c4038f1e28dd8e1c5.jpg",
+        "wallpapers/donkey_kong/6f9e8fa0fa568a93b686ef9fe157bb47.jpg",
+        "wallpapers/donkey_kong/8322468ddd0c0c46de6c6ff3e6fd0d0e.jpg",
+        "wallpapers/donkey_kong/838a205caafdfcd995301418b8e46159.jpg",
+        "wallpapers/donkey_kong/88eab5e98b65ac3d6ba019f32563f91e.jpg",
+        "wallpapers/donkey_kong/8ab5ce127efdd87aa2591850708fde0c.jpg",
+        "wallpapers/donkey_kong/9995db6d9ca83634b68618436215dff8.jpg",
+        "wallpapers/donkey_kong/9b6a3065674a4f802bc3527222a92780.jpg",
+        "wallpapers/donkey_kong/ad5a70d7c4ddea025a55955c25d33f58.jpg",
+        "wallpapers/donkey_kong/d31f28df52f77bc7871eaf173c287073.jpg",
+        "wallpapers/donkey_kong/f39ee88050a331bb320973afc92ea436.jpg",
+        "wallpapers/donkey_kong/f40536342195415b3f31a26531109c1e.jpg",
+        "wallpapers/donkey_kong/f960af15753a97cefd82944c958a9a57.jpg"
+      ]
+    },
     "final_fantasy_vii": {
       "day": [
         "wallpapers/final_fantasy_vii/06c32bb541f12dcc3eee8dcb61735e2f.jpg",
