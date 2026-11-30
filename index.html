@@ -453,7 +453,7 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     function getTracks() { return (typeof autoTracks !== 'undefined' && autoTracks.relax) ? autoTracks.relax : []; }
     function updateMediaSession() {
       const tracks = getTracks(), title = tracks[trackIdx] ? cleanName(tracks[trackIdx]) : 'Cozy Vibe Sounds';
-      if (typeof setCandleMode === 'function' && tracks[trackIdx]) { const _t = cleanName(tracks[trackIdx]).toLowerCase(); if (_t.includes('silksong')) setCandleMode(true); else if (_t.includes('hollow knight')) setCandleMode(false); } if (typeof updateThemeBtn === 'function') updateThemeBtn(); miniTitle.textContent = title;
+      if (typeof updateThemeBtn === 'function') updateThemeBtn(); miniTitle.textContent = title;
       if ('mediaSession' in navigator) {
         const walls = getActiveWallpapers();
         const art = walls[wallIdx] ? [{ src: new URL(walls[wallIdx], location.href).href, sizes: '512x512', type: 'image/webp' }] : [];
