@@ -313,10 +313,23 @@
     window.addEventListener('resize', checkOrientation); checkOrientation();
 
     function getActiveWallpapers() {
-      if (typeof autoTracks === 'undefined') return [];
       const isNight = document.body.classList.contains('candle-mode');
-      const list = isNight ? autoTracks.wallpapersNight : autoTracks.wallpapersDay;
-      return (list && list.length) ? list : (autoTracks.wallpapers || []);
+      const tracks = getTracks();
+      const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const title = norm(tracks[trackIdx] ? cleanName(tracks[trackIdx]) : '');
+      const packs = (typeof autoTracks !== 'undefined' && autoTracks.packs) ? autoTracks.packs : {};
+      const key = Object.keys(packs).filter(k => norm(k) !== 'paisagens').sort((a, b) => b.length - a.length).find(k => title.includes(norm(k)));
+      const chosen = key ? packs[key] : (packs['paisagens'] || packs['Paisagens'] || packs['pokemon'] || null);
+      if (chosen) {
+        const pri = isNight ? (chosen.night || []) : (chosen.day || []);
+        const sec = isNight ? (chosen.day || []) : (chosen.night || []);
+        if (pri.length) return pri;
+        if (sec.length) return sec;
+      }
+      const gD = (typeof autoTracks !== 'undefined' && autoTracks.wallpapersDay) || [];
+      const gN = (typeof autoTracks !== 'undefined' && autoTracks.wallpapersNight) || [];
+      const gP = isNight ? gN : gD, gS = isNight ? gD : gN;
+      return gP.length ? gP : (gS.length ? gS : ((typeof autoTracks !== 'undefined' && autoTracks.wallpapers) || []));
     }
     let activeWallLoader = null;
     function setWallpaper(idx) {
@@ -418,7 +431,7 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     function getTracks() { return (typeof autoTracks !== 'undefined' && autoTracks.relax) ? autoTracks.relax : []; }
     function updateMediaSession() {
       const tracks = getTracks(), title = tracks[trackIdx] ? cleanName(tracks[trackIdx]) : 'Cozy Vibe Sounds';
-      miniTitle.textContent = title;
+      if (typeof setWallpaper === 'function') setWallpaper(0); miniTitle.textContent = title;
       if ('mediaSession' in navigator) {
         const walls = getActiveWallpapers();
         const art = walls[wallIdx] ? [{ src: new URL(walls[wallIdx], location.href).href, sizes: '512x512', type: 'image/webp' }] : [];
