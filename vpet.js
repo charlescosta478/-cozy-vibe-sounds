@@ -140,7 +140,7 @@
     const egg = EGGS.find(e => e.id === spId);
     const info = egg ? { shape: 'egg', b: egg.body, s: egg.sub } : (DEX_MAP[spId] || DEX.at(0));
     const hiBank = window.DW1_32 && window.DW1_32[spId];
-    const bank = hiBank || (window.DW1_SPRITES && window.DW1_SPRITES[info.shape]) || SHAPES[info.shape] || SHAPES.blob;
+    const bank = hiBank || SHAPES[info.shape] || SHAPES.blob;
     const grid = bank.at(poseIdx % bank.length);
     const step = hiBank ? Math.max(1, sc * 0.65) : sc;
     const pal = locked
