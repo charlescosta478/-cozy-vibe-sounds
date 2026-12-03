@@ -1092,5 +1092,32 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     document.body.appendChild(cBtn);
   })();
 </script>
+<script>
+  (() => {
+    function applyProportionalAmbVol() {
+      const ma = document.getElementById('musicAudio');
+      if (!ma || typeof ambAudios === 'undefined') return;
+      const targetVol = Math.max(0, Math.min(1, ma.volume * 0.25));
+      ambAudios.forEach(x => {
+        if (x && x.audio) x.audio.volume = targetVol;
+      });
+    }
+
+    const ma = document.getElementById('musicAudio');
+    const mv = document.getElementById('musicVol');
+    if (ma) ma.addEventListener('volumechange', applyProportionalAmbVol);
+    if (mv) {
+      mv.addEventListener('input', () => setTimeout(applyProportionalAmbVol, 0));
+      mv.addEventListener('change', () => setTimeout(applyProportionalAmbVol, 0));
+    }
+    if (typeof ambAudios !== 'undefined') {
+      ambAudios.forEach(x => {
+        if (x && x.audio) x.audio.addEventListener('play', applyProportionalAmbVol);
+      });
+    }
+    setInterval(applyProportionalAmbVol, 500);
+    applyProportionalAmbVol();
+  })();
+</script>
 </body>
 </html>
