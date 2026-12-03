@@ -224,6 +224,10 @@
     background: radial-gradient(ellipse 68% 72% at 50% 50%, rgba(10, 15, 28, 0.46) 0%, rgba(10, 15, 28, 0.18) 56%, rgba(10, 15, 28, 0) 84%) !important;
   }
 </style>
+<style>
+  .bottom-hud .hud-row:nth-child(2) { display: none !important; }
+  .bottom-hud { border-radius: 999px !important; padding: 9px 16px !important; }
+</style>
 </head>
 <body>
   <canvas id="atmosCanvas"></canvas>
@@ -1193,6 +1197,20 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
       else document.exitFullscreen().catch(() => {});
     }
   });
+</script>
+<script>
+  (() => {
+    function lockMaxVolume() {
+      const ma = document.getElementById('musicAudio');
+      const mv = document.getElementById('musicVol');
+      if (ma && ma.volume !== 1) ma.volume = 1;
+      if (mv) mv.value = mv.max || 100;
+    }
+    const ma = document.getElementById('musicAudio');
+    if (ma) ma.addEventListener('volumechange', lockMaxVolume);
+    setInterval(lockMaxVolume, 500);
+    lockMaxVolume();
+  })();
 </script>
 </body>
 </html>
