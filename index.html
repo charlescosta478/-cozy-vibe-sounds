@@ -976,21 +976,6 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
       if (el) document.body.appendChild(el);
     });
 
-    const miniBar = document.getElementById('miniBar');
-    const trackModal = document.getElementById('trackModal');
-    if (miniBar && trackModal) {
-      const row = miniBar.querySelector('.mini-controls') || miniBar;
-      const listBtn = document.createElement('button');
-      listBtn.className = 'mini-btn';
-      listBtn.title = 'Escolher faixa';
-      listBtn.textContent = '🎵';
-      listBtn.onclick = () => {
-        if (typeof renderTrackList === 'function') renderTrackList();
-        trackModal.classList.add('open');
-      };
-      row.appendChild(listBtn);
-    }
-
     const hud = document.createElement('div');
     hud.className = 'bottom-hud';
     const rTime = document.createElement('div'); rTime.className = 'hud-row';
@@ -1008,7 +993,7 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
 
     function syncAmbVolume() {
       if (!mVol || typeof ambAudios === 'undefined') return;
-      const v = Math.min(1, parseFloat(mVol.value || 0.7) * 0.65);
+      const v = Math.min(1, parseFloat(mVol.value || 0.7) * 0.25);
       ambAudios.forEach(x => { if (x && x.audio) x.audio.volume = v; });
     }
     if (mVol) mVol.addEventListener('input', syncAmbVolume);
@@ -1051,7 +1036,7 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
         if (willEnable) {
           syncAmbVolume();
           found.audio.muted = false;
-          found.audio.play().catch(() => {});
+          found.audio.play().catch(() => {}); setTimeout(syncAmbVolume, 50);
           b.classList.add('active');
         } else {
           found.audio.muted = true;
