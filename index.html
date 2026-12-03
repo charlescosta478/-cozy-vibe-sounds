@@ -228,6 +228,22 @@
   .bottom-hud .hud-row:nth-child(2) { display: none !important; }
   .bottom-hud { border-radius: 999px !important; padding: 9px 16px !important; }
 </style>
+<style>
+  @media (max-width: 760px) {
+    .bottom-hud {
+      bottom: 16px !important;
+      width: calc(100vw - 32px) !important;
+    }
+    #miniBar {
+      bottom: 66px !important;
+      left: 16px !important;
+    }
+    .contact-corner-btn {
+      bottom: 66px !important;
+      right: 16px !important;
+    }
+  }
+</style>
 </head>
 <body>
   <canvas id="atmosCanvas"></canvas>
