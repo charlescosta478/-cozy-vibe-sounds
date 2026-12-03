@@ -184,6 +184,21 @@
   #trackModal.open, #contactModal.open { position: fixed !important; inset: auto !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: min(420px, 92vw) !important; max-height: 72vh !important; z-index: 999 !important; background: rgba(11,16,26,0.96) !important; border: 1px solid rgba(255,255,255,0.2) !important; border-radius: 18px !important; padding: 16px !important; box-shadow: 0 20px 50px rgba(0,0,0,0.8) !important; display: flex !important; flex-direction: column !important; }
   @media (max-width: 760px) { .bottom-hud { bottom: 68px; width: calc(100vw - 32px); } }
 </style>
+<style>
+  #miniBar, .bottom-hud, #candleBtn, #shareSceneBtn, .right-tools, .contact-corner-btn {
+    transition: opacity 0.25s ease !important;
+  }
+  body.idle-hide #miniBar,
+  body.idle-hide .bottom-hud,
+  body.idle-hide #candleBtn,
+  body.idle-hide #shareSceneBtn,
+  body.idle-hide .right-tools,
+  body.idle-hide .contact-corner-btn {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 1.5s ease !important;
+  }
+</style>
 </head>
 <body>
   <canvas id="atmosCanvas"></canvas>
@@ -1119,6 +1134,25 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     }
     setInterval(applyProportionalAmbVol, 500);
     applyProportionalAmbVol();
+  })();
+</script>
+<script>
+  (() => {
+    let _idleTimer = null;
+    function wakeUI() {
+      if (document.body.classList.contains('idle-hide')) {
+        setTimeout(() => document.body.classList.remove('idle-hide'), 60);
+      }
+      clearTimeout(_idleTimer);
+      _idleTimer = setTimeout(() => {
+        if (document.querySelector('#trackModal.open, #contactModal.open')) return wakeUI();
+        document.body.classList.add('idle-hide');
+      }, 30000);
+    }
+    ['pointerdown', 'touchstart', 'mousemove', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, wakeUI, { passive: true });
+    });
+    wakeUI();
   })();
 </script>
 </body>
