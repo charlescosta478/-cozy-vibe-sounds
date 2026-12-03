@@ -21,15 +21,15 @@
     { id:'elecmon', n:'Elecmon', st:'Novato', shape:'quad', b:'#ef4444', s:'#facc15', ev:['leomon','angemon','bakemon','kokatorimon','numemon'] },
     { id:'patamon', n:'Patamon', st:'Novato', shape:'wing', b:'#fb923c', s:'#f8fafc', ev:['angemon','unimon','ogremon','drimogemon','leomon','numemon'] },
     { id:'kunemon', n:'Kunemon', st:'Novato', shape:'bug', b:'#facc15', s:'#3b82f6', ev:['kabuterimon','kuwagamon','veggiemon','bakemon','numemon'] },
-    { id:'biyomon', n:'Biyomon', st:'Novato', shape:'bird', b:'#f472b6', s:'#38bdf8', ev:['birdramon','airdramon','kokatorimon','unimon','kabuterimon','numemon'] },
+    { id:'biyomon', n:'Biyomon', st:'Novato', shape:'bird_rookie', b:'#f472b6', s:'#38bdf8', ev:['birdramon','airdramon','kokatorimon','unimon','kabuterimon','numemon'] },
     { id:'palmon', n:'Palmon', st:'Novato', shape:'plant', b:'#4ade80', s:'#ec4899', ev:['veggiemon','ninjamon','whamon','coelamon','kuwagamon','numemon'] },
-    { id:'penguinmon', n:'Penguinmon', st:'Novato', shape:'bird', b:'#a855f7', s:'#facc15', ev:['whamon','shellmon','garurumon','frigimon','mojyamon','numemon'] },
-    { id:'greymon', n:'Greymon', st:'Campeão', shape:'horndino', b:'#f97316', s:'#78350f', ev:['metalgreymon','skullgreymon'] },
+    { id:'penguinmon', n:'Penguinmon', st:'Novato', shape:'bird_rookie', b:'#a855f7', s:'#facc15', ev:['whamon','shellmon','garurumon','frigimon','mojyamon','numemon'] },
+    { id:'greymon', n:'Greymon', st:'Campeão', shape:'horned_dino', b:'#f97316', s:'#78350f', ev:['metalgreymon','skullgreymon'] },
     { id:'tyrannomon', n:'Tyrannomon', st:'Campeão', shape:'dino', b:'#ef4444', s:'#fde047', ev:['metalgreymon','megadramon'] },
-    { id:'devimon', n:'Devimon', st:'Campeão', shape:'wing', b:'#1e293b', s:'#ef4444', ev:['megadramon','skullgreymon'] },
+    { id:'devimon', n:'Devimon', st:'Campeão', shape:'devil', b:'#1e293b', s:'#ef4444', ev:['megadramon','skullgreymon'] },
     { id:'meramon', n:'Meramon', st:'Campeão', shape:'human', b:'#f97316', s:'#fef08a', ev:['andromon','metalgreymon'] },
     { id:'airdramon', n:'Airdramon', st:'Campeão', shape:'serpent', b:'#38bdf8', s:'#f8fafc', ev:['megadramon','phoenixmon'] },
-    { id:'seadramon', n:'Seadramon', st:'Campeão', shape:'serpent', b:'#0284c7', s:'#facc15', ev:['megaseadramon','megadramon'] },
+    { id:'seadramon', n:'Seadramon', st:'Campeão', shape:'sea_dragon', b:'#0284c7', s:'#facc15', ev:['megaseadramon','megadramon'] },
     { id:'numemon', n:'Numemon', st:'Campeão', shape:'slug', b:'#84cc16', s:'#f472b6', ev:['monzaemon'] },
     { id:'centarumon', n:'Centarumon', st:'Campeão', shape:'quad', b:'#d97706', s:'#fef3c7', ev:['andromon','giromon'] },
     { id:'ogremon', n:'Ogremon', st:'Campeão', shape:'human', b:'#16a34a', s:'#f8fafc', ev:['andromon','giromon'] },
@@ -38,37 +38,37 @@
     { id:'whamon', n:'Whamon', st:'Campeão', shape:'serpent', b:'#1d4ed8', s:'#bae6fd', ev:['megaseadramon','mamemon'] },
     { id:'frigimon', n:'Frigimon', st:'Campeão', shape:'human', b:'#e0f2fe', s:'#38bdf8', ev:['metalmamemon','mamemon'] },
     { id:'mojyamon', n:'Mojyamon', st:'Campeão', shape:'human', b:'#f8fafc', s:'#94a3b8', ev:['skullgreymon','mamemon'] },
-    { id:'birdramon', n:'Birdramon', st:'Campeão', shape:'bird', b:'#ef4444', s:'#facc15', ev:['phoenixmon'] },
+    { id:'birdramon', n:'Birdramon', st:'Campeão', shape:'phoenix', b:'#ef4444', s:'#facc15', ev:['phoenixmon'] },
     { id:'unimon', n:'Unimon', st:'Campeão', shape:'wing', b:'#f8fafc', s:'#fb923c', ev:['giromon','phoenixmon'] },
-    { id:'kabuterimon', n:'Kabuterimon', st:'Campeão', shape:'bug', b:'#2563eb', s:'#94a3b8', ev:['herculeskabuterimon','metalmamemon'] },
-    { id:'angemon', n:'Angemon', st:'Campeão', shape:'wing', b:'#f8fafc', s:'#facc15', ev:['andromon','phoenixmon'] },
+    { id:'kabuterimon', n:'Kabuterimon', st:'Campeão', shape:'beetle', b:'#2563eb', s:'#94a3b8', ev:['herculeskabuterimon','metalmamemon'] },
+    { id:'angemon', n:'Angemon', st:'Campeão', shape:'angel', b:'#f8fafc', s:'#facc15', ev:['andromon','phoenixmon'] },
     { id:'veggiemon', n:'Veggiemon', st:'Campeão', shape:'plant', b:'#eab308', s:'#16a34a', ev:['piximon'] },
     { id:'ninjamon', n:'Ninjamon', st:'Campeão', shape:'human', b:'#dc2626', s:'#1e293b', ev:['piximon','mamemon','metalmamemon'] },
     { id:'coelamon', n:'Coelamon', st:'Campeão', shape:'serpent', b:'#64748b', s:'#38bdf8', ev:['megaseadramon'] },
-    { id:'kokatorimon', n:'Kokatorimon', st:'Campeão', shape:'bird', b:'#f8fafc', s:'#ef4444', ev:['phoenixmon','piximon'] },
+    { id:'kokatorimon', n:'Kokatorimon', st:'Campeão', shape:'bird_rookie', b:'#f8fafc', s:'#ef4444', ev:['phoenixmon','piximon'] },
     { id:'kuwagamon', n:'Kuwagamon', st:'Campeão', shape:'bug', b:'#dc2626', s:'#f8fafc', ev:['herculeskabuterimon','piximon'] },
-    { id:'garurumon', n:'Garurumon', st:'Campeão', shape:'quad', b:'#f8fafc', s:'#2563eb', ev:['skullgreymon','megaseadramon'] },
+    { id:'garurumon', n:'Garurumon', st:'Campeão', shape:'wolf', b:'#f8fafc', s:'#2563eb', ev:['skullgreymon','megaseadramon'] },
     { id:'monochromon', n:'Monochromon', st:'Campeão', shape:'quad', b:'#64748b', s:'#f8fafc', ev:['metalgreymon','metalmamemon'] },
     { id:'leomon', n:'Leomon', st:'Campeão', shape:'human', b:'#f59e0b', s:'#78350f', ev:['andromon','mamemon'] },
     { id:'drimogemon', n:'Drimogemon', st:'Campeão', shape:'quad', b:'#3b82f6', s:'#facc15', ev:['metalgreymon'] },
     { id:'sukamon', n:'Sukamon', st:'Campeão', shape:'slug', b:'#facc15', s:'#f472b6', ev:['etemon'] },
     { id:'nanimon', n:'Nanimon', st:'Campeão', shape:'blob', b:'#fb923c', s:'#1e293b', ev:['digitamamon'] },
-    { id:'metalgreymon', n:'MetalGreymon', st:'Perfeito', shape:'horndino', b:'#ea580c', s:'#64748b', ev:[] },
-    { id:'skullgreymon', n:'SkullGreymon', st:'Perfeito', shape:'horndino', b:'#f8fafc', s:'#475569', ev:[] },
-    { id:'giromon', n:'Giromon', st:'Perfeito', shape:'blob', b:'#94a3b8', s:'#ef4444', ev:[] },
-    { id:'andromon', n:'Andromon', st:'Perfeito', shape:'human', b:'#94a3b8', s:'#38bdf8', ev:[] },
-    { id:'monzaemon', n:'Monzaemon', st:'Perfeito', shape:'human', b:'#facc15', s:'#ef4444', ev:[] },
+    { id:'metalgreymon', n:'MetalGreymon', st:'Perfeito', shape:'metal_dino', b:'#ea580c', s:'#64748b', ev:[] },
+    { id:'skullgreymon', n:'SkullGreymon', st:'Perfeito', shape:'skull_dino', b:'#f8fafc', s:'#475569', ev:[] },
+    { id:'giromon', n:'Giromon', st:'Perfeito', shape:'sphere_mech', b:'#94a3b8', s:'#ef4444', ev:[] },
+    { id:'andromon', n:'Andromon', st:'Perfeito', shape:'cyborg', b:'#94a3b8', s:'#38bdf8', ev:[] },
+    { id:'monzaemon', n:'Monzaemon', st:'Perfeito', shape:'bear', b:'#facc15', s:'#ef4444', ev:[] },
     { id:'vademon', n:'Vademon', st:'Perfeito', shape:'ghost', b:'#f472b6', s:'#22c55e', ev:[] },
-    { id:'metalmamemon', n:'MetalMamemon', st:'Perfeito', shape:'blob', b:'#cbd5e1', s:'#ef4444', ev:[] },
-    { id:'mamemon', n:'Mamemon', st:'Perfeito', shape:'blob', b:'#f8fafc', s:'#ef4444', ev:[] },
-    { id:'piximon', n:'Piximon', st:'Perfeito', shape:'wing', b:'#f472b6', s:'#facc15', ev:[] },
-    { id:'phoenixmon', n:'Phoenixmon', st:'Perfeito', shape:'bird', b:'#facc15', s:'#ef4444', ev:[] },
-    { id:'herculeskabuterimon', n:'H-Kabuterimon', st:'Perfeito', shape:'bug', b:'#facc15', s:'#b45309', ev:[] },
-    { id:'megaseadramon', n:'MegaSeadramon', st:'Perfeito', shape:'serpent', b:'#ef4444', s:'#facc15', ev:[] },
-    { id:'digitamamon', n:'Digitamamon', st:'Perfeito', shape:'egg', b:'#f8fafc', s:'#22c55e', ev:[] },
-    { id:'etemon', n:'Etemon', st:'Perfeito', shape:'human', b:'#d97706', s:'#1e293b', ev:[] },
-    { id:'megadramon', n:'Megadramon', st:'Perfeito', shape:'serpent', b:'#334155', s:'#ef4444', ev:[] },
-    { id:'gigadramon', n:'Gigadramon', st:'Perfeito', shape:'serpent', b:'#7e22ce', s:'#94a3b8', ev:[] }
+    { id:'metalmamemon', n:'MetalMamemon', st:'Perfeito', shape:'sphere_mech', b:'#cbd5e1', s:'#ef4444', ev:[] },
+    { id:'mamemon', n:'Mamemon', st:'Perfeito', shape:'sphere_mech', b:'#f8fafc', s:'#ef4444', ev:[] },
+    { id:'piximon', n:'Piximon', st:'Perfeito', shape:'fairy', b:'#f472b6', s:'#facc15', ev:[] },
+    { id:'phoenixmon', n:'Phoenixmon', st:'Perfeito', shape:'phoenix', b:'#facc15', s:'#ef4444', ev:[] },
+    { id:'herculeskabuterimon', n:'H-Kabuterimon', st:'Perfeito', shape:'beetle', b:'#facc15', s:'#b45309', ev:[] },
+    { id:'megaseadramon', n:'MegaSeadramon', st:'Perfeito', shape:'sea_dragon', b:'#ef4444', s:'#facc15', ev:[] },
+    { id:'digitamamon', n:'Digitamamon', st:'Perfeito', shape:'egg_monster', b:'#f8fafc', s:'#22c55e', ev:[] },
+    { id:'etemon', n:'Etemon', st:'Perfeito', shape:'bear', b:'#d97706', s:'#1e293b', ev:[] },
+    { id:'megadramon', n:'Megadramon', st:'Perfeito', shape:'dragon_mech', b:'#334155', s:'#ef4444', ev:[] },
+    { id:'gigadramon', n:'Gigadramon', st:'Perfeito', shape:'dragon_mech', b:'#7e22ce', s:'#94a3b8', ev:[] }
   ];
   const DEX_MAP = Object.fromEntries(DEX.map(d => [d.id, d]));
   const SHAPES = {
@@ -129,11 +129,12 @@
   const bubbleEl = document.createElement('div'); bubbleEl.className = 'vp-bubble'; bubbleEl.style.display = 'none'; document.body.appendChild(bubbleEl);
   const triggerAnim = (type, dur = 75) => { anim = { type, t: 0, dur }; vpBeep(type.startsWith('train') ? 'train' : type); };
 
-  function drawSpecies(tCtx, spId, x, y, sc, flip, locked) {
+  function drawSpecies(tCtx, spId, x, y, sc, flip, locked, poseIdx = 0) {
     const egg = EGGS.find(e => e.id === spId);
     const info = egg ? { shape: 'egg', b: egg.body, s: egg.sub } : (DEX_MAP[spId] || DEX.at(0));
-    const grid = (SHAPES[info.shape] || SHAPES.blob).at(0);
-    const pal = locked ? { K: '#1e293b', B: '#334155', S: '#1e293b', W: '#334155' } : { K: '#0f172a', B: info.b, S: info.s, W: '#ffffff' };
+    const bank = (window.DW1_SPRITES && window.DW1_SPRITES[info.shape]) || SHAPES[info.shape] || SHAPES.blob;
+    const grid = bank.at(poseIdx % bank.length);
+    const pal = locked ? { K: '#1e293b', B: '#334155', S: '#1e293b', A: '#334155', W: '#334155' } : { K: '#0f172a', B: info.b, S: info.s, A: '#ef4444', W: '#ffffff' };
     for (let r = 0; r < grid.length; r++) {
       const row = grid.at(r);
       for (let c = 0; c < row.length; c++) {
@@ -272,7 +273,7 @@
         else { if (anim.t % 6 < 3) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 240, 126); } drawSpecies(ctx, st.species, 96, 60, 3.5, false, false); }
         if (anim.t >= anim.dur) anim = null;
       } else {
-        drawSpecies(ctx, st.species, petX, 64 + bounce, 3, petDir < 0, false);
+        const pIdx = Math.floor(frame / 14) % 2; drawSpecies(ctx, st.species, petX, 54 + bounce, 3, petDir < 0, false, pIdx);
         ctx.fillStyle = '#78350f';
         for (let i = 0; i < st.poops; i++) { ctx.fillRect(208 - i * 20, 86, 12, 7); ctx.fillRect(211 - i * 20, 82, 6, 4); }
         if (st.sleeping) { ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace'; ctx.fillText('Zzz', petX + 34, 46 - (frame % 22) * 0.6); }
