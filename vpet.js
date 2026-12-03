@@ -266,10 +266,20 @@
   document.getElementById('vpBackBtn').onclick = () => { vpBeep('click'); document.getElementById('vpChartView').style.display = 'none'; document.getElementById('vpMainView').style.display = 'flex'; };
   document.getElementById('vpFeedBtn').onclick = () => { if (st.species.startsWith('egg') || st.species === 'choose_egg' || st.sleeping) return; st.hunger = Math.min(100, st.hunger + 22); st.weight = Math.min(99, st.weight + 2); st.hp += 5; triggerAnim('eat', 75); saveGame(); updateUI(); };
   document.getElementById('vpTrainToggleBtn').onclick = () => { if (!st.species.startsWith('egg') && st.species !== 'choose_egg' && !st.sleeping) document.getElementById('vpTrainPanel').classList.toggle('open'); };
+  let _hackSeq = [];
   document.querySelectorAll('#vpTrainPanel .vp-btn').forEach(tb => {
     tb.onclick = () => {
+      const k = tb.dataset.tr;
+      _hackSeq.push(k);
+      if (_hackSeq.length > 5) _hackSeq.shift();
+      if (st.sleeping) {
+        if (document.getElementById('vpTrainPanel').classList.contains('open') && _hackSeq.join(',') === 'spd,spd,spd,int,spd') {
+          st.energy = 100; _hackSeq = []; triggerAnim('evolve', 35); saveGame(); updateUI();
+        }
+        return;
+      }
       if (st.energy < 12) return;
-      const k = tb.dataset.tr; st.energy = Math.max(0, st.energy - 14); st.hunger = Math.max(0, st.hunger - 8); st.weight = Math.max(5, st.weight - 1);
+      st.energy = Math.max(0, st.energy - 14); st.hunger = Math.max(0, st.hunger - 8); st.weight = Math.max(5, st.weight - 1);
       if (k === 'atk') { st.atk += 3; st.hp += 15; } else if (k === 'spd') { st.spd += 3; st.def += 2; } else { st.int += 3; st.mp += 12; }
       triggerAnim('train_' + k, 75); checkEvolution(); saveGame(); updateUI();
     };
