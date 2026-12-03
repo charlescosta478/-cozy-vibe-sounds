@@ -141,7 +141,7 @@
       ctx.fillStyle = '#9bbc0f'; ctx.fillText(dialogBox.title, 12, 19);
       ctx.fillStyle = '#0f380f';
       ctx.fillText(dialogBox.l1, 12, 36); ctx.fillText(dialogBox.l2, 12, 50); ctx.fillText(dialogBox.l3, 12, 64);
-      ctx.fillText('[B] CONFIRMAR', 38, 82);
+      ctx.fillText('[A] CONFIRMAR', 38, 82);
     } else if (mode === 'status') {
       const info = ROSTER.find(r => r.id === st.sp) || { n: 'Digitama', st: 'Ovo' };
       const winPct = st.battles ? Math.round((st.wins / st.battles) * 100) : 0;
@@ -152,7 +152,7 @@
     else if (mode === 'lights') { ctx.fillText('LUZ DA TELA:', 14, 22); ctx.fillText((subIdx === 0 ? '> ' : '  ') + 'ACESA (ON)', 14, 48); ctx.fillText((subIdx === 1 ? '> ' : '  ') + 'APAGADA (OFF)', 14, 70); }
     else if (mode === 'train') {
       trainBar += trainDir * 0.55; if (trainBar >= 100) { trainBar = 100; trainDir = -1; } if (trainBar <= 0) { trainBar = 0; trainDir = 1; }
-      ctx.fillText('APERTE [B] NO ALVO!', 14, 22); ctx.strokeStyle = '#0f380f'; ctx.strokeRect(20, 42, 120, 16); ctx.fillRect(84, 42, 26, 16); ctx.fillRect(20, 46, Math.round(trainBar * 1.2), 8);
+      ctx.fillText('APERTE [A] NO ALVO!', 14, 22); ctx.strokeStyle = '#0f380f'; ctx.strokeRect(20, 42, 120, 16); ctx.fillRect(84, 42, 26, 16); ctx.fillRect(20, 46, Math.round(trainBar * 1.2), 8);
     } else if (mode === 'train_anim' && battleInfo) {
       battleInfo.t++; ctx.fillText('TREINANDO...', 38, 18);
       drawPx((window.BANDAI_DM[st.sp] || window.BANDAI_DM.agumon).at(Math.floor(frame / 12) % 2), 16, 36, 3, false);
@@ -209,15 +209,8 @@
   }
 
   document.querySelectorAll('.dm-ico').forEach(el => { el.onclick = () => { selIcon = Number(el.dataset.i); execIcon(selIcon); }; });
-  canvas.onclick = () => { if (mode === 'dialog') { dialogBox = null; mode = 'walk'; beep('780'); } else if (mode === 'train') document.getElementById('dmBtnB').click(); };
+  canvas.onclick = () => { if (mode === 'dialog') { dialogBox = null; mode = 'walk'; beep('780'); } else if (mode === 'train') document.getElementById('dmBtnA').click(); };
   document.getElementById('dmBtnA').onclick = () => {
-    if (mode === 'dialog' || mode === 'train_anim' || mode === 'battle') return;
-    beep('780');
-    if (mode === 'status') statPage = (statPage + 1) % 3;
-    else if (mode === 'feed' || mode === 'lights') subIdx = (subIdx + 1) % 2;
-    else { selIcon = (selIcon + 1) % 8; syncIcons(); }
-  };
-  document.getElementById('dmBtnB').onclick = () => {
     if (mode === 'dialog') { dialogBox = null; mode = 'walk'; beep('780'); return; }
     if (mode === 'train_anim' || mode === 'battle') return;
     if (mode === 'status') { beep('780'); statPage = (statPage + 1) % 3; }
@@ -236,13 +229,20 @@
     } else if (selIcon >= 0) execIcon(selIcon);
     syncIcons();
   };
-  document.getElementById('dmBtnC').onclick = () => {
+  document.getElementById('dmBtnB').onclick = () => {
     if (mode === 'dialog') { dialogBox = null; mode = 'walk'; beep('520'); return; }
     if (mode === 'train_anim' || mode === 'battle') return;
     if (mode !== 'walk') { mode = 'walk'; beep('520'); }
     else if (selIcon >= 0) { selIcon = -1; beep('520'); }
     else { st.sound = !st.sound; if (st.sound) cry(st.sp); save(); }
     syncIcons();
+  };
+  document.getElementById('dmBtnC').onclick = () => {
+    if (mode === 'dialog' || mode === 'train_anim' || mode === 'battle') return;
+    beep('780');
+    if (mode === 'status') statPage = (statPage + 1) % 3;
+    else if (mode === 'feed' || mode === 'lights') subIdx = (subIdx + 1) % 2;
+    else { selIcon = (selIcon + 1) % 8; syncIcons(); }
   };
   btn.onclick = () => { modal.classList.add('open'); cry(st.sp); syncIcons(); requestAnimationFrame(renderLcd); };
   document.getElementById('closeVpetBtn').onclick = () => modal.classList.remove('open');
