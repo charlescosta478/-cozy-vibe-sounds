@@ -465,8 +465,7 @@ const autoTracks = {
         "wallpapers/pokemon/dd45e0b062d40a6c40ac95717dbe842d%20%281%29.jpg",
         "wallpapers/pokemon/dd66b5754c77ccee50d2de8f2ccfeb84.jpg",
         "wallpapers/pokemon/de3d303ff49ee11df36bfe19ff68ff647.jpg",
-        "wallpapers/pokemon/ded886503649b959de5ff3938e7096619.jpg",
-        "wallpapers/pokemon/def74e054cb3f08857883760b2c69d7bb.jpg"
+        "wallpapers/pokemon/ded886503649b959de5ff3938e7096619.jpg"
       ],
       "night": [
         "wallpapers/pokemon/n02802df997d09a18e91ffe33c7169e75.jpg",
@@ -482,7 +481,8 @@ const autoTracks = {
         "wallpapers/pokemon/nc40152e327bec81b5a8dd61aeb10fe58.jpg",
         "wallpapers/pokemon/ncd9b9ee847c24e7641e942487265e964.jpg",
         "wallpapers/pokemon/ndab95bd1c806114cee688b7e7c139f8e.jpg",
-        "wallpapers/pokemon/ndaf6f38166469a02f922f5cfa474d64e.jpg"
+        "wallpapers/pokemon/ndaf6f38166469a02f922f5cfa474d64e.jpg",
+        "wallpapers/pokemon/nef74e054cb3f08857883760b2c69d7bb.jpg"
       ]
     },
     "studio_ghibli": {
