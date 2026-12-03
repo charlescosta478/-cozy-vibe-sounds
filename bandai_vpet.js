@@ -91,7 +91,7 @@
   }
 
   function evolveCheck() {
-    if (st.sp === 'egg' && st.ageSec >= 20) { st.sp = 'botamon'; unlock('botamon'); beep('523,659,784,1046'); anim = { t: 'evo', f: 60 }; save(); return; }
+    if (st.sp === 'egg' && st.ageSec >= 20) { st.sp = 'botamon'; unlock('botamon'); beep('523,659,784,1046'); anim = { t: 'evo', f: 220 }; save(); return; }
     const info = ROSTER.find(r => r.id === st.sp);
     if (!info || st.ageSec < info.minAge) return;
     let next = null;
@@ -116,7 +116,7 @@
     }
     if (next) {
       st.sp = next; unlock(next); document.body.classList.remove('idle-hide'); modal.classList.add('open');
-      mode = 'walk'; anim = { t: 'evo', f: 70 }; beep('523,659,784,659,784,1046'); save();
+      mode = 'walk'; anim = { t: 'evo', f: 220 }; beep('523,659,784,659,784,1046'); save();
     }
   }
 
@@ -165,15 +165,15 @@
       else { ctx.fillText(`ALBUM: ${st.unlocked.length}/14`, 10, 20); ctx.fillText(st.unlocked.slice(0, 4).join(', '), 10, 40); ctx.fillText(st.unlocked.slice(4, 8).join(', '), 10, 58); ctx.fillText(st.unlocked.slice(8, 14).join(', '), 10, 76); }
     } else if (mode === 'feed') { ctx.fillText('ALIMENTAR:', 14, 22); ctx.fillText((subIdx === 0 ? '> ' : '  ') + 'CARNE (+FOME)', 14, 48); ctx.fillText((subIdx === 1 ? '> ' : '  ') + 'VITAMINA (+DP)', 14, 70); }
     else if (mode === 'lights') { ctx.fillText('LUZ DA TELA:', 14, 22); ctx.fillText((subIdx === 0 ? '> ' : '  ') + 'ACESA (ON)', 14, 48); ctx.fillText((subIdx === 1 ? '> ' : '  ') + 'APAGADA (OFF)', 14, 70); }
-    else if (mode === 'train') {
-      trainBar += trainDir * 3.5; if (trainBar >= 100) { trainBar = 100; trainDir = -1; } if (trainBar <= 0) { trainBar = 0; trainDir = 1; }
+    else if (mode === 'call') { const m = st.sick ? 'DOENTE! USE [💉]' : (st.poops > 0 ? 'SUJO! USE [🚽]' : (st.hunger === 0 ? 'FOME! USE [🍖]' : (st.strength === 0 ? 'FRACO! VITAMINA' : ((st.sleepy && st.lightsOn) ? 'SONO! APAGUE [💡]' : 'TUDO OK!')))); ctx.fillText('CHAMADO:', 14, 24); ctx.fillText(m, 14, 52); ctx.fillText('[B] CONFIRMAR', 34, 84); } else if (mode === 'train_res' && battleInfo) { battleInfo.t++; drawPx((window.BANDAI_DM[st.sp]||window.BANDAI_DM.agumon).at(Math.floor(frame/10)%2), 18, 34, 3, false); if (battleInfo.t < 85) { ctx.fillRect(66 + (battleInfo.t/85)*62, 48, 10, 8); if (!battleInfo.won || battleInfo.t < 75) ctx.fillRect(130, 34, 14, 36); } else { ctx.fillText(battleInfo.won ? 'TREINO PERFEITO!' : 'QUASE!', 18, 22); ctx.fillText('[B] CONFIRMAR', 34, 86); } } else if (mode === 'train') {
+      trainBar += trainDir * 1.25; if (trainBar >= 100) { trainBar = 100; trainDir = -1; } if (trainBar <= 0) { trainBar = 0; trainDir = 1; }
       ctx.fillText('APERTE [B] NO ALVO!', 14, 22); ctx.strokeStyle = '#0f380f'; ctx.strokeRect(20, 42, 120, 16); ctx.fillRect(88, 42, 24, 16); ctx.fillRect(20, 46, Math.round(trainBar * 1.2), 8);
     } else if (mode === 'battle' && battleInfo) {
       battleInfo.t++; ctx.fillText(`${battleInfo.me} VS ${battleInfo.foe}`, 10, 20);
       const bank = window.BANDAI_DM[st.sp] || window.BANDAI_DM.agumon;
       drawPx(bank.at(Math.floor(frame / 10) % 2), 16, 36, 3, false); drawPx(window.BANDAI_DM[battleInfo.foeId].at(Math.floor(frame / 10) % 2), 96, 36, 3, true);
-      if (battleInfo.t < 45) ctx.fillRect(58 + ((battleInfo.t % 15) / 15) * 40, 52, 8, 6);
-      else { ctx.fillText(battleInfo.won ? 'VITORIA! (+WIN%)' : 'DERROTA...', 22, 88); if (battleInfo.t >= 85) { mode = 'walk'; battleInfo = null; } }
+      if (battleInfo.t < 150) ctx.fillRect(58 + ((battleInfo.t % 15) / 15) * 40, 52, 8, 6);
+      else { ctx.fillText(battleInfo.won ? 'VITORIA! (+WIN%)' : 'DERROTA...', 22, 88); ctx.fillText('[B] CONFIRMAR', 34, 72); }
     } else {
       if (st.lightsOn && !anim && st.sp !== 'egg' && frame % 4 === 0) { petX += petDir * 1.5; if (petX > 96) petDir = -1; if (petX < 16) petDir = 1; }
       const bank = window.BANDAI_DM[st.sp] || window.BANDAI_DM.egg, pose = bank.at(Math.floor(frame / 14) % bank.length);
@@ -206,7 +206,7 @@
       battleInfo = { me: st.sp.toUpperCase(), foe: foeId.toUpperCase(), foeId, won, t: 0 }; mode = 'battle'; beep('523,784,1046'); save();
     } else if (idx === 4) { st.poops = 0; anim = { t: 'clean', f: 40 }; beep('440,660,880'); save(); }
     else if (idx === 5) { mode = 'lights'; subIdx = st.lightsOn ? 0 : 1; }
-    else if (idx === 6 && st.sick) { st.sick = false; beep('660,880,1046'); save(); }
+    else if (idx === 6 && st.sick) { st.sick = false; beep('660,880,1046'); save(); } else if (idx === 7) { mode = 'call'; }
     syncIcons();
   }
 
@@ -219,11 +219,11 @@
       else { st.strength = Math.min(4, st.strength + 1); st.dp = Math.min(20, st.dp + 2); st.weight = Math.min(99, st.weight + 2); if (Math.random() < 0.18) st.sick = true; }
       anim = { t: 'eat', f: 40 }; mode = 'walk'; beep('520,660,780'); save();
     } else if (mode === 'lights') { st.lightsOn = (subIdx === 0); mode = 'walk'; beep('660'); save(); }
-    else if (mode === 'train') {
+    else if (mode === 'call') { const m = st.sick ? 'DOENTE! USE [💉]' : (st.poops > 0 ? 'SUJO! USE [🚽]' : (st.hunger === 0 ? 'FOME! USE [🍖]' : (st.strength === 0 ? 'FRACO! VITAMINA' : ((st.sleepy && st.lightsOn) ? 'SONO! APAGUE [💡]' : 'TUDO OK!')))); ctx.fillText('CHAMADO:', 14, 24); ctx.fillText(m, 14, 52); ctx.fillText('[B] CONFIRMAR', 34, 84); } else if (mode === 'train_res' && battleInfo) { battleInfo.t++; drawPx((window.BANDAI_DM[st.sp]||window.BANDAI_DM.agumon).at(Math.floor(frame/10)%2), 18, 34, 3, false); if (battleInfo.t < 85) { ctx.fillRect(66 + (battleInfo.t/85)*62, 48, 10, 8); if (!battleInfo.won || battleInfo.t < 75) ctx.fillRect(130, 34, 14, 36); } else { ctx.fillText(battleInfo.won ? 'TREINO PERFEITO!' : 'QUASE!', 18, 22); ctx.fillText('[B] CONFIRMAR', 34, 86); } } else if (mode === 'train') {
       st.dp = Math.max(0, st.dp - 2); st.weight = Math.max(1, st.weight - 1);
       if (trainBar >= 55 && trainBar <= 82) { st.effort++; beep('659,880,1046'); } else beep('330,260');
-      mode = 'walk'; evolveCheck(); save();
-    } else if (selIcon >= 0) execIcon(selIcon);
+      battleInfo = { won: (trainBar >= 52 && trainBar <= 84), t: 0 }; mode = 'train_res'; evolveCheck(); save();
+    } else if (mode === 'call' || ((mode === 'train_res' || mode === 'battle') && battleInfo && battleInfo.t >= 85)) { mode = 'walk'; battleInfo = null; beep('780'); } else if (selIcon >= 0) execIcon(selIcon);
     syncIcons();
   };
   document.getElementById('dmBtnC').onclick = () => { if (mode !== 'walk') { mode = 'walk'; beep('520'); } else if (selIcon >= 0) { selIcon = -1; beep('520'); } else { st.sound = !st.sound; if (st.sound) beep('880'); save(); } syncIcons(); };
