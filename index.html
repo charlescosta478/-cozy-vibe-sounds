@@ -1097,9 +1097,11 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     function applyProportionalAmbVol() {
       const ma = document.getElementById('musicAudio');
       if (!ma || typeof ambAudios === 'undefined') return;
-      const targetVol = Math.max(0, Math.min(1, ma.volume * 0.25));
       ambAudios.forEach(x => {
-        if (x && x.audio) x.audio.volume = targetVol;
+        if (x && x.audio) {
+          const ratio = (x.id === 'vento' || x.id === 'oceano') ? 0.40 : 0.25;
+          x.audio.volume = Math.max(0, Math.min(1, ma.volume * ratio));
+        }
       });
     }
 
