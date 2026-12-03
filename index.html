@@ -1156,5 +1156,19 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     wakeUI();
   })();
 </script>
+<script>
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+    if (e.key === 'ArrowRight' && typeof nextWallpaper === 'function') {
+      e.preventDefault(); nextWallpaper();
+    } else if (e.key === 'ArrowLeft' && typeof prevWallpaper === 'function') {
+      e.preventDefault(); prevWallpaper();
+    } else if (e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+  });
+</script>
 </body>
 </html>
