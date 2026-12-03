@@ -136,7 +136,36 @@
   const bubbleEl = document.createElement('div'); bubbleEl.className = 'vp-bubble'; bubbleEl.style.display = 'none'; document.body.appendChild(bubbleEl);
   const triggerAnim = (type, dur = 75) => { anim = { type, t: 0, dur }; vpBeep(type.startsWith('train') ? 'train' : type); };
 
+  const _pngCache = {}, _pngMiss = {};
+  function getPngSprite(spId) {
+    if (_pngMiss[spId] || spId.startsWith('egg') || spId === 'choose_egg') return null;
+    if (!_pngCache[spId]) {
+      const im = new Image();
+      im.onerror = () => { _pngMiss[spId] = true; };
+      im.src = 'sprites/' + spId + '.png';
+      _pngCache[spId] = im;
+    }
+    const im = _pngCache[spId];
+    return (im && im.complete && im.naturalWidth > 0) ? im : null;
+  }
   function drawSpecies(tCtx, spId, x, y, sc, flip, locked, poseIdx = 0) {
+    const png = getPngSprite(spId);
+    if (png) {
+      const size = Math.round(sc * 15);
+      const bob = (poseIdx % 2) * (sc > 2 ? 2 : 0);
+      tCtx.save();
+      tCtx.imageSmoothingEnabled = false;
+      if (locked) tCtx.filter = 'brightness(0) opacity(0.38)';
+      if (flip) {
+        tCtx.translate(Math.round(x + size), Math.round(y - size * 0.25 + bob));
+        tCtx.scale(-1, 1);
+        tCtx.drawImage(png, 0, 0, size, size);
+      } else {
+        tCtx.drawImage(png, Math.round(x), Math.round(y - size * 0.25 + bob), size, size);
+      }
+      tCtx.restore();
+      return;
+    }
     const egg = EGGS.find(e => e.id === spId);
     const info = egg ? { shape: 'egg', b: egg.body, s: egg.sub } : (DEX_MAP[spId] || DEX.at(0));
     const bank = (window.DW1_SPRITES && window.DW1_SPRITES[info.shape]) || SHAPES[info.shape] || SHAPES.blob;
