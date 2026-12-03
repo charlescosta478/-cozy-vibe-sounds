@@ -1073,15 +1073,15 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
         if (typeof ambAudios === 'undefined') return;
         const found = ambAudios.find(x => x.id === item.id);
         if (!found) return;
-        const willEnable = found.audio.muted || found.audio.paused;
+        if (!found._s && found.audio.src) found._s = found.audio.src; const willEnable = found.audio.muted || found.audio.paused;
         if (found.muteBtn) found.muteBtn.click();
         if (willEnable) {
-          syncAmbVolume();
+          if (!found.audio.src && found._s) found.audio.src = found._s; syncAmbVolume();
           found.audio.muted = false;
           found.audio.play().catch(() => {}); setTimeout(syncAmbVolume, 50);
           b.classList.add('active');
         } else {
-          found.audio.muted = true;
+          found.audio.muted = true; found.audio.pause(); try { found.audio.removeAttribute('src'); found.audio.load(); } catch(e){}
           b.classList.remove('active');
         }
       };
