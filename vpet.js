@@ -191,7 +191,7 @@
         if (st.poopTimer > 0) {
           st.poopTimer -= 2;
           if (st.poopTimer <= 0) { st.poops = Math.min(4, st.poops + 1); st.careMistakes += 1; st.happy = Math.max(0, st.happy - 10); }
-        } else if (Math.random() < 0.025 && st.poops < 4) st.poopTimer = 26;
+        } else if (Math.random() < 0.025 && st.poops < 4) st.poopTimer = 120;
         if (st.hunger === 0 && Math.random() < 0.04) st.careMistakes += 1;
       }
       if (!st.sleeping && st.energy >= 98) { fullEnergySec += 2; if (fullEnergySec >= 300) st.happy = Math.max(0, st.happy - 0.35); }
