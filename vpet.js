@@ -125,7 +125,8 @@
   modal.innerHTML = `<div class="modal-header"><span id="vpHeaderTitle">🥚 Digitama</span><div class="vp-top-actions"><button class="vp-mini-pill" id="vpSfxBtn">🔊</button><button class="vp-mini-pill" id="vpChartBtn">📜 Histórico</button><button class="vp-mini-pill" id="vpSaveCodeBtn">💾</button><button class="close-modal" id="closeVpetBtn">✕</button></div></div><div id="vpMainView" style="display:flex;flex-direction:column;gap:7px;"><div class="vp-screen-wrap" style="background:#7dd3fc"><canvas id="vpetCanvas" width="240" height="126"></canvas></div><div id="vpEggChooser" class="vp-subpanel"><b>Escolha sua Digitama inicial:</b><div class="vp-egg-grid" id="vpEggGrid"></div></div><div class="vp-bars" style="grid-template-columns:repeat(4,1fr);gap:4px;"><div class="vp-bar-box">🍖 <b id="vpHungerTxt">80%</b><div class="vp-bar-fill" id="vpHungerBar" style="width:80%"></div></div><div class="vp-bar-box">⚡ <b id="vpEnergyTxt">90%</b><div class="vp-bar-fill" id="vpEnergyBar" style="width:90%;background:#facc15"></div></div><div class="vp-bar-box">😊 <b id="vpHappyTxt">70%</b><div class="vp-bar-fill" id="vpHappyBar" style="width:70%;background:#f472b6"></div></div><div class="vp-bar-box">⏳ <b id="vpLifeTxt">100%</b><div class="vp-bar-fill" id="vpLifeBar" style="width:100%;background:#4ade80"></div></div></div><div class="vp-actions" style="grid-template-columns:repeat(5,1fr);gap:4px;"><button class="vp-btn" id="vpFeedBtn"><span>🍖</span><span>Carne</span></button><button class="vp-btn" id="vpTrainToggleBtn"><span>🏋️</span><span>Treinar</span></button><button class="vp-btn" id="vpPlayBtn"><span>🎾</span><span>Brincar</span></button><button class="vp-btn" id="vpToiletBtn"><span>🚽</span><span>Privada</span></button><button class="vp-btn" id="vpSleepBtn"><span>💤</span><span>Dormir</span></button></div><div class="vp-subpanel" id="vpTrainPanel"><div class="vp-train-grid" style="grid-template-columns:repeat(3,1fr);gap:4px;"><button class="vp-btn" data-tr="hp"><span>❤️</span><span>HP</span></button><button class="vp-btn" data-tr="mp"><span>💎</span><span>MP</span></button><button class="vp-btn" data-tr="atk"><span>⚔️</span><span>Ataque</span></button><button class="vp-btn" data-tr="def"><span>🛡️</span><span>Defesa</span></button><button class="vp-btn" data-tr="spd"><span>💨</span><span>Veloc.</span></button><button class="vp-btn" data-tr="int"><span>💡</span><span>Intelecto</span></button></div></div><div class="vp-subpanel open"><div class="vp-stats-grid" style="grid-template-columns:repeat(4,1fr);gap:4px;" id="vpStatsGrid"></div></div></div><div id="vpChartView" style="display:none;flex-direction:column;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;"><b>📜 Histórico (<span id="vpDexCount">0</span>/62)</b><button class="vp-mini-pill" id="vpBackBtn">← Voltar</button></div><div class="vp-chart-wrap" id="vpChartWrap"></div></div>`;
   document.body.appendChild(modal);
   const canvas = document.getElementById('vpetCanvas'), ctx = canvas.getContext('2d');
-  let anim = null, petX = 96, petDir = 1, frame = 0, _hackSeq = [];
+  let anim = null, petX = 96, petDir = 1, frame = 0, _hackSeq = [], fullEnergySec = 0, curPhrase = '';
+  const bubbleEl = document.createElement('div'); bubbleEl.className = 'vp-bubble'; bubbleEl.style.display = 'none'; document.body.appendChild(bubbleEl);
   const triggerAnim = (type, dur = 75) => { anim = { type, t: 0, dur }; vpBeep(type.startsWith('train') ? 'train' : type); };
 
   function drawSpecies(tCtx, spId, x, y, sc, flip, locked) {
@@ -184,8 +185,19 @@
         } else if (Math.random() < 0.025 && st.poops < 4) st.poopTimer = 26;
         if (st.hunger === 0 && Math.random() < 0.04) st.careMistakes += 1;
       }
-      const needAlert = !st.sleeping && (st.hunger < 30 || st.energy < 25 || st.poopTimer > 0 || st.poops > 0);
-      btn.innerHTML = needAlert ? '🥚 V-Pet ❗' : '🥚 V-Pet';
+      if (!st.sleeping && st.energy >= 98) { fullEnergySec += 2; if (fullEnergySec >= 300) st.happy = Math.max(0, st.happy - 0.35); }
+      else { fullEnergySec = 0; }
+      curPhrase = '';
+      if (!st.sleeping) {
+        if (st.poopTimer > 0 || st.poops > 0) curPhrase = 'banheiro!';
+        else if (st.hunger < 35) curPhrase = 'preciso comer';
+        else if (st.energy < 25) curPhrase = 'preciso dormir';
+        else if (st.happy < 45) curPhrase = 'quero brincar';
+        else if (fullEnergySec >= 300) curPhrase = 'estou entediado';
+      }
+      btn.innerHTML = '🥚 V-Pet';
+      bubbleEl.textContent = curPhrase;
+      bubbleEl.style.display = curPhrase ? 'block' : 'none';
       if (st.careMistakes >= 8 || st.ageSec >= st.lifeMax) rebornToEgg();
     }
     checkEvolution(); if (modal.classList.contains('open')) updateUI(); saveGame();
@@ -256,8 +268,13 @@
         for (let i = 0; i < st.poops; i++) { ctx.fillRect(208 - i * 20, 86, 12, 7); ctx.fillRect(211 - i * 20, 82, 6, 4); }
         if (st.sleeping) { ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace'; ctx.fillText('Zzz', petX + 34, 46 - (frame % 22) * 0.6); }
         else if (!st.species.startsWith('egg')) {
-          const need = st.poopTimer > 0 ? '🚽' : (st.hunger < 30 ? '🍖' : (st.energy < 25 ? '💤' : ''));
-          if (need && frame % 30 < 20) { ctx.fillStyle = '#ffffff'; ctx.fillRect(petX + 12, 34, 22, 18); ctx.font = '12px sans-serif'; ctx.fillText(need, petX + 16, 48); }
+          if (curPhrase && frame % 45 < 32) {
+            ctx.font = 'bold 9px sans-serif';
+            const tw = ctx.measureText(curPhrase).width + 10;
+            const bx = Math.max(4, Math.min(236 - tw, petX + 12 - tw / 2));
+            ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.fillRect(bx, 32, tw, 15);
+            ctx.fillStyle = '#f8fafc'; ctx.fillText(curPhrase, bx + 5, 42);
+          }
         }
       }
     }
@@ -270,7 +287,7 @@
   document.getElementById('vpChartBtn').onclick = () => { vpBeep('click'); renderChart(); document.getElementById('vpMainView').style.display = 'none'; document.getElementById('vpChartView').style.display = 'flex'; };
   document.getElementById('vpBackBtn').onclick = () => { vpBeep('click'); document.getElementById('vpChartView').style.display = 'none'; document.getElementById('vpMainView').style.display = 'flex'; };
   document.getElementById('vpFeedBtn').onclick = () => { if (st.species.startsWith('egg') || st.species === 'choose_egg' || st.sleeping) return; st.hunger = Math.min(100, st.hunger + 25); st.weight = Math.min(99, st.weight + 1); triggerAnim('eat', 70); saveGame(); updateUI(); };
-  document.getElementById('vpPlayBtn').onclick = () => { if (st.species.startsWith('egg') || st.species === 'choose_egg' || st.sleeping) return; st.happy = Math.min(100, st.happy + 18); st.weight = Math.max(5, st.weight - 1); triggerAnim('play', 70); saveGame(); updateUI(); };
+  document.getElementById('vpPlayBtn').onclick = () => { if (st.species.startsWith('egg') || st.species === 'choose_egg' || st.sleeping) return; st.happy = Math.min(100, st.happy + 18); fullEnergySec = 0; st.weight = Math.max(5, st.weight - 1); triggerAnim('play', 70); saveGame(); updateUI(); };
   document.getElementById('vpTrainToggleBtn').onclick = () => { if (!st.species.startsWith('egg') && st.species !== 'choose_egg' && !st.sleeping) document.getElementById('vpTrainPanel').classList.toggle('open'); };
   document.querySelectorAll('#vpTrainPanel .vp-btn').forEach(tb => {
     tb.onclick = () => {

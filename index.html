@@ -295,7 +295,12 @@
     background: radial-gradient(ellipse 58% 62% at 50% 50%, rgba(10, 15, 28, 0.28) 0%, rgba(10, 15, 28, 0.10) 52%, rgba(10, 15, 28, 0) 78%) !important;
   }
 </style>
-</head>
+<style>
+  .vp-bubble { position: fixed; right: 206px; bottom: 62px; background: rgba(15,23,42,0.88); color: #f8fafc; border: 1px solid rgba(56,189,248,0.55); border-radius: 12px; padding: 4px 10px; font-size: 11px; font-weight: 600; z-index: 31; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,0.45); white-space: nowrap; transition: opacity 0.25s ease !important; }
+  .vp-bubble::after { content: ""; position: absolute; bottom: -5px; right: 18px; border-width: 5px 5px 0; border-style: solid; border-color: rgba(56,189,248,0.55) transparent transparent; }
+  body.idle-hide .vp-bubble { opacity: 0 !important; transition: opacity 1.5s ease !important; }
+  @media (max-width: 760px) { .vp-bubble { right: 16px !important; bottom: 208px !important; } }
+</style></head>
 <body>
   <canvas id="atmosCanvas"></canvas>
   <div class="candle-overlay" id="candleOverlay"></div>
