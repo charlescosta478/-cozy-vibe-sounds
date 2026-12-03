@@ -181,7 +181,7 @@
   .hud-row input[type="range"] { flex: 1; height: 4px; accent-color: #38bdf8; cursor: pointer; margin: 0; }
   .contact-corner-btn { position: fixed; right: 16px; bottom: 16px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(15,23,42,0.52); color: #f8fafc; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; z-index: 30; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0,0,0,0.35); transition: all 0.2s ease; }
   .contact-corner-btn:hover { background: rgba(30,41,59,0.8); }
-  #trackModal.open, #contactModal.open, #helpModal.open { position: fixed !important; inset: auto !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: min(420px, 92vw) !important; max-height: 72vh !important; z-index: 999 !important; background: rgba(11,16,26,0.96) !important; border: 1px solid rgba(255,255,255,0.2) !important; border-radius: 18px !important; padding: 16px !important; box-shadow: 0 20px 50px rgba(0,0,0,0.8) !important; display: flex !important; flex-direction: column !important; }
+  #trackModal.open, #contactModal.open, #vpetModal.open, #helpModal.open { position: fixed !important; inset: auto !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: min(420px, 92vw) !important; max-height: 72vh !important; z-index: 999 !important; background: rgba(11,16,26,0.96) !important; border: 1px solid rgba(255,255,255,0.2) !important; border-radius: 18px !important; padding: 16px !important; box-shadow: 0 20px 50px rgba(0,0,0,0.8) !important; display: flex !important; flex-direction: column !important; }
   @media (max-width: 760px) { .bottom-hud { bottom: 68px; width: calc(100vw - 32px); } }
 </style>
 <style>
@@ -255,7 +255,26 @@
   .help-sec ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
   @media (max-width: 760px) { .help-corner-btn { bottom: 66px !important; right: 114px !important; } }
 </style>
-</head>
+<style>
+  .vpet-corner-btn { position: fixed; right: 206px; bottom: 16px; height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(15,23,42,0.52); color: #f8fafc; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; cursor: pointer; z-index: 30; backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0,0,0,0.35); transition: opacity 0.25s ease !important; }
+  body.idle-hide .vpet-corner-btn { opacity: 0 !important; pointer-events: none !important; transition: opacity 1.5s ease !important; }
+  #vpetModal.open { position: fixed !important; inset: auto !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: min(370px, 94vw) !important; z-index: 999 !important; background: rgba(11,16,26,0.97) !important; border: 1px solid rgba(255,255,255,0.22) !important; border-radius: 20px !important; padding: 14px !important; box-shadow: 0 24px 60px rgba(0,0,0,0.85) !important; display: flex !important; flex-direction: column !important; gap: 10px !important; }
+  .vp-top-actions { display: flex; align-items: center; gap: 6px; }
+  .vp-mini-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: #f8fafc; border-radius: 8px; padding: 3px 8px; font-size: 11px; cursor: pointer; }
+  .vp-screen-wrap { border-radius: 14px; overflow: hidden; border: 3px solid #334155; background: #9bbc0f; }
+  #vpetCanvas { width: 100%; height: 170px; display: block; image-rendering: pixelated; }
+  .vp-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11.5px; color: #cbd5e1; }
+  .vp-bar-box { background: rgba(255,255,255,0.06); padding: 5px 8px; border-radius: 8px; }
+  .vp-bar-fill { height: 5px; border-radius: 4px; background: #38bdf8; margin-top: 3px; transition: width 0.3s; }
+  .vp-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .vp-btn { background: rgba(30,41,59,0.85); border: 1px solid rgba(255,255,255,0.16); color: #f8fafc; border-radius: 10px; padding: 7px 4px; font-size: 11.5px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .vp-btn:hover { background: rgba(56,189,248,0.25); border-color: #38bdf8; }
+  .vp-subpanel { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 8px; font-size: 11.5px; color: #e2e8f0; display: none; }
+  .vp-subpanel.open { display: block; }
+  .vp-train-grid, .vp-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+  .vp-stat-chip { background: rgba(15,23,42,0.7); border-radius: 6px; padding: 4px; font-size: 11px; }
+  @media (max-width: 760px) { .vpet-corner-btn { bottom: 66px !important; right: 202px !important; padding: 0 10px; } }
+</style></head>
 <body>
   <canvas id="atmosCanvas"></canvas>
   <div class="candle-overlay" id="candleOverlay"></div>
@@ -1201,7 +1220,7 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
       }
       clearTimeout(_idleTimer);
       _idleTimer = setTimeout(() => {
-        if (document.querySelector('#trackModal.open, #contactModal.open, #helpModal.open')) return wakeUI();
+        if (document.querySelector('#trackModal.open, #contactModal.open, #vpetModal.open, #helpModal.open')) return wakeUI();
         document.body.classList.add('idle-hide');
       }, 30000);
     }
@@ -1304,5 +1323,6 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     document.body.appendChild(hBtn);
   })();
 </script>
+<script src="vpet.js"></script>
 </body>
 </html>
