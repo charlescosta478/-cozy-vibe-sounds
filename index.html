@@ -181,7 +181,7 @@
   .hud-row input[type="range"] { flex: 1; height: 4px; accent-color: #38bdf8; cursor: pointer; margin: 0; }
   .contact-corner-btn { position: fixed; right: 16px; bottom: 16px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(15,23,42,0.52); color: #f8fafc; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; z-index: 30; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0,0,0,0.35); transition: all 0.2s ease; }
   .contact-corner-btn:hover { background: rgba(30,41,59,0.8); }
-  #trackModal.open, #contactModal.open { position: fixed !important; inset: auto !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: min(420px, 92vw) !important; max-height: 72vh !important; z-index: 999 !important; background: rgba(11,16,26,0.96) !important; border: 1px solid rgba(255,255,255,0.2) !important; border-radius: 18px !important; padding: 16px !important; box-shadow: 0 20px 50px rgba(0,0,0,0.8) !important; display: flex !important; flex-direction: column !important; }
+  #trackModal.open, #contactModal.open, #helpModal.open { position: fixed !important; inset: auto !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: min(420px, 92vw) !important; max-height: 72vh !important; z-index: 999 !important; background: rgba(11,16,26,0.96) !important; border: 1px solid rgba(255,255,255,0.2) !important; border-radius: 18px !important; padding: 16px !important; box-shadow: 0 20px 50px rgba(0,0,0,0.8) !important; display: flex !important; flex-direction: column !important; }
   @media (max-width: 760px) { .bottom-hud { bottom: 68px; width: calc(100vw - 32px); } }
 </style>
 <style>
@@ -243,6 +243,17 @@
       right: 16px !important;
     }
   }
+</style>
+<style>
+  .help-corner-btn { position: fixed; right: 118px; bottom: 16px; height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(15,23,42,0.52); color: #f8fafc; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; cursor: pointer; z-index: 30; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0,0,0,0.35); transition: opacity 0.25s ease, background 0.2s ease !important; }
+  .help-corner-btn:hover { background: rgba(30,41,59,0.8); }
+  body.idle-hide .help-corner-btn { opacity: 0 !important; pointer-events: none !important; transition: opacity 1.5s ease !important; }
+  #helpModal.open { position: fixed !important; inset: auto !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: min(430px, 92vw) !important; max-height: 78vh !important; z-index: 999 !important; background: rgba(11,16,26,0.96) !important; border: 1px solid rgba(255,255,255,0.2) !important; border-radius: 18px !important; padding: 16px !important; box-shadow: 0 20px 50px rgba(0,0,0,0.8) !important; display: flex !important; flex-direction: column !important; }
+  .help-body { overflow-y: auto; font-size: 13px; line-height: 1.5; color: #e2e8f0; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
+  .help-sec { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 12px; }
+  .help-sec h4 { margin: 0 0 6px 0; font-size: 13.5px; color: #38bdf8; }
+  .help-sec ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+  @media (max-width: 760px) { .help-corner-btn { bottom: 66px !important; right: 114px !important; } }
 </style>
 </head>
 <body>
@@ -1190,7 +1201,7 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
       }
       clearTimeout(_idleTimer);
       _idleTimer = setTimeout(() => {
-        if (document.querySelector('#trackModal.open, #contactModal.open')) return wakeUI();
+        if (document.querySelector('#trackModal.open, #contactModal.open, #helpModal.open')) return wakeUI();
         document.body.classList.add('idle-hide');
       }, 30000);
     }
@@ -1226,6 +1237,71 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
     if (ma) ma.addEventListener('volumechange', lockMaxVolume);
     setInterval(lockMaxVolume, 500);
     lockMaxVolume();
+  })();
+</script>
+<script>
+  (() => {
+    // 1. Segurar o dedo na tela (celular) para entrar/sair de Fullscreen
+    let holdTimer = null, startX = 0, startY = 0;
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      if (e.target.closest('button, input, .bottom-hud, .mini-bar, .right-tools, .track-modal')) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+          if (typeof showTap === 'function') showTap('⛶');
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+          if (typeof showTap === 'function') showTap('🗗');
+        }
+      }, 600);
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (!holdTimer || !e.touches.length) return;
+      if (Math.hypot(e.touches[0].clientX - startX, e.touches[0].clientY - startY) > 12) clearTimeout(holdTimer);
+    }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(ev => document.addEventListener(ev, () => clearTimeout(holdTimer), { passive: true }));
+
+    // 2. Modal e botao de Ajuda (mesmo padrao visual do Contato)
+    const modal = document.createElement('div');
+    modal.className = 'track-modal';
+    modal.id = 'helpModal';
+    modal.innerHTML = `
+      <div class="modal-header"><span>❓ Como usar</span><button class="close-modal" id="closeHelpBtn">✕</button></div>
+      <div class="help-body">
+        <div class="help-sec">
+          <h4>💻 PC</h4>
+          <ul>
+            <li><b>Espaço:</b> Play ou Pause na música.</li>
+            <li><b>Tecla F:</b> Entrar ou sair de tela cheia.</li>
+            <li><b>Setas ← / → ou setas nas bordas:</b> Mudar o wallpaper.</li>
+            <li><b>Ícones 🌧️ 🍃 🌊:</b> Ligar/desligar chuva, vento ou mar junto com a música.</li>
+            <li><b>Compartilhar (WhatsApp):</b> Envia o link exibindo a música e o wallpaper atuais.</li>
+            <li><b>Sleep (⏱️):</b> Para a música automaticamente após 15, 30 ou 60 minutos.</li>
+          </ul>
+        </div>
+        <div class="help-sec">
+          <h4>📱 Celular</h4>
+          <ul>
+            <li><b>Segurar o dedo na tela:</b> Entrar ou sair de tela cheia.</li>
+            <li><b>Setas nas bordas da tela:</b> Mudar o wallpaper.</li>
+            <li><b>Ícones 🌧️ 🍃 🌊:</b> Ligar/desligar chuva, vento ou mar junto com a música.</li>
+            <li><b>Compartilhar (WhatsApp):</b> Envia o link exibindo a música e o wallpaper atuais.</li>
+            <li><b>Sleep (⏱️):</b> Para a música automaticamente após 15, 30 ou 60 minutos.</li>
+          </ul>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    document.getElementById('closeHelpBtn').onclick = () => modal.classList.remove('open');
+
+    const hBtn = document.createElement('button');
+    hBtn.className = 'help-corner-btn';
+    hBtn.innerHTML = '❓ Ajuda';
+    hBtn.onclick = () => modal.classList.add('open');
+    document.body.appendChild(hBtn);
   })();
 </script>
 </body>
