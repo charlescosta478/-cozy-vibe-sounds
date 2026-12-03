@@ -151,10 +151,19 @@
     triggerAnim('rebirth', 70); saveGame();
   }
 
+  function openVpetForEvo() {
+    document.body.classList.remove('idle-hide');
+    document.getElementById('vpChartView').style.display = 'none';
+    document.getElementById('vpMainView').style.display = 'flex';
+    const wasClosed = !modal.classList.contains('open');
+    modal.classList.add('open');
+    updateUI();
+    if (wasClosed) requestAnimationFrame(renderLoop);
+  }
   function checkEvolution() {
     if (st.species === 'choose_egg') return;
     const egg = EGGS.find(e => e.id === st.species);
-    if (egg && st.ageSec >= 20) { st.species = egg.next; unlock(st.species); st.lifeMax = 3600; triggerAnim('evolve', 90); saveGame(); return; }
+    if (egg && st.ageSec >= 20) { st.species = egg.next; unlock(st.species); st.lifeMax = 3600; openVpetForEvo(); openVpetForEvo(); triggerAnim('evolve', 100); saveGame(); return; }
     const cur = DEX_MAP[st.species];
     if (!cur || !cur.ev.length) return;
     const reqAge = cur.st === 'Bebê I' ? 150 : (cur.st === 'Bebê II' ? 420 : (cur.st === 'Novato' ? 1100 : 2400));
@@ -169,7 +178,7 @@
       if (st.atk + st.def + st.int + st.spd < 110 || st.careMistakes > 3) return;
       next = cur.ev.at((st.atk + st.int) % cur.ev.length); st.lifeMax += 3600;
     }
-    st.species = next; unlock(next); triggerAnim('evolve', 95); saveGame();
+    st.species = next; unlock(next); openVpetForEvo(); triggerAnim('evolve', 100); saveGame();
   }
 
   setInterval(() => {
@@ -189,11 +198,11 @@
       else { fullEnergySec = 0; }
       curPhrase = '';
       if (!st.sleeping) {
-        if (st.poopTimer > 0 || st.poops > 0) curPhrase = 'banheiro!';
-        else if (st.hunger < 35) curPhrase = 'preciso comer';
-        else if (st.energy < 25) curPhrase = 'preciso dormir';
-        else if (st.happy < 45) curPhrase = 'quero brincar';
-        else if (fullEnergySec >= 300) curPhrase = 'estou entediado';
+        if (st.poopTimer > 0 || st.poops > 0) curPhrase = '🚽';
+        else if (st.hunger < 35) curPhrase = '🍖';
+        else if (st.energy < 25) curPhrase = '💤';
+        else if (st.happy < 45) curPhrase = '🎾';
+        else if (fullEnergySec >= 300) curPhrase = '🥱';
       }
       btn.innerHTML = '🥚 V-Pet';
       bubbleEl.textContent = curPhrase;
@@ -268,12 +277,9 @@
         for (let i = 0; i < st.poops; i++) { ctx.fillRect(208 - i * 20, 86, 12, 7); ctx.fillRect(211 - i * 20, 82, 6, 4); }
         if (st.sleeping) { ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace'; ctx.fillText('Zzz', petX + 34, 46 - (frame % 22) * 0.6); }
         else if (!st.species.startsWith('egg')) {
-          if (curPhrase && frame % 45 < 32) {
-            ctx.font = 'bold 9px sans-serif';
-            const tw = ctx.measureText(curPhrase).width + 10;
-            const bx = Math.max(4, Math.min(236 - tw, petX + 12 - tw / 2));
-            ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.fillRect(bx, 32, tw, 15);
-            ctx.fillStyle = '#f8fafc'; ctx.fillText(curPhrase, bx + 5, 42);
+          if (curPhrase && frame % 36 < 24) {
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(petX + 12, 32, 22, 18);
+            ctx.font = '13px sans-serif'; ctx.fillText(curPhrase, petX + 16, 46);
           }
         }
       }
