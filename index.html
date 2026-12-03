@@ -1074,15 +1074,15 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
         if (typeof ambAudios === 'undefined') return;
         const found = ambAudios.find(x => x.id === item.id);
         if (!found) return;
-        if (!found._s && found.audio.src) found._s = found.audio.src; const willEnable = found.audio.muted || found.audio.paused;
-        if (found.muteBtn) found.muteBtn.click();
+        const willEnable = found.audio.muted || found.audio.paused;
+        if (typeof found.setState === 'function') found.setState(willEnable, (item.id === 'vento' || item.id === 'oceano') ? 0.40 : 0.25); else if (found.muteBtn) found.muteBtn.click();
         if (willEnable) {
-          if (!found.audio.src && found._s) found.audio.src = found._s; syncAmbVolume();
+          syncAmbVolume();
           found.audio.muted = false;
           found.audio.play().catch(() => {}); setTimeout(syncAmbVolume, 50);
           b.classList.add('active');
         } else {
-          found.audio.muted = true; found.audio.pause(); try { found.audio.removeAttribute('src'); found.audio.load(); } catch(e){}
+          found.audio.muted = true; found.audio.pause();
           b.classList.remove('active');
         }
       };
