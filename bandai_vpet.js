@@ -151,14 +151,14 @@
     } else if (mode === 'feed') { ctx.fillText('ALIMENTAR:', 14, 22); ctx.fillText((subIdx === 0 ? '> ' : '  ') + 'CARNE (+FOME)', 14, 48); ctx.fillText((subIdx === 1 ? '> ' : '  ') + 'VITAMINA (+DP)', 14, 70); }
     else if (mode === 'lights') { ctx.fillText('LUZ DA TELA:', 14, 22); ctx.fillText((subIdx === 0 ? '> ' : '  ') + 'ACESA (ON)', 14, 48); ctx.fillText((subIdx === 1 ? '> ' : '  ') + 'APAGADA (OFF)', 14, 70); }
     else if (mode === 'train') {
-      trainBar += trainDir * 0.55; if (trainBar >= 100) { trainBar = 100; trainDir = -1; } if (trainBar <= 0) { trainBar = 0; trainDir = 1; }
+      trainBar += trainDir * 0.83; if (trainBar >= 100) { trainBar = 100; trainDir = -1; } if (trainBar <= 0) { trainBar = 0; trainDir = 1; }
       ctx.fillText('APERTE [A] NO ALVO!', 14, 22); ctx.strokeStyle = '#0f380f'; ctx.strokeRect(20, 42, 120, 16); ctx.fillRect(84, 42, 26, 16); ctx.fillRect(20, 46, Math.round(trainBar * 1.2), 8);
     } else if (mode === 'train_anim' && battleInfo) {
       battleInfo.t++; ctx.fillText('TREINANDO...', 38, 18);
       drawPx((window.BANDAI_DM[st.sp] || window.BANDAI_DM.agumon).at(Math.floor(frame / 12) % 2), 16, 36, 3, false);
-      ctx.fillRect(Math.round(64 + Math.min(1, battleInfo.t / 120) * 64), 48, 10, 8);
-      if (!battleInfo.won || battleInfo.t < 110) ctx.fillRect(130, 34, 14, 38);
-      if (battleInfo.t >= 135) { const d = battleInfo.dlg; battleInfo = null; openDialog(d.at(0), d.at(1), d.at(2), d.at(3)); }
+      ctx.fillRect(Math.round(64 + Math.min(1, battleInfo.t / 60) * 64), 48, 10, 8);
+      if (!battleInfo.won || battleInfo.t < 55) ctx.fillRect(130, 34, 14, 38);
+      if (battleInfo.t >= 68) { const d = battleInfo.dlg; battleInfo = null; openDialog(d.at(0), d.at(1), d.at(2), d.at(3)); }
     } else if (mode === 'battle' && battleInfo) {
       battleInfo.t++; ctx.fillText(`${battleInfo.me} VS ${battleInfo.foe}`, 10, 18);
       drawPx((window.BANDAI_DM[st.sp] || window.BANDAI_DM.agumon).at(Math.floor(frame / 14) % 2), 16, 34, 3, false);
