@@ -60,12 +60,34 @@
 
   const modal = document.createElement('div');
   modal.className = 'track-modal'; modal.id = 'vpetModal';
-  modal.innerHTML = `<div class="modal-header"><span id="vpHeaderTitle">🥚 Digitama</span><div class="vp-top-actions"><button class="vp-mini-pill" id="vpThemeToggle">🎨 Cor</button><button class="vp-mini-pill" id="vpSaveCodeBtn" title="Save">💾</button><button class="close-modal" id="closeVpetBtn">✕</button></div></div><div class="vp-screen-wrap"><canvas id="vpetCanvas" width="240" height="135"></canvas></div><div class="vp-bars"><div class="vp-bar-box">🍖 Fome: <b id="vpHungerTxt">80%</b><div class="vp-bar-fill" id="vpHungerBar" style="width:80%"></div></div><div class="vp-bar-box">⚡ Energia: <b id="vpEnergyTxt">90%</b><div class="vp-bar-fill" id="vpEnergyBar" style="width:90%;background:#facc15"></div></div></div><div class="vp-actions"><button class="vp-btn" id="vpFeedBtn"><span>🍖</span><span>Carne</span></button><button class="vp-btn" id="vpTrainToggleBtn"><span>🏋️</span><span>Treinar</span></button><button class="vp-btn" id="vpCleanBtn"><span>🧹</span><span>Limpar</span></button><button class="vp-btn" id="vpSleepBtn"><span>💤</span><span>Dormir</span></button></div><div class="vp-subpanel" id="vpTrainPanel"><div class="vp-train-grid"><button class="vp-btn" data-tr="atk"><span>🥊</span><span>Ataque/HP</span></button><button class="vp-btn" data-tr="spd"><span>🏃</span><span>Velocidade</span></button><button class="vp-btn" data-tr="int"><span>💡</span><span>Intelecto</span></button></div></div><div class="vp-subpanel open"><div class="vp-stats-grid" id="vpStatsGrid"></div></div>`;
+  modal.innerHTML = `<div class="modal-header"><span id="vpHeaderTitle">🥚 Digitama</span><div class="vp-top-actions"><button class="vp-mini-pill" id="vpSfxBtn" title="Som V-Pet">🔊</button><button class="vp-mini-pill" id="vpThemeToggle">🎨 Cor</button><button class="vp-mini-pill" id="vpSaveCodeBtn" title="Save">💾</button><button class="close-modal" id="closeVpetBtn">✕</button></div></div><div class="vp-screen-wrap"><canvas id="vpetCanvas" width="240" height="135"></canvas></div><div class="vp-bars"><div class="vp-bar-box">🍖 Fome: <b id="vpHungerTxt">80%</b><div class="vp-bar-fill" id="vpHungerBar" style="width:80%"></div></div><div class="vp-bar-box">⚡ Energia: <b id="vpEnergyTxt">90%</b><div class="vp-bar-fill" id="vpEnergyBar" style="width:90%;background:#facc15"></div></div></div><div class="vp-actions"><button class="vp-btn" id="vpFeedBtn"><span>🍖</span><span>Carne</span></button><button class="vp-btn" id="vpTrainToggleBtn"><span>🏋️</span><span>Treinar</span></button><button class="vp-btn" id="vpCleanBtn"><span>🧹</span><span>Limpar</span></button><button class="vp-btn" id="vpSleepBtn"><span>💤</span><span>Dormir</span></button></div><div class="vp-subpanel" id="vpTrainPanel"><div class="vp-train-grid"><button class="vp-btn" data-tr="atk"><span>🥊</span><span>Ataque/HP</span></button><button class="vp-btn" data-tr="spd"><span>🏃</span><span>Velocidade</span></button><button class="vp-btn" data-tr="int"><span>💡</span><span>Intelecto</span></button></div></div><div class="vp-subpanel open"><div class="vp-stats-grid" id="vpStatsGrid"></div></div>`;
   document.body.appendChild(modal);
 
   const canvas = document.getElementById('vpetCanvas'), ctx = canvas.getContext('2d');
   let anim = null, petX = 96, petDir = 1, frame = 0;
-  const triggerAnim = (type, dur = 85) => { anim = { type, t: 0, dur }; };
+  let vpSound = true, _ac = null;
+  function vpBeep(kind) {
+    if (!vpSound || !modal.classList.contains('open')) return;
+    try {
+      _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (_ac.state === 'suspended') _ac.resume();
+      const seqs = {
+        click:, eat:, clean:,
+        train:, evolve: [523, 659, 784, 659, 784, 1046]
+      };
+      const notes = seqs[kind] || seqs.click;
+      notes.forEach((freq, i) => {
+        const osc = _ac.createOscillator(), g = _ac.createGain();
+        osc.type = 'square'; osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.045, _ac.currentTime + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, _ac.currentTime + i * 0.08 + 0.07);
+        osc.connect(g); g.connect(_ac.destination);
+        osc.start(_ac.currentTime + i * 0.08);
+        osc.stop(_ac.currentTime + i * 0.08 + 0.075);
+      });
+    } catch (e) {}
+  }
+  const triggerAnim = (type, dur = 85) => { anim = { type, t: 0, dur }; vpBeep(type.startsWith('train') ? 'train' : type); };
 
   function drawGrid(grid, x, y, sc, flip, pal) {
     for (let r = 0; r < grid.length; r++) {
@@ -190,7 +212,8 @@
     requestAnimationFrame(renderLoop);
   }
 
-  btn.onclick = () => { modal.classList.add('open'); updateUI(); requestAnimationFrame(renderLoop); };
+  document.getElementById('vpSfxBtn').onclick = (e) => { vpSound = !vpSound; e.target.textContent = vpSound ? '🔊' : '🔇'; if (vpSound) vpBeep('click'); };
+  btn.onclick = () => { vpBeep('click'); modal.classList.add('open'); updateUI(); requestAnimationFrame(renderLoop); };
   document.getElementById('closeVpetBtn').onclick = () => modal.classList.remove('open');
   document.getElementById('vpThemeToggle').onclick = () => { st.lcdMode = !st.lcdMode; saveGame(); updateUI(); };
   document.getElementById('vpFeedBtn').onclick = () => { if (st.species === 'egg' || st.sleeping) return; st.hunger = Math.min(100, st.hunger + 22); st.weight = Math.min(99, st.weight + 2); st.hp += 5; triggerAnim('eat', 85); saveGame(); updateUI(); };
