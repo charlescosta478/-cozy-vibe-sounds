@@ -122,7 +122,7 @@
 
   const modal = document.createElement('div');
   modal.className = 'track-modal'; modal.id = 'vpetModal';
-  modal.innerHTML = `<div class="modal-header"><span id="vpHeaderTitle">🥚 Digitama</span><div class="vp-top-actions"><button class="vp-mini-pill" id="vpSfxBtn">🔊</button><button class="vp-mini-pill" id="vpChartBtn">📜 Histórico</button><button class="vp-mini-pill" id="vpSaveCodeBtn">💾</button><button class="close-modal" id="closeVpetBtn">✕</button></div></div><div id="vpMainView" style="display:flex;flex-direction:column;gap:7px;"><div class="vp-screen-wrap" style="background:#7dd3fc"><canvas id="vpetCanvas" width="240" height="126"></canvas></div><div id="vpEggChooser" class="vp-subpanel"><b>Escolha sua Digitama inicial:</b><div class="vp-egg-grid" id="vpEggGrid"></div></div><div class="vp-bars" style="grid-template-columns:repeat(4,1fr);gap:4px;"><div class="vp-bar-box">🍖 <b id="vpHungerTxt">80%</b><div class="vp-bar-fill" id="vpHungerBar" style="width:80%"></div></div><div class="vp-bar-box">⚡ <b id="vpEnergyTxt">90%</b><div class="vp-bar-fill" id="vpEnergyBar" style="width:90%;background:#facc15"></div></div><div class="vp-bar-box">😊 <b id="vpHappyTxt">70%</b><div class="vp-bar-fill" id="vpHappyBar" style="width:70%;background:#f472b6"></div></div><div class="vp-bar-box">⏳ <b id="vpLifeTxt">100%</b><div class="vp-bar-fill" id="vpLifeBar" style="width:100%;background:#4ade80"></div></div></div><div class="vp-actions" style="grid-template-columns:repeat(5,1fr);gap:4px;"><button class="vp-btn" id="vpFeedBtn"><span>🍖</span><span>Carne</span></button><button class="vp-btn" id="vpTrainToggleBtn"><span>🏋️</span><span>Treinar</span></button><button class="vp-btn" id="vpPlayBtn"><span>🎾</span><span>Brincar</span></button><button class="vp-btn" id="vpToiletBtn"><span>🚽</span><span>Privada</span></button><button class="vp-btn" id="vpSleepBtn"><span>💤</span><span>Dormir</span></button></div><div class="vp-subpanel" id="vpTrainPanel"><div class="vp-train-grid" style="grid-template-columns:repeat(3,1fr);gap:4px;"><button class="vp-btn" data-tr="hp"><span>❤️</span><span>HP</span></button><button class="vp-btn" data-tr="mp"><span>💎</span><span>MP</span></button><button class="vp-btn" data-tr="atk"><span>⚔️</span><span>Ataque</span></button><button class="vp-btn" data-tr="def"><span>🛡️</span><span>Defesa</span></button><button class="vp-btn" data-tr="spd"><span>💨</span><span>Veloc.</span></button><button class="vp-btn" data-tr="int"><span>💡</span><span>Intelecto</span></button></div></div><div class="vp-subpanel open"><div class="vp-stats-grid" style="grid-template-columns:repeat(4,1fr);gap:4px;" id="vpStatsGrid"></div></div></div><div id="vpChartView" style="display:none;flex-direction:column;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;"><b>📜 Histórico (<span id="vpDexCount">0</span>/62)</b><button class="vp-mini-pill" id="vpBackBtn">← Voltar</button></div><div class="vp-chart-wrap" id="vpChartWrap"></div></div>`;
+  modal.innerHTML = `<div class="modal-header"><span id="vpHeaderTitle">🥚 Digitama</span><div class="vp-top-actions"><button class="vp-mini-pill" id="vpSfxBtn">🔊</button><button class="vp-mini-pill" id="vpChartBtn">📜 Histórico</button><button class="vp-mini-pill" id="vpSaveCodeBtn">💾</button><button class="close-modal" id="closeVpetBtn">✕</button></div></div><div id="vpMainView" style="display:flex;flex-direction:column;gap:7px;"><div class="vp-screen-wrap" style="background:#7dd3fc"><canvas id="vpetCanvas" width="320" height="170"></canvas></div><div id="vpEggChooser" class="vp-subpanel"><b>Escolha sua Digitama inicial:</b><div class="vp-egg-grid" id="vpEggGrid"></div></div><div class="vp-bars" style="grid-template-columns:repeat(4,1fr);gap:4px;"><div class="vp-bar-box">🍖 <b id="vpHungerTxt">80%</b><div class="vp-bar-fill" id="vpHungerBar" style="width:80%"></div></div><div class="vp-bar-box">⚡ <b id="vpEnergyTxt">90%</b><div class="vp-bar-fill" id="vpEnergyBar" style="width:90%;background:#facc15"></div></div><div class="vp-bar-box">😊 <b id="vpHappyTxt">70%</b><div class="vp-bar-fill" id="vpHappyBar" style="width:70%;background:#f472b6"></div></div><div class="vp-bar-box">⏳ <b id="vpLifeTxt">100%</b><div class="vp-bar-fill" id="vpLifeBar" style="width:100%;background:#4ade80"></div></div></div><div class="vp-actions" style="grid-template-columns:repeat(5,1fr);gap:4px;"><button class="vp-btn" id="vpFeedBtn"><span>🍖</span><span>Carne</span></button><button class="vp-btn" id="vpTrainToggleBtn"><span>🏋️</span><span>Treinar</span></button><button class="vp-btn" id="vpPlayBtn"><span>🎾</span><span>Brincar</span></button><button class="vp-btn" id="vpToiletBtn"><span>🚽</span><span>Privada</span></button><button class="vp-btn" id="vpSleepBtn"><span>💤</span><span>Dormir</span></button></div><div class="vp-subpanel" id="vpTrainPanel"><div class="vp-train-grid" style="grid-template-columns:repeat(3,1fr);gap:4px;"><button class="vp-btn" data-tr="hp"><span>❤️</span><span>HP</span></button><button class="vp-btn" data-tr="mp"><span>💎</span><span>MP</span></button><button class="vp-btn" data-tr="atk"><span>⚔️</span><span>Ataque</span></button><button class="vp-btn" data-tr="def"><span>🛡️</span><span>Defesa</span></button><button class="vp-btn" data-tr="spd"><span>💨</span><span>Veloc.</span></button><button class="vp-btn" data-tr="int"><span>💡</span><span>Intelecto</span></button></div></div><div class="vp-subpanel open"><div class="vp-stats-grid" style="grid-template-columns:repeat(4,1fr);gap:4px;" id="vpStatsGrid"></div></div></div><div id="vpChartView" style="display:none;flex-direction:column;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;"><b>📜 Histórico (<span id="vpDexCount">0</span>/62)</b><button class="vp-mini-pill" id="vpBackBtn">← Voltar</button></div><div class="vp-chart-wrap" id="vpChartWrap"></div></div>`;
   document.body.appendChild(modal);
   const vpBackdrop = document.createElement('div');
   vpBackdrop.style.cssText = 'position:fixed;inset:0;z-index:998;background:rgba(0,0,0,0.45);display:none;';
@@ -139,16 +139,20 @@
   function drawSpecies(tCtx, spId, x, y, sc, flip, locked, poseIdx = 0) {
     const egg = EGGS.find(e => e.id === spId);
     const info = egg ? { shape: 'egg', b: egg.body, s: egg.sub } : (DEX_MAP[spId] || DEX.at(0));
-    const bank = (window.DW1_SPRITES && window.DW1_SPRITES[info.shape]) || SHAPES[info.shape] || SHAPES.blob;
+    const hiBank = window.DW1_32 && window.DW1_32[spId];
+    const bank = hiBank || (window.DW1_SPRITES && window.DW1_SPRITES[info.shape]) || SHAPES[info.shape] || SHAPES.blob;
     const grid = bank.at(poseIdx % bank.length);
-    const pal = locked ? { K: '#1e293b', B: '#334155', S: '#1e293b', A: '#334155', W: '#334155' } : { K: '#0f172a', B: info.b, S: info.s, A: '#ef4444', W: '#ffffff' };
+    const step = hiBank ? Math.max(1, sc * 0.65) : sc;
+    const pal = locked
+      ? { K: '#1e293b', B: '#334155', L: '#334155', S: '#1e293b', G: '#334155', P: '#334155', R: '#1e293b', A: '#334155', W: '#334155' }
+      : { K: '#0f172a', B: info.b, L: '#fef08a', S: info.s, G: '#facc15', P: '#a855f7', R: '#dc2626', A: '#ef4444', W: '#ffffff' };
     for (let r = 0; r < grid.length; r++) {
       const row = grid.at(r);
       for (let c = 0; c < row.length; c++) {
         const ch = row.charAt(flip ? row.length - 1 - c : c);
         if (ch === '.') continue;
         tCtx.fillStyle = pal[ch] || '#0f172a';
-        tCtx.fillRect(Math.round(x + c * sc), Math.round(y + r * sc), sc, sc);
+        tCtx.fillRect(Math.round(x + c * step), Math.round(y + r * step), Math.ceil(step), Math.ceil(step));
       }
     }
   }
@@ -265,10 +269,10 @@
   function renderLoop() {
     if (!modal.classList.contains('open')) return;
     frame++;
-    ctx.fillStyle = st.sleeping ? '#0f172a' : '#7dd3fc'; ctx.fillRect(0, 0, 240, 126);
+    ctx.fillStyle = st.sleeping ? '#0f172a' : '#7dd3fc'; ctx.fillRect(0, 0, 320, 170);
     if (!st.sleeping) { ctx.fillStyle = 'rgba(255,255,255,0.75)'; const cx = (frame * 0.25) % 280 - 40; ctx.fillRect(cx, 14, 34, 8); ctx.fillRect(cx + 6, 9, 20, 6); }
-    ctx.fillStyle = '#22c55e'; ctx.fillRect(0, 96, 240, 30);
-    if (!st.sleeping && !anim && !st.species.startsWith('egg') && st.species !== 'choose_egg' && frame % 3 === 0) { petX += petDir * 1.4; if (petX > 175) petDir = -1; if (petX < 22) petDir = 1; }
+    ctx.fillStyle = '#22c55e'; ctx.fillRect(0, 130, 320, 40);
+    if (!st.sleeping && !anim && !st.species.startsWith('egg') && st.species !== 'choose_egg' && frame % 3 === 0) { petX += petDir * 1.4; if (petX > 235) petDir = -1; if (petX < 22) petDir = 1; }
     const bounce = (st.sleeping || st.species === 'choose_egg') ? 0 : (Math.floor(frame / 14) % 2) * 3;
     if (st.species !== 'choose_egg') {
       if (anim) {
@@ -277,10 +281,10 @@
         else if (anim.type === 'play') { ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(135, 74 - Math.abs(Math.sin(anim.t * 0.25)) * 26, 6, 0, Math.PI * 2); ctx.fill(); drawSpecies(ctx, st.species, 80, 64 - (anim.t % 12 < 6 ? 6 : 0), 3, false, false); }
         else if (anim.type.startsWith('train_')) { const sw = Math.sin(anim.t * 0.45) * 7; ctx.fillStyle = '#dc2626'; ctx.fillRect(164 + sw, 44, 20, 42); drawSpecies(ctx, st.species, 64, 64, 3, false, false); }
         else if (anim.type === 'clean') { drawSpecies(ctx, st.species, petX, 64, 3, petDir < 0, false); ctx.fillStyle = '#38bdf8'; ctx.fillRect(240 - (anim.t / anim.dur) * 260, 18, 12, 80); }
-        else { if (anim.t % 6 < 3) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 240, 126); } drawSpecies(ctx, st.species, 96, 60, 3.5, false, false); }
+        else { if (anim.t % 6 < 3) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 320, 170); } drawSpecies(ctx, st.species, 96, 60, 3.5, false, false); }
         if (anim.t >= anim.dur) anim = null;
       } else {
-        const pIdx = Math.floor(frame / 14) % 2; drawSpecies(ctx, st.species, petX, 54 + bounce, 3, petDir < 0, false, pIdx);
+        const pIdx = Math.floor(frame / 14) % 2; const pIdx = Math.floor(frame / 14) % 2; drawSpecies(ctx, st.species, petX, 74 + bounce, 3, petDir < 0, false, pIdx);
         ctx.fillStyle = '#78350f';
         for (let i = 0; i < st.poops; i++) { ctx.fillRect(208 - i * 20, 86, 12, 7); ctx.fillRect(211 - i * 20, 82, 6, 4); }
         if (st.sleeping) { ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace'; ctx.fillText('Zzz', petX + 34, 46 - (frame % 22) * 0.6); }
