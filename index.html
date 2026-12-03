@@ -167,6 +167,23 @@
   #miniPresets { display: none !important; }
   .mini-bar { padding: 8px 12px !important; border-radius: 999px !important; }
 </style>
+<style>
+  #card, #restoreMenuBtn { display: none !important; }
+  #miniBar { display: flex !important; opacity: 1 !important; pointer-events: auto !important; }
+  .right-tools { position: fixed; right: 16px; display: flex; flex-direction: column; gap: 10px; z-index: 30; align-items: center; transition: top 0.25s ease; }
+  .tool-circle { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); background: rgba(15,23,42,0.52); color: #f8fafc; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0,0,0,0.35); transition: all 0.2s ease; padding: 0; font-weight: 600; }
+  .tool-circle:hover { background: rgba(30,41,59,0.78); transform: scale(1.06); }
+  .tool-circle.active { border-color: #38bdf8; background: rgba(14,165,233,0.28); color: #e0f2fe; box-shadow: 0 0 14px rgba(56,189,248,0.4); }
+  .tool-circle.sleep-on { border-color: #facc15; background: rgba(250,204,21,0.22); color: #fef08a; font-size: 11px; }
+  .bottom-hud { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: min(460px, calc(100vw - 340px)); background: rgba(15,23,42,0.52); border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; padding: 8px 14px; display: flex; flex-direction: column; gap: 6px; z-index: 25; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+  .hud-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+  .hud-row span { font-size: 11px; color: #cbd5e1; white-space: nowrap; }
+  .hud-row input[type="range"] { flex: 1; height: 4px; accent-color: #38bdf8; cursor: pointer; margin: 0; }
+  .contact-corner-btn { position: fixed; right: 16px; bottom: 16px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(15,23,42,0.52); color: #f8fafc; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; z-index: 30; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0,0,0,0.35); transition: all 0.2s ease; }
+  .contact-corner-btn:hover { background: rgba(30,41,59,0.8); }
+  #trackModal.open, #contactModal.open { position: fixed !important; inset: auto !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: min(420px, 92vw) !important; max-height: 72vh !important; z-index: 999 !important; background: rgba(11,16,26,0.96) !important; border: 1px solid rgba(255,255,255,0.2) !important; border-radius: 18px !important; padding: 16px !important; box-shadow: 0 20px 50px rgba(0,0,0,0.8) !important; display: flex !important; flex-direction: column !important; }
+  @media (max-width: 760px) { .bottom-hud { bottom: 68px; width: calc(100vw - 32px); } }
+</style>
 </head>
 <body>
   <canvas id="atmosCanvas"></canvas>
@@ -950,6 +967,117 @@ document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) 
       const btn = document.getElementById(id);
       if (btn) btn.onclick = playNextSmart;
     });
+  })();
+</script>
+<script>
+  (() => {
+    "trackModal,contactModal".split(",").forEach(id => {
+      const el = document.getElementById(id);
+      if (el) document.body.appendChild(el);
+    });
+
+    const miniBar = document.getElementById('miniBar');
+    const trackModal = document.getElementById('trackModal');
+    if (miniBar && trackModal) {
+      const row = miniBar.querySelector('.mini-controls') || miniBar;
+      const listBtn = document.createElement('button');
+      listBtn.className = 'mini-btn';
+      listBtn.title = 'Escolher faixa';
+      listBtn.textContent = '🎵';
+      listBtn.onclick = () => {
+        if (typeof renderTrackList === 'function') renderTrackList();
+        trackModal.classList.add('open');
+      };
+      row.appendChild(listBtn);
+    }
+
+    const hud = document.createElement('div');
+    hud.className = 'bottom-hud';
+    const rTime = document.createElement('div'); rTime.className = 'hud-row';
+    const rVol = document.createElement('div'); rVol.className = 'hud-row';
+    const curT = document.getElementById('curTime'), seekB = document.getElementById('seekBar'), durT = document.getElementById('durTime');
+    const mVol = document.getElementById('musicVol');
+    if (curT && seekB && durT) { rTime.append(curT, seekB, durT); hud.appendChild(rTime); }
+    if (mVol) {
+      const s1 = document.createElement('span'); s1.textContent = '🔈';
+      const s2 = document.createElement('span'); s2.textContent = '🔊';
+      rVol.append(s1, mVol, s2);
+      hud.appendChild(rVol);
+    }
+    document.body.appendChild(hud);
+
+    function syncAmbVolume() {
+      if (!mVol || typeof ambAudios === 'undefined') return;
+      const v = Math.min(1, parseFloat(mVol.value || 0.7) * 0.65);
+      ambAudios.forEach(x => { if (x && x.audio) x.audio.volume = v; });
+    }
+    if (mVol) mVol.addEventListener('input', syncAmbVolume);
+
+    const tools = document.createElement('div');
+    tools.className = 'right-tools';
+
+    const sleepSteps = "0,15,30,60".split(",").map(Number);
+    let sleepIdx = 0;
+    const sleepBtn = document.createElement('button');
+    sleepBtn.className = 'tool-circle';
+    sleepBtn.title = 'Sleep Timer (Off / 15m / 30m / 60m)';
+    sleepBtn.textContent = '⏱️';
+    sleepBtn.onclick = () => {
+      sleepIdx = (sleepIdx + 1) % sleepSteps.length;
+      const mins = sleepSteps.at(sleepIdx);
+      const orig = document.querySelector(`.sleep-btn[data-min="${mins}"]`);
+      if (orig) orig.click();
+      sleepBtn.textContent = mins === 0 ? '⏱️' : mins + 'm';
+      sleepBtn.classList.toggle('sleep-on', mins !== 0);
+    };
+    tools.appendChild(sleepBtn);
+
+    const ambConfig = [
+      { id: 'chuva', icon: '🌧️', label: 'Chuva Suave' },
+      { id: 'vento', icon: '🍃', label: 'Vento na Floresta' },
+      { id: 'oceano', icon: '🌊', label: 'Ondas do Mar' }
+    ];
+    ambConfig.forEach(item => {
+      const b = document.createElement('button');
+      b.className = 'tool-circle';
+      b.title = item.label;
+      b.textContent = item.icon;
+      b.onclick = () => {
+        if (typeof ambAudios === 'undefined') return;
+        const found = ambAudios.find(x => x.id === item.id);
+        if (!found) return;
+        const willEnable = found.audio.muted || found.audio.paused;
+        if (found.muteBtn) found.muteBtn.click();
+        if (willEnable) {
+          syncAmbVolume();
+          found.audio.muted = false;
+          found.audio.play().catch(() => {});
+          b.classList.add('active');
+        } else {
+          found.audio.muted = true;
+          b.classList.remove('active');
+        }
+      };
+      tools.appendChild(b);
+    });
+    document.body.appendChild(tools);
+
+    function positionRightTools() {
+      const sb = document.getElementById('shareSceneBtn');
+      const topPos = sb ? (sb.getBoundingClientRect().bottom + 10) : 120;
+      tools.style.top = (topPos > 20 ? topPos : 120) + 'px';
+    }
+    setInterval(positionRightTools, 350);
+    positionRightTools();
+
+    const cBtn = document.createElement('button');
+    cBtn.className = 'contact-corner-btn';
+    cBtn.innerHTML = '✉️ Contato';
+    cBtn.onclick = () => {
+      const cm = document.getElementById('contactModal');
+      if (cm) cm.classList.add('open');
+    };
+    document.body.appendChild(cBtn);
   })();
 </script>
 </body>
