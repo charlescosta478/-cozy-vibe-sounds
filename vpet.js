@@ -124,6 +124,13 @@
   modal.className = 'track-modal'; modal.id = 'vpetModal';
   modal.innerHTML = `<div class="modal-header"><span id="vpHeaderTitle">🥚 Digitama</span><div class="vp-top-actions"><button class="vp-mini-pill" id="vpSfxBtn">🔊</button><button class="vp-mini-pill" id="vpChartBtn">📜 Histórico</button><button class="vp-mini-pill" id="vpSaveCodeBtn">💾</button><button class="close-modal" id="closeVpetBtn">✕</button></div></div><div id="vpMainView" style="display:flex;flex-direction:column;gap:7px;"><div class="vp-screen-wrap" style="background:#7dd3fc"><canvas id="vpetCanvas" width="240" height="126"></canvas></div><div id="vpEggChooser" class="vp-subpanel"><b>Escolha sua Digitama inicial:</b><div class="vp-egg-grid" id="vpEggGrid"></div></div><div class="vp-bars" style="grid-template-columns:repeat(4,1fr);gap:4px;"><div class="vp-bar-box">🍖 <b id="vpHungerTxt">80%</b><div class="vp-bar-fill" id="vpHungerBar" style="width:80%"></div></div><div class="vp-bar-box">⚡ <b id="vpEnergyTxt">90%</b><div class="vp-bar-fill" id="vpEnergyBar" style="width:90%;background:#facc15"></div></div><div class="vp-bar-box">😊 <b id="vpHappyTxt">70%</b><div class="vp-bar-fill" id="vpHappyBar" style="width:70%;background:#f472b6"></div></div><div class="vp-bar-box">⏳ <b id="vpLifeTxt">100%</b><div class="vp-bar-fill" id="vpLifeBar" style="width:100%;background:#4ade80"></div></div></div><div class="vp-actions" style="grid-template-columns:repeat(5,1fr);gap:4px;"><button class="vp-btn" id="vpFeedBtn"><span>🍖</span><span>Carne</span></button><button class="vp-btn" id="vpTrainToggleBtn"><span>🏋️</span><span>Treinar</span></button><button class="vp-btn" id="vpPlayBtn"><span>🎾</span><span>Brincar</span></button><button class="vp-btn" id="vpToiletBtn"><span>🚽</span><span>Privada</span></button><button class="vp-btn" id="vpSleepBtn"><span>💤</span><span>Dormir</span></button></div><div class="vp-subpanel" id="vpTrainPanel"><div class="vp-train-grid" style="grid-template-columns:repeat(3,1fr);gap:4px;"><button class="vp-btn" data-tr="hp"><span>❤️</span><span>HP</span></button><button class="vp-btn" data-tr="mp"><span>💎</span><span>MP</span></button><button class="vp-btn" data-tr="atk"><span>⚔️</span><span>Ataque</span></button><button class="vp-btn" data-tr="def"><span>🛡️</span><span>Defesa</span></button><button class="vp-btn" data-tr="spd"><span>💨</span><span>Veloc.</span></button><button class="vp-btn" data-tr="int"><span>💡</span><span>Intelecto</span></button></div></div><div class="vp-subpanel open"><div class="vp-stats-grid" style="grid-template-columns:repeat(4,1fr);gap:4px;" id="vpStatsGrid"></div></div></div><div id="vpChartView" style="display:none;flex-direction:column;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;"><b>📜 Histórico (<span id="vpDexCount">0</span>/62)</b><button class="vp-mini-pill" id="vpBackBtn">← Voltar</button></div><div class="vp-chart-wrap" id="vpChartWrap"></div></div>`;
   document.body.appendChild(modal);
+  const vpBackdrop = document.createElement('div');
+  vpBackdrop.style.cssText = 'position:fixed;inset:0;z-index:998;background:rgba(0,0,0,0.45);display:none;';
+  vpBackdrop.onclick = (e) => e.stopPropagation();
+  vpBackdrop.ondblclick = (e) => e.stopPropagation();
+  modal.ondblclick = (e) => e.stopPropagation();
+  document.body.appendChild(vpBackdrop);
+
   const canvas = document.getElementById('vpetCanvas'), ctx = canvas.getContext('2d');
   let anim = null, petX = 96, petDir = 1, frame = 0, _hackSeq = [], fullEnergySec = 0, curPhrase = '';
   const bubbleEl = document.createElement('div'); bubbleEl.className = 'vp-bubble'; bubbleEl.style.display = 'none'; document.body.appendChild(bubbleEl);
@@ -157,7 +164,7 @@
     document.getElementById('vpChartView').style.display = 'none';
     document.getElementById('vpMainView').style.display = 'flex';
     const wasClosed = !modal.classList.contains('open');
-    modal.classList.add('open');
+    vpBackdrop.style.display = 'block'; modal.classList.add('open');
     updateUI();
     if (wasClosed) requestAnimationFrame(renderLoop);
   }
@@ -288,8 +295,8 @@
     requestAnimationFrame(renderLoop);
   }
 
-  btn.onclick = () => { modal.classList.add('open'); vpBeep('click'); updateUI(); requestAnimationFrame(renderLoop); };
-  document.getElementById('closeVpetBtn').onclick = () => modal.classList.remove('open');
+  btn.onclick = () => { vpBackdrop.style.display = 'block'; modal.classList.add('open'); vpBeep('click'); updateUI(); requestAnimationFrame(renderLoop); };
+  document.getElementById('closeVpetBtn').onclick = () => modal.classList.remove('open'); vpBackdrop.style.display = 'none';
   document.getElementById('vpSfxBtn').onclick = (e) => { vpSound = !vpSound; e.target.textContent = vpSound ? '🔊' : '🔇'; if (vpSound) vpBeep('click'); };
   document.getElementById('vpChartBtn').onclick = () => { vpBeep('click'); renderChart(); document.getElementById('vpMainView').style.display = 'none'; document.getElementById('vpChartView').style.display = 'flex'; };
   document.getElementById('vpBackBtn').onclick = () => { vpBeep('click'); document.getElementById('vpChartView').style.display = 'none'; document.getElementById('vpMainView').style.display = 'flex'; };

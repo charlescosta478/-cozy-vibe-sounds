@@ -527,7 +527,7 @@ nextWallBtn.innerHTML = '&#8250;';
 nextWallBtn.title = 'Próxima imagem';
 nextWallBtn.onclick = (e) => { e.stopPropagation(); nextWallpaper(); };
 document.body.append(prevWallBtn, nextWallBtn);
-document.body.addEventListener('dblclick', (e) => { if (card.contains(e.target) || restoreMenuBtn.contains(e.target) || candleBtn.contains(e.target) || document.getElementById('shareSceneBtn').contains(e.target) || miniBar.contains(e.target) || prevWallBtn.contains(e.target) || nextWallBtn.contains(e.target)) return; togglePlay(); showTap(!isPlaying ? '⏸' : '▶'); });
+document.body.addEventListener('dblclick', (e) => { if (e.target.closest('.track-modal, .bottom-hud, .right-tools, .vpet-corner-btn, .help-corner-btn, .contact-corner-btn') || card.contains(e.target) || restoreMenuBtn.contains(e.target) || candleBtn.contains(e.target) || document.getElementById('shareSceneBtn').contains(e.target) || miniBar.contains(e.target) || prevWallBtn.contains(e.target) || nextWallBtn.contains(e.target)) return; togglePlay(); showTap(!isPlaying ? '⏸' : '▶'); });
 
     ambiences.forEach(amb => {
       const a = ((u) => { const a = new Audio(u); a.preload = 'none'; return a; })(amb.file); a.preload = 'none'; a.loop = true; a.volume = amb.defaultVol * ambMasterLevel * masterLevel; a.muted = true;
