@@ -215,8 +215,13 @@
     if (mode === 'train_anim' || mode === 'battle') return;
     if (mode === 'status') { beep('780'); statPage = (statPage + 1) % 3; }
     else if (mode === 'feed') {
-      if (subIdx === 0) { if (st.hunger >= 4) st.overfeed++; st.hunger = Math.min(4, st.hunger + 1); st.weight = Math.min(99, st.weight + 1); }
-      else { st.strength = Math.min(4, st.strength + 1); st.dp = Math.min(20, st.dp + 2); st.weight = Math.min(99, st.weight + 2); if (Math.random() < 0.18) st.sick = true; }
+      if (subIdx === 0) {
+        if (st.hunger >= 4) { openDialog('SEM FOME!', 'BARRIGA CHEIA (4/4)', 'NAO ACEITA MAIS', 'PESO INALTERADO'); syncIcons(); return; }
+        st.hunger = Math.min(4, st.hunger + 1); st.weight = Math.min(99, st.weight + 1);
+      } else {
+        if (st.strength >= 4 && st.dp >= 20) { openDialog('NO LIMITE!', 'FORCA E DP CHEIOS', 'USE TREINO ANTES', 'PESO INALTERADO'); syncIcons(); return; }
+        st.strength = Math.min(4, st.strength + 1); st.dp = Math.min(20, st.dp + 2); if (Math.random() < 0.18) st.sick = true;
+      }
       anim = { t: 'eat', f: 65 }; mode = 'walk'; cry(st.sp); save();
     } else if (mode === 'lights') { st.lightsOn = (subIdx === 0); mode = 'walk'; beep('660'); save(); }
     else if (mode === 'train') {
