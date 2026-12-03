@@ -124,6 +124,40 @@
       el.classList.toggle('alert', idx === 7 && needCall);
     });
   }
+  function openAlbumChart() {
+    let box = document.getElementById('dmChartOverlay');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'dmChartOverlay';
+      box.style.cssText = 'position:absolute;inset:10px;background:#9bbc0f;border:3px solid #0f380f;border-radius:12px;padding:8px;z-index:20;display:flex;flex-direction:column;gap:6px;color:#0f380f;font-family:monospace;';
+      modal.appendChild(box);
+    }
+    box.style.display = 'flex';
+    box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f380f;padding-bottom:4px;font-weight:900;font-size:11px;"><span>CHART EVOLUTIVO (${st.unlocked.length}/14)</span><button id="dmCloseChart" style="background:#0f380f;color:#9bbc0f;border:none;border-radius:4px;padding:2px 7px;font-weight:900;cursor:pointer;">✕</button></div><div id="dmChartBody" style="overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px;"></div>`;
+    const body = box.querySelector('#dmChartBody');
+    ['Bebê I', 'Bebê II', 'Novato', 'Campeão', 'Perfeito'].forEach(stage => {
+      const row = document.createElement('div');
+      row.innerHTML = `<div style="font-size:9.5px;font-weight:900;margin-bottom:3px;">${stage.toUpperCase()}</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;"></div>`;
+      const grid = row.querySelector('div:last-child');
+      ROSTER.filter(r => r.st === stage).forEach(r => {
+        const has = st.unlocked.includes(r.id);
+        const cell = document.createElement('div');
+        cell.style.cssText = `border:2px solid #0f380f;border-radius:5px;padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:42px;background:${has ? 'rgba(15,56,15,0.14)' : 'rgba(15,56,15,0.04)'};`;
+        if (has && window.BANDAI_DM && window.BANDAI_DM[r.id]) {
+          const cv = document.createElement('canvas'); cv.width = 32; cv.height = 26; cv.style.imageRendering = 'pixelated';
+          const cx = cv.getContext('2d'); cx.fillStyle = '#0f380f';
+          const g = window.BANDAI_DM[r.id].at(0);
+          for (let y = 0; y < g.length; y++) for (let x = 0; x < g.at(y).length; x++) if (g.at(y).charAt(x) === 'X') cx.fillRect(x * 2, y * 2, 2, 2);
+          const nm = document.createElement('span'); nm.style.cssText = 'font-size:8px;font-weight:900;margin-top:2px;'; nm.textContent = r.n.slice(0, 8).toUpperCase();
+          cell.append(cv, nm);
+        }
+        grid.appendChild(cell);
+      });
+      body.appendChild(row);
+    });
+    box.querySelector('#dmCloseChart').onclick = () => { box.style.display = 'none'; beep('520'); };
+  }
+
   function renderLcd() {
     if (!modal.classList.contains('open')) return;
     frame++;
@@ -213,7 +247,7 @@
   document.getElementById('dmBtnA').onclick = () => {
     if (mode === 'dialog') { dialogBox = null; mode = 'walk'; beep('780'); return; }
     if (mode === 'train_anim' || mode === 'battle') return;
-    if (mode === 'status') { beep('780'); statPage = (statPage + 1) % 3; }
+    if (mode === 'status') { beep('780'); statPage = (statPage + 1) % 2; }
     else if (mode === 'feed') {
       if (subIdx === 0) {
         if (st.hunger >= 4) { openDialog('SEM FOME!', 'BARRIGA CHEIA (4/4)', 'NAO ACEITA MAIS', 'PESO INALTERADO'); syncIcons(); return; }
@@ -245,13 +279,13 @@
   document.getElementById('dmBtnC').onclick = () => {
     if (mode === 'dialog' || mode === 'train_anim' || mode === 'battle') return;
     beep('780');
-    if (mode === 'status') statPage = (statPage + 1) % 3;
+    if (mode === 'status') statPage = (statPage + 1) % 2;
     else if (mode === 'feed' || mode === 'lights') subIdx = (subIdx + 1) % 2;
     else { selIcon = (selIcon + 1) % 8; syncIcons(); }
   };
   btn.onclick = () => { modal.classList.add('open'); cry(st.sp); syncIcons(); requestAnimationFrame(renderLcd); };
   document.getElementById('closeVpetBtn').onclick = () => modal.classList.remove('open');
-  document.getElementById('dmAlbumBtn').onclick = () => { if (mode !== 'dialog') { mode = 'status'; statPage = 2; beep('880'); } };
+  document.getElementById('dmAlbumBtn').onclick = () => { openAlbumChart(); beep('880'); };
   document.getElementById('dmSaveBtn').onclick = () => { const code = btoa(JSON.stringify(st)), inp = prompt('Copie seu Save ou cole outro código:', code); if (inp && inp !== code) { try { st = { ...defSt(), ...JSON.parse(atob(inp.trim())) }; save(); syncIcons(); } catch (e) { alert('Código inválido.'); } } };
   syncIcons();
 })();
