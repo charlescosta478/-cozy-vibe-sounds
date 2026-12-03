@@ -322,4 +322,9 @@
     const code = btoa(JSON.stringify(st)), inp = prompt('Copie seu Save ou cole outro código:', code);
     if (inp && inp !== code) { try { st = { ...defSt(), ...JSON.parse(atob(inp.trim())) }; saveGame(); updateUI(); } catch (e) { alert('Código inválido.'); } }
   };
+
+  new MutationObserver(() => {
+    vpBackdrop.style.display = modal.classList.contains('open') ? 'block' : 'none';
+  }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  vpBackdrop.style.display = modal.classList.contains('open') ? 'block' : 'none';
 })();
