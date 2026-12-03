@@ -274,6 +274,15 @@
   .vp-train-grid, .vp-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
   .vp-stat-chip { background: rgba(15,23,42,0.7); border-radius: 6px; padding: 4px; font-size: 11px; }
   @media (max-width: 760px) { .vpet-corner-btn { bottom: 66px !important; right: 202px !important; padding: 0 10px; } }
+</style><style>
+  .vp-chart-wrap { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+  .vp-chart-sec h5 { margin: 0 0 4px 0; font-size: 11px; color: #38bdf8; text-transform: uppercase; }
+  .vp-chart-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .vp-dex-card { background: rgba(15,23,42,0.8); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 4px; display: flex; flex-direction: column; align-items: center; font-size: 9.5px; color: #94a3b8; text-align: center; }
+  .vp-dex-card.unlocked { border-color: #38bdf8; color: #f8fafc; background: rgba(14,165,233,0.16); }
+  .vp-egg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
+  .vp-egg-btn { background: rgba(30,41,59,0.9); border: 1px solid rgba(56,189,248,0.4); border-radius: 12px; padding: 10px; color: #f8fafc; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .vp-egg-btn:hover { background: rgba(56,189,248,0.28); }
 </style></head>
 <body>
   <canvas id="atmosCanvas"></canvas>

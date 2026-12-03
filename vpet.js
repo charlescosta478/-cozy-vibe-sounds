@@ -1,58 +1,123 @@
 (() => {
-  const SAVE_KEY = 'cozy_digivibe_save_v1';
-  const STAGES = {
-    egg: { name: 'Digitama', stage: 'Ovo', nextAge: 25, body: '#f8fafc', sub: '#38bdf8' },
-    botamon: { name: 'Botamon', stage: 'Bebê I', nextAge: 180, body: '#1e293b', sub: '#facc15' },
-    koromon: { name: 'Koromon', stage: 'Bebê II', nextAge: 480, body: '#f472b6', sub: '#be185d' },
-    agumon: { name: 'Agumon', stage: 'Novato', nextAge: 1200, body: '#fb923c', sub: '#22c55e' },
-    greymon: { name: 'Greymon', stage: 'Campeão', nextAge: 2800, body: '#f97316', sub: '#78350f' },
-    tyrannomon: { name: 'Tyrannomon', stage: 'Campeão', nextAge: 2800, body: '#ef4444', sub: '#fde047' },
-    numemon: { name: 'Numemon', stage: 'Campeão', nextAge: 2800, body: '#84cc16', sub: '#f472b6' },
-    metalgreymon: { name: 'MetalGreymon', stage: 'Perfeito', nextAge: 999999, body: '#ea580c', sub: '#64748b' }
+  const SAVE_KEY = 'cozy_digivibe_dw1_v2';
+  const EGGS = [
+    { id: 'egg_green', name: 'Digitama Verde', desc: 'Botamon → Koromon', body: '#4ade80', sub: '#15803d', next: 'botamon' },
+    { id: 'egg_blue', name: 'Digitama Azul', desc: 'Punimon → Tsunomon', body: '#38bdf8', sub: '#1d4ed8', next: 'punimon' },
+    { id: 'egg_orange', name: 'Digitama Laranja', desc: 'Poyomon → Tokomon', body: '#fb923c', sub: '#c2410c', next: 'poyomon' },
+    { id: 'egg_pink', name: 'Digitama Rosa', desc: 'Yuramon → Tanemon', body: '#f472b6', sub: '#be185d', next: 'yuramon' }
+  ];
+  const DEX = [
+    { id:'botamon', n:'Botamon', st:'Bebê I', shape:'blob', b:'#1e293b', s:'#facc15', ev:['koromon'] },
+    { id:'punimon', n:'Punimon', st:'Bebê I', shape:'hornblob', b:'#ef4444', s:'#fde047', ev:['tsunomon'] },
+    { id:'poyomon', n:'Poyomon', st:'Bebê I', shape:'ghost', b:'#f8fafc', s:'#38bdf8', ev:['tokomon'] },
+    { id:'yuramon', n:'Yuramon', st:'Bebê I', shape:'seed', b:'#a855f7', s:'#fde047', ev:['tanemon'] },
+    { id:'koromon', n:'Koromon', st:'Bebê II', shape:'ears', b:'#f472b6', s:'#be185d', ev:['agumon','betamon','kunemon'] },
+    { id:'tsunomon', n:'Tsunomon', st:'Bebê II', shape:'horn', b:'#fb923c', s:'#9a3412', ev:['gabumon','elecmon','penguinmon'] },
+    { id:'tokomon', n:'Tokomon', st:'Bebê II', shape:'ears', b:'#f8fafc', s:'#f43f5e', ev:['patamon','biyomon'] },
+    { id:'tanemon', n:'Tanemon', st:'Bebê II', shape:'plant', b:'#4ade80', s:'#15803d', ev:['palmon','betamon'] },
+    { id:'agumon', n:'Agumon', st:'Novato', shape:'dino', b:'#fb923c', s:'#22c55e', ev:['greymon','tyrannomon','meramon','centarumon','birdramon','monochromon','numemon'] },
+    { id:'betamon', n:'Betamon', st:'Novato', shape:'quad', b:'#22c55e', s:'#f97316', ev:['seadramon','whamon','shellmon','coelamon','numemon'] },
+    { id:'gabumon', n:'Gabumon', st:'Novato', shape:'dino', b:'#38bdf8', s:'#facc15', ev:['garurumon','centarumon','ogremon','drimogemon','numemon'] },
+    { id:'elecmon', n:'Elecmon', st:'Novato', shape:'quad', b:'#ef4444', s:'#facc15', ev:['leomon','angemon','bakemon','kokatorimon','numemon'] },
+    { id:'patamon', n:'Patamon', st:'Novato', shape:'wing', b:'#fb923c', s:'#f8fafc', ev:['angemon','unimon','ogremon','drimogemon','leomon','numemon'] },
+    { id:'kunemon', n:'Kunemon', st:'Novato', shape:'bug', b:'#facc15', s:'#3b82f6', ev:['kabuterimon','kuwagamon','veggiemon','bakemon','numemon'] },
+    { id:'biyomon', n:'Biyomon', st:'Novato', shape:'bird', b:'#f472b6', s:'#38bdf8', ev:['birdramon','airdramon','kokatorimon','unimon','kabuterimon','numemon'] },
+    { id:'palmon', n:'Palmon', st:'Novato', shape:'plant', b:'#4ade80', s:'#ec4899', ev:['veggiemon','ninjamon','whamon','coelamon','kuwagamon','numemon'] },
+    { id:'penguinmon', n:'Penguinmon', st:'Novato', shape:'bird', b:'#a855f7', s:'#facc15', ev:['whamon','shellmon','garurumon','frigimon','mojyamon','numemon'] }
+  ];
+  const MORE_DEX = [
+    { id:'greymon', n:'Greymon', st:'Campeão', shape:'horndino', b:'#f97316', s:'#78350f', ev:['metalgreymon','skullgreymon'] },
+    { id:'tyrannomon', n:'Tyrannomon', st:'Campeão', shape:'dino', b:'#ef4444', s:'#fde047', ev:['metalgreymon','megadramon'] },
+    { id:'devimon', n:'Devimon', st:'Campeão', shape:'wing', b:'#1e293b', s:'#ef4444', ev:['megadramon','skullgreymon'] },
+    { id:'meramon', n:'Meramon', st:'Campeão', shape:'human', b:'#f97316', s:'#fef08a', ev:['andromon','metalgreymon'] },
+    { id:'airdramon', n:'Airdramon', st:'Campeão', shape:'serpent', b:'#38bdf8', s:'#f8fafc', ev:['megadramon','phoenixmon'] },
+    { id:'seadramon', n:'Seadramon', st:'Campeão', shape:'serpent', b:'#0284c7', s:'#facc15', ev:['megaseadramon','megadramon'] },
+    { id:'numemon', n:'Numemon', st:'Campeão', shape:'slug', b:'#84cc16', s:'#f472b6', ev:['monzaemon'] },
+    { id:'centarumon', n:'Centarumon', st:'Campeão', shape:'quad', b:'#d97706', s:'#fef3c7', ev:['andromon','giromon'] },
+    { id:'ogremon', n:'Ogremon', st:'Campeão', shape:'human', b:'#16a34a', s:'#f8fafc', ev:['andromon','giromon'] },
+    { id:'bakemon', n:'Bakemon', st:'Campeão', shape:'ghost', b:'#f8fafc', s:'#1e293b', ev:['skullgreymon','giromon'] },
+    { id:'shellmon', n:'Shellmon', st:'Campeão', shape:'quad', b:'#f472b6', s:'#38bdf8', ev:['herculeskabuterimon','megaseadramon'] },
+    { id:'whamon', n:'Whamon', st:'Campeão', shape:'serpent', b:'#1d4ed8', s:'#bae6fd', ev:['megaseadramon','mamemon'] },
+    { id:'frigimon', n:'Frigimon', st:'Campeão', shape:'human', b:'#e0f2fe', s:'#38bdf8', ev:['metalmamemon','mamemon'] },
+    { id:'mojyamon', n:'Mojyamon', st:'Campeão', shape:'human', b:'#f8fafc', s:'#94a3b8', ev:['skullgreymon','mamemon'] },
+    { id:'birdramon', n:'Birdramon', st:'Campeão', shape:'bird', b:'#ef4444', s:'#facc15', ev:['phoenixmon'] },
+    { id:'unimon', n:'Unimon', st:'Campeão', shape:'wing', b:'#f8fafc', s:'#fb923c', ev:['giromon','phoenixmon'] },
+    { id:'kabuterimon', n:'Kabuterimon', st:'Campeão', shape:'bug', b:'#2563eb', s:'#94a3b8', ev:['herculeskabuterimon','metalmamemon'] },
+    { id:'angemon', n:'Angemon', st:'Campeão', shape:'wing', b:'#f8fafc', s:'#facc15', ev:['andromon','phoenixmon'] },
+    { id:'veggiemon', n:'Veggiemon', st:'Campeão', shape:'plant', b:'#eab308', s:'#16a34a', ev:['piximon'] },
+    { id:'ninjamon', n:'Ninjamon', st:'Campeão', shape:'human', b:'#dc2626', s:'#1e293b', ev:['piximon','mamemon','metalmamemon'] },
+    { id:'coelamon', n:'Coelamon', st:'Campeão', shape:'serpent', b:'#64748b', s:'#38bdf8', ev:['megaseadramon'] },
+    { id:'kokatorimon', n:'Kokatorimon', st:'Campeão', shape:'bird', b:'#f8fafc', s:'#ef4444', ev:['phoenixmon','piximon'] },
+    { id:'kuwagamon', n:'Kuwagamon', st:'Campeão', shape:'bug', b:'#dc2626', s:'#f8fafc', ev:['herculeskabuterimon','piximon'] },
+    { id:'garurumon', n:'Garurumon', st:'Campeão', shape:'quad', b:'#f8fafc', s:'#2563eb', ev:['skullgreymon','megaseadramon'] },
+    { id:'monochromon', n:'Monochromon', st:'Campeão', shape:'quad', b:'#64748b', s:'#f8fafc', ev:['metalgreymon','metalmamemon'] },
+    { id:'leomon', n:'Leomon', st:'Campeão', shape:'human', b:'#f59e0b', s:'#78350f', ev:['andromon','mamemon'] },
+    { id:'drimogemon', n:'Drimogemon', st:'Campeão', shape:'quad', b:'#3b82f6', s:'#facc15', ev:['metalgreymon'] },
+    { id:'sukamon', n:'Sukamon', st:'Campeão', shape:'slug', b:'#facc15', s:'#f472b6', ev:['etemon'] },
+    { id:'nanimon', n:'Nanimon', st:'Campeão', shape:'blob', b:'#fb923c', s:'#1e293b', ev:['digitamamon'] },
+    { id:'metalgreymon', n:'MetalGreymon', st:'Perfeito', shape:'horndino', b:'#ea580c', s:'#64748b', ev:[] },
+    { id:'skullgreymon', n:'SkullGreymon', st:'Perfeito', shape:'horndino', b:'#f8fafc', s:'#475569', ev:[] },
+    { id:'giromon', n:'Giromon', st:'Perfeito', shape:'blob', b:'#94a3b8', s:'#ef4444', ev:[] },
+    { id:'andromon', n:'Andromon', st:'Perfeito', shape:'human', b:'#94a3b8', s:'#38bdf8', ev:[] },
+    { id:'monzaemon', n:'Monzaemon', st:'Perfeito', shape:'human', b:'#facc15', s:'#ef4444', ev:[] },
+    { id:'vademon', n:'Vademon', st:'Perfeito', shape:'ghost', b:'#f472b6', s:'#22c55e', ev:[] },
+    { id:'metalmamemon', n:'MetalMamemon', st:'Perfeito', shape:'blob', b:'#cbd5e1', s:'#ef4444', ev:[] },
+    { id:'mamemon', n:'Mamemon', st:'Perfeito', shape:'blob', b:'#f8fafc', s:'#ef4444', ev:[] },
+    { id:'piximon', n:'Piximon', st:'Perfeito', shape:'wing', b:'#f472b6', s:'#facc15', ev:[] },
+    { id:'phoenixmon', n:'Phoenixmon', st:'Perfeito', shape:'bird', b:'#facc15', s:'#ef4444', ev:[] },
+    { id:'herculeskabuterimon', n:'H-Kabuterimon', st:'Perfeito', shape:'bug', b:'#facc15', s:'#b45309', ev:[] },
+    { id:'megaseadramon', n:'MegaSeadramon', st:'Perfeito', shape:'serpent', b:'#ef4444', s:'#facc15', ev:[] },
+    { id:'digitamamon', n:'Digitamamon', st:'Perfeito', shape:'egg', b:'#f8fafc', s:'#22c55e', ev:[] },
+    { id:'etemon', n:'Etemon', st:'Perfeito', shape:'human', b:'#d97706', s:'#1e293b', ev:[] },
+    { id:'megadramon', n:'Megadramon', st:'Perfeito', shape:'serpent', b:'#334155', s:'#ef4444', ev:[] },
+    { id:'gigadramon', n:'Gigadramon', st:'Perfeito', shape:'serpent', b:'#7e22ce', s:'#94a3b8', ev:[] }
+  ];
+  MORE_DEX.forEach(d => DEX.push(d));
+  const DEX_MAP = Object.fromEntries(DEX.map(d => [d.id, d]));
+  const SHAPES = {
+    egg: [["....KKKK....","...KBBBBK...","..KBBSSBBK..",".KBBBBBBBBK.",".KBBBBSSBBK.",".KBBSSBBBBK.","..KBBBBBBK..","...KKKKKK..."]],
+    blob: [["............","...KKKKKK...","..KBBBBBBK..",".KBBBBBBBBK.","KBBBWWKKWWBK","KBBBWSKKWSBK","KBBBBBBBBBBK",".KKKKKKKKKK."]],
+    hornblob: [[".....KK.....","....KSSK....","...KBBBBK...","..KBBBBBBK..",".KBBBBBBBBK.","KBBBWWKKWWBK","KBBBBBBBBBBK",".KKKKKKKKKK."]],
+    ears: [["..KK....KK..",".KBBK..KBBK.","..KBBKKBBK..",".KBBBBBBBBK.","KBBKKBBKKBBK","KBBKWBBKWBBK",".KBBBBBBBBK.","..KKKKKKKK.."]],
+    horn: [["....KKKK....","...KSSSSK...","..KBBBBBBK..",".KBBBBBBBBK.","KBBKKBBKKBBK","KBBKWBBKWBBK",".KBBBBBBBBK.","..KKKKKKKK.."]],
+    ghost: [["...KKKKKK...","..KBBBBBBK..",".KBBBBBBBBK.","KBBBKKBBKKBK","KBBBBBBBBBBK","KBBBBBBBBBBK","KB.KBB.KBB.K","....KK..KK.."]],
+    seed: [["...KK..KK...","..KSSKKSSK..","...KBBBBK...","..KBBBBBBK..",".KBBBBBBBBK.","KBBBWWKKWWBK",".KBBBBBBBBK.","..KKKKKKKK.."]],
+    plant: [["..KK.KK.KK..",".KSSKSSKSSK.","...KBBBBK...","..KBBBBBBK..",".KBBKWKWBBK.",".KBBBBBBBBK.","..KBBKKBBK..","..KKKKKKKK.."]],
+    dino: [["....KKKKK...","...KBBBBBK..","...KBBKWBBK.","...KBBBBBBK.",".KKKBBBBK...","KBBBBBBBBWK.",".KKKBBBBK...","..KWWK.KWWK."]],
+    horndino: [["..KK...KK...",".KSSK.KSSK..","..KSSSSSSK..","..KSSSSKWK..",".KKKBBBBK...","KBBBBBBBBWK.",".KKKBBBBK...","..KWWK.KWWK."]],
+    quad: [["........KK..","......KKBBK.",".KKKKKBBBBWK","KBBBBBBBBBK.","KBBBBSSBBBK.",".KKKKKKKKK..",".KBBK..KBBK.",".KKKK..KKKK."]],
+    wing: [["KK........KK","KWWK.KK.KWWK",".KWWKBBKWWK.","..KBBKWBBK..",".KBBBBBBBBK.","..KBBBBBBK..","..KBBKKBBK..","..KKKKKKK..."]],
+    bird: [["....KKKK....","...KBBBBK...","..KBBKWBBKK.",".KKBBBBBBSSK","KWWKBBBBBK..",".KKKBBBBK...","...KBBBBK...","..KSSK.KSSK."]],
+    bug: [["..KK....KK..",".KSSK..KSSK.","..KBBBBBBK..",".KBBKWKWBBK.","KKBBBBBBBBKK",".KBBBBBBBBK.",".KKKBBBBKKK.","..KK....KK.."]],
+    human: [["....KKKK....","...KBBBBK...","...KBBKWK...",".KKKBBBBKKK.","KSSKBBBBKSSK","..KBBBBBBK..","..KBBKKBBK..",".KWWK..KWWK."]],
+    serpent: [[".....KKKK...","....KBBBBK..","....KBBKWK..","...KBBBBK...","..KBBBBK....",".KBBBBK.....","KBBBBBBKK...",".KKKKKKKK..."]],
+    slug: [[".KK......KK.","KWWK....KWWK",".KK......KK.","..KBBBBBBK..",".KBBBBBBBBK.","KBBBBBBBBBBK","KBBBBBBBBBBK",".KKKKKKKKKK."]]
   };
-  const SPRITES = {
-    egg: [
-      ["......KKKK......",".....KBBBBK.....","....KBBSSBBK....","...KBBBBBBBBK...","...KBBSSBBBBK...","..KBBBBBBBBBBK..","..KBBBBBBSSBBK..","..KBBSSBBBBBBK..","..KBBBBBBBBBBK..","..KBBBBSSBBBBK..","...KBBBBBBBBK...","....KBBBBBBK....",".....KKKKKK....."],
-      [".....KKKK.......","....KBBBBK......","...KBBSSBBK.....","..KBBBBBBBBK....","..KBBSSBBBBK....",".KBBBBBBBBBBK...",".KBBBBBBSSBBK...",".KBBSSBBBBBBK...",".KBBBBBBBBBBK...",".KBBBBSSBBBBK...","..KBBBBBBBBK....","...KBBBBBBK.....","....KKKKKK......"]
-    ],
-    botamon: [
-      ["................","....KK....KK....","...KBBKKKKBBK...","..KBBBBBBBBBBK..",".KBBBBBBBBBBBBK.",".KBBBBBBBBBBBBK.","KBBBBWWKKWWBBBBK","KBBBBWSKKWSBBBBK","KBBBBBBBBBBBBBBK",".KBBBBBBBBBBBBK.","..KBBBBBBBBBBK..","...KKKKKKKKKK..."],
-      ["................","................","....KK....KK....","...KBBKKKKBBK...","..KBBBBBBBBBBK..",".KBBBBBBBBBBBBK.","KBBBBWWKKWWBBBBK","KBBBBWSKKWSBBBBK","KBBBBBBBBBBBBBBK","KBBBBBBBBBBBBBBK",".KBBBBBBBBBBBBK.","..KKKKKKKKKKKK.."]
-    ],
-    koromon: [
-      ["..KK........KK..",".KBBK......KBBK.",".KBBBK....KBBBK.","..KBBKKKKKKBBK..","..KBBBBBBBBBBK..",".KBBBBBBBBBBBBK.",".KBBBKKBBBBKKBK.",".KBBBKWBBBBKWBK.",".KBBBBBBBBBBBBK.","..KBBBKKKKBBBK..","...KBBBBBBBBK...","....KKKKKKKK...."],
-      ["................",".KK..........KK.","KBBK........KBBK","KBBBK......KBBBK",".KBBBKKKKKKBBBK.",".KBBBBBBBBBBBBK.","KBBBBKKBBBBKKBBK","KBBBBKWBBBBKWBBK","KBBBBBBBBBBBBBBK",".KBBBBKKKKBBBBK.","..KBBBBBBBBBBK..","...KKKKKKKKKK..."]
-    ],
-    agumon: [
-      ["......KKKKKK....",".....KBBBBBBK...","....KBBBBKWBBK..","....KBBBBKKBBBK.","....KBBBBBBBBBK.","....KBBBBKKKKK..","..KKKBBBBK......",".KBBBBBBBBKK....","KBBBBBBBBBBWK...",".KKKBBBBBBK.....","...KBBBBBBK.....","...KBBKKBBK.....","..KWWK..KWWK...."],
-      ["................","......KKKKKK....",".....KBBBBBBK...","....KBBBBKWBBK..","....KBBBBKKBBBK.","....KBBBBBBBBBK.","....KBBBBKKKKK..",".KKKKBBBBK......","KBBBBBBBBBBWK...",".KKKBBBBBBK.....","...KBBBBBBK.....","..KBBK..KBBK....",".KWWK....KWWK..."]
-    ]
-  };
-  SPRITES.greymon = [
-    ["....KK....KK....","...KSSK..KSSK...","...KSSSSSSSSK...","..KSSSSSSSSKWK..","..KSSSSSSSKKKK..","...KBBBBBBBBK...",".KKKBBBBBBBBKK..","KBBBBBBBBBBBBWK.","KBBBBSSBBBBBBK..",".KKKBBBBBBBBK...","...KBBBBBBBBK...","..KBBBK..KBBBK..",".KWWWK....KWWWK."],
-    ["................","....KK....KK....","...KSSK..KSSK...","...KSSSSSSSSK...","..KSSSSSSSSKWK..","..KSSSSSSSKKKK..",".KKKBBBBBBBBK...","KBBBBBBBBBBBBWK.","KBBBBSSBBBBBBK..",".KKKBBBBBBBBK...","...KBBBBBBBBK...","...KBBBK.KBBBK..","..KWWWK...KWWWK."]
-  ];
-  SPRITES.tyrannomon = [
-    ["...KK.KKKKKK....","..KSSKBBBBBBK...","...KKBBBBKWBBK..","..KSSKBBBBKKBBK.","...KKBBBBBBBBBK.","..KSSKBBBKKKKK..",".KKKBBBBBBBBKK..","KBBBBBBBBBBBBWK.",".KKKBBBBSSBBK...","...KBBBBSSBBK...","...KBBBBBBBBK...","..KBBBK..KBBBK..",".KWWWK....KWWWK."],
-    ["................","...KK.KKKKKK....","..KSSKBBBBBBK...","...KKBBBBKWBBK..","..KSSKBBBBKKBBK.","...KKBBBBBBBBBK.",".KKKKBBBBKKKKK..","KBBBBBBBBBBBBWK.",".KKKBBBBSSBBK...","...KBBBBSSBBK...","...KBBBBBBBBK...","...KBBBK.KBBBK..","..KWWWK...KWWWK."]
-  ];
-  SPRITES.numemon = [
-    ["...KK......KK...","..KWWK....KWWK..","..KWKK....KWKK..","...KK......KK...","...KBBBBBBBBK...","..KBBBBBBBBBBK..",".KBBBBBBBBBBBBK.",".KBBBBKKKKBBBBK.","KBBBBBBBBBBBBBBK","KBBBBBBBBBBBBBBK",".KKKKKKKKKKKKKK."],
-    ["................","..KK........KK..",".KWWK......KWWK.",".KWKK......KWKK.","..KK........KK..","..KBBBBBBBBBBK..",".KBBBBBBBBBBBBK.","KBBBBBBBBBBBBBBK","KBBBBBKKKKBBBBBK","KBBBBBBBBBBBBBBK",".KKKKKKKKKKKKKK."]
-  ];
-  SPRITES.metalgreymon = [
-    ["..KK.KK....KK...",".KWWKSSK..KSSK..",".KWWKSSSSSSSSK..","..KKSSSSSSSSKWK.","..KSSSSSSSSKKKK.",".KKKKBBBBBBBBK..","KSSSSBBBBBBBBWK.","KSSSSBBSSBBBBK..",".KKKKBBBBBBBBK..","...KBBBBBBBBK...","..KBBBK..KBBBK..",".KWWWK....KWWWK."],
-    ["................","..KK.KK....KK...",".KWWKSSK..KSSK..",".KWWKSSSSSSSSK..","..KKSSSSSSSSKWK.",".KKKKBBBBBBBBK..","KSSSSBBBBBBBBWK.","KSSSSBBSSBBBBK..",".KKKKBBBBBBBBK..","...KBBBBBBBBK...","...KBBBK.KBBBK..","..KWWWK...KWWWK."]
-  ];
-  const PROPS = {
-    meat: ["....KKK...","...KWWWK..","..KRRRRWK.",".KRRRRRRK.","KRRRRRRRRK","KRRRRRRRRK",".KRRRRRRK.","..KKKKKK.."],
-    poop: ["....KK....","...KBBK...","..KBBBBK..",".KBBBBBBK.","KBBBBBBBBK",".KKKKKKKK."],
-    fire: ["..KK..","KRRRRK","RRWWRR","KRRRRK","..KK.."]
-  };
-  const defSt = () => ({ species: 'egg', ageSec: 0, hunger: 80, energy: 90, weight: 5, hp: 100, mp: 80, atk: 12, def: 10, spd: 10, int: 10, poops: 0, careMistakes: 0, sleeping: false, lcdMode: false, lastTick: Date.now() });
+  const defSt = () => ({ species: 'egg_green', ageSec: 0, lifeMax: 3600, hunger: 85, energy: 90, weight: 8, hp: 100, mp: 80, atk: 12, def: 10, spd: 10, int: 10, poops: 0, careMistakes: 0, sleeping: false, unlocked: [], lastTick: Date.now() });
   let st = defSt();
   try { const r = localStorage.getItem(SAVE_KEY); if (r) st = { ...defSt(), ...JSON.parse(r) }; } catch (e) {}
+  const unlock = (id) => { if (DEX_MAP[id] && !st.unlocked.includes(id)) st.unlocked.push(id); };
+  unlock(st.species);
   const saveGame = () => { st.lastTick = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(st)); } catch (e) {} };
+
+  let vpSound = true, _ac = null;
+  function vpBeep(kind) {
+    if (!vpSound || !modal.classList.contains('open')) return;
+    try {
+      _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (_ac.state === 'suspended') _ac.resume();
+      const map = { click: "880,1100", eat: "520,660,780", clean: "420,620,880", train: "440,580,740,980", evolve: "523,659,784,659,784,1046", rebirth: "440,392,349,330" };
+      const notes = (map[kind] || map.click).split(",").map(Number);
+      notes.forEach((f, i) => {
+        const o = _ac.createOscillator(), g = _ac.createGain();
+        o.type = 'square'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.04, _ac.currentTime + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, _ac.currentTime + i * 0.08 + 0.07);
+        o.connect(g); g.connect(_ac.destination);
+        o.start(_ac.currentTime + i * 0.08); o.stop(_ac.currentTime + i * 0.08 + 0.075);
+      });
+    } catch (e) {}
+  }
 
   const btn = document.createElement('button');
   btn.className = 'vpet-corner-btn'; btn.innerHTML = '🥚 V-Pet';
@@ -60,89 +125,110 @@
 
   const modal = document.createElement('div');
   modal.className = 'track-modal'; modal.id = 'vpetModal';
-  modal.innerHTML = `<div class="modal-header"><span id="vpHeaderTitle">🥚 Digitama</span><div class="vp-top-actions"><button class="vp-mini-pill" id="vpSfxBtn" title="Som V-Pet">🔊</button><button class="vp-mini-pill" id="vpThemeToggle">🎨 Cor</button><button class="vp-mini-pill" id="vpSaveCodeBtn" title="Save">💾</button><button class="close-modal" id="closeVpetBtn">✕</button></div></div><div class="vp-screen-wrap"><canvas id="vpetCanvas" width="240" height="135"></canvas></div><div class="vp-bars"><div class="vp-bar-box">🍖 Fome: <b id="vpHungerTxt">80%</b><div class="vp-bar-fill" id="vpHungerBar" style="width:80%"></div></div><div class="vp-bar-box">⚡ Energia: <b id="vpEnergyTxt">90%</b><div class="vp-bar-fill" id="vpEnergyBar" style="width:90%;background:#facc15"></div></div></div><div class="vp-actions"><button class="vp-btn" id="vpFeedBtn"><span>🍖</span><span>Carne</span></button><button class="vp-btn" id="vpTrainToggleBtn"><span>🏋️</span><span>Treinar</span></button><button class="vp-btn" id="vpCleanBtn"><span>🧹</span><span>Limpar</span></button><button class="vp-btn" id="vpSleepBtn"><span>💤</span><span>Dormir</span></button></div><div class="vp-subpanel" id="vpTrainPanel"><div class="vp-train-grid"><button class="vp-btn" data-tr="atk"><span>🥊</span><span>Ataque/HP</span></button><button class="vp-btn" data-tr="spd"><span>🏃</span><span>Velocidade</span></button><button class="vp-btn" data-tr="int"><span>💡</span><span>Intelecto</span></button></div></div><div class="vp-subpanel open"><div class="vp-stats-grid" id="vpStatsGrid"></div></div>`;
+  modal.innerHTML = `<div class="modal-header"><span id="vpHeaderTitle">🥚 Digitama</span><div class="vp-top-actions"><button class="vp-mini-pill" id="vpSfxBtn" title="Som">🔊</button><button class="vp-mini-pill" id="vpChartBtn">📜 Histórico</button><button class="vp-mini-pill" id="vpSaveCodeBtn" title="Save">💾</button><button class="close-modal" id="closeVpetBtn">✕</button></div></div><div id="vpMainView" style="display:flex;flex-direction:column;gap:8px;"><div class="vp-screen-wrap" style="background:#7dd3fc"><canvas id="vpetCanvas" width="240" height="130"></canvas></div><div id="vpEggChooser" class="vp-subpanel"><b>Escolha sua Digitama inicial:</b><div class="vp-egg-grid" id="vpEggGrid"></div></div><div class="vp-bars" style="grid-template-columns:repeat(3,1fr)"><div class="vp-bar-box">🍖 Fome <b id="vpHungerTxt">85%</b><div class="vp-bar-fill" id="vpHungerBar" style="width:85%"></div></div><div class="vp-bar-box">⚡ Energia <b id="vpEnergyTxt">90%</b><div class="vp-bar-fill" id="vpEnergyBar" style="width:90%;background:#facc15"></div></div><div class="vp-bar-box">⏳ Vida <b id="vpLifeTxt">100%</b><div class="vp-bar-fill" id="vpLifeBar" style="width:100%;background:#4ade80"></div></div></div><div class="vp-actions"><button class="vp-btn" id="vpFeedBtn"><span>🍖</span><span>Carne</span></button><button class="vp-btn" id="vpTrainToggleBtn"><span>🏋️</span><span>Treinar</span></button><button class="vp-btn" id="vpCleanBtn"><span>🧹</span><span>Limpar</span></button><button class="vp-btn" id="vpSleepBtn"><span>💤</span><span>Dormir</span></button></div><div class="vp-subpanel" id="vpTrainPanel"><div class="vp-train-grid"><button class="vp-btn" data-tr="atk"><span>🥊</span><span>Ataque/HP</span></button><button class="vp-btn" data-tr="spd"><span>🏃</span><span>Velocidade</span></button><button class="vp-btn" data-tr="int"><span>💡</span><span>Intelecto</span></button></div></div><div class="vp-subpanel open"><div class="vp-stats-grid" id="vpStatsGrid"></div></div></div><div id="vpChartView" style="display:none;flex-direction:column;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;"><b>📜 Histórico de Evoluções (<span id="vpDexCount">0</span>/62)</b><button class="vp-mini-pill" id="vpBackBtn">← Voltar</button></div><div class="vp-chart-wrap" id="vpChartWrap"></div></div>`;
   document.body.appendChild(modal);
-
   const canvas = document.getElementById('vpetCanvas'), ctx = canvas.getContext('2d');
   let anim = null, petX = 96, petDir = 1, frame = 0;
-  let vpSound = true, _ac = null;
-  function vpBeep(kind) {
-    if (!vpSound || !modal.classList.contains('open')) return;
-    try {
-      _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
-      if (_ac.state === 'suspended') _ac.resume();
-      const seqs = {
-        click:, eat:, clean:,
-        train:, evolve: [523, 659, 784, 659, 784, 1046]
-      };
-      const notes = seqs[kind] || seqs.click;
-      notes.forEach((freq, i) => {
-        const osc = _ac.createOscillator(), g = _ac.createGain();
-        osc.type = 'square'; osc.frequency.value = freq;
-        g.gain.setValueAtTime(0.045, _ac.currentTime + i * 0.08);
-        g.gain.exponentialRampToValueAtTime(0.001, _ac.currentTime + i * 0.08 + 0.07);
-        osc.connect(g); g.connect(_ac.destination);
-        osc.start(_ac.currentTime + i * 0.08);
-        osc.stop(_ac.currentTime + i * 0.08 + 0.075);
-      });
-    } catch (e) {}
-  }
-  const triggerAnim = (type, dur = 85) => { anim = { type, t: 0, dur }; vpBeep(type.startsWith('train') ? 'train' : type); };
+  const triggerAnim = (type, dur = 80) => { anim = { type, t: 0, dur }; vpBeep(type.startsWith('train') ? 'train' : type); };
 
-  function drawGrid(grid, x, y, sc, flip, pal) {
+  function drawSpecies(tCtx, spId, x, y, sc, flip, locked) {
+    const egg = EGGS.find(e => e.id === spId);
+    const info = egg ? { shape: 'egg', b: egg.body, s: egg.sub } : (DEX_MAP[spId] || DEX.at(0));
+    const grid = (SHAPES[info.shape] || SHAPES.blob).at(0);
+    const pal = locked ? { K: '#1e293b', B: '#334155', S: '#1e293b', W: '#334155' } : { K: '#0f172a', B: info.b, S: info.s, W: '#ffffff' };
     for (let r = 0; r < grid.length; r++) {
       const row = grid.at(r);
-      for (let col = 0; col < row.length; col++) {
-        const ch = row.charAt(flip ? row.length - 1 - col : col);
+      for (let c = 0; c < row.length; c++) {
+        const ch = row.charAt(flip ? row.length - 1 - c : c);
         if (ch === '.') continue;
-        ctx.fillStyle = pal[ch] || '#0f172a';
-        ctx.fillRect(Math.round(x + col * sc), Math.round(y + r * sc), sc, sc);
+        tCtx.fillStyle = pal[ch] || '#0f172a';
+        tCtx.fillRect(Math.round(x + c * sc), Math.round(y + r * sc), sc, sc);
       }
     }
   }
 
-  function getPal(sp) {
-    if (st.lcdMode) return { K: '#0f380f', B: '#306230', S: '#0f380f', W: '#9bbc0f', R: '#0f380f' };
-    const info = STAGES[sp] || STAGES.agumon;
-    return { K: '#0f172a', B: info.body, S: info.sub, W: '#ffffff', R: '#ef4444' };
+  function rebornToEgg() {
+    const keepUnlocked = st.unlocked;
+    st = defSt(); st.species = 'choose_egg'; st.unlocked = keepUnlocked;
+    triggerAnim('rebirth', 70); saveGame();
   }
 
   function checkEvolution() {
-    const info = STAGES[st.species];
-    if (!info || st.ageSec < info.nextAge) return;
-    let next = null;
-    if (st.species === 'egg') next = 'botamon';
-    else if (st.species === 'botamon') next = 'koromon';
-    else if (st.species === 'koromon') next = 'agumon';
-    else if (st.species === 'agumon') next = st.careMistakes >= 3 ? 'numemon' : (st.atk >= 28 && st.weight >= 20 ? 'greymon' : 'tyrannomon');
-    else if ((st.species === 'greymon' || st.species === 'tyrannomon') && st.atk >= 55 && st.int >= 35 && st.careMistakes <= 1) next = 'metalgreymon';
-    if (next) { st.species = next; triggerAnim('evolve', 100); saveGame(); }
+    if (st.species === 'choose_egg') return;
+    const egg = EGGS.find(e => e.id === st.species);
+    if (egg && st.ageSec >= 20) {
+      st.species = egg.next; unlock(st.species); st.lifeMax = 3600; triggerAnim('evolve', 90); saveGame(); return;
+    }
+    const cur = DEX_MAP[st.species];
+    if (!cur || !cur.ev.length) return;
+    const reqAge = cur.st === 'Bebê I' ? 150 : (cur.st === 'Bebê II' ? 420 : (cur.st === 'Novato' ? 1100 : 2400));
+    if (st.ageSec < reqAge) return;
+    let next = cur.ev.at(0);
+    if (cur.st === 'Novato') {
+      if (st.careMistakes >= 4 && cur.ev.includes('numemon')) next = 'numemon';
+      else { const pool = cur.ev.filter(e => e !== 'numemon'); next = pool.at((st.atk + st.int + st.spd + st.weight) % pool.length); }
+      st.lifeMax += 2400;
+    } else if (cur.st === 'Campeão') {
+      if (st.atk + st.int + st.spd < 95 || st.careMistakes > 3) return;
+      next = cur.ev.at((st.atk + st.int) % cur.ev.length); st.lifeMax += 3600;
+    }
+    st.species = next; unlock(next); triggerAnim('evolve', 95); saveGame();
   }
+
   function advanceTime(sec) {
-    if (sec <= 0) return;
+    if (sec <= 0 || st.species === 'choose_egg') return;
     st.ageSec += sec;
-    if (st.species !== 'egg') {
+    if (!st.species.startsWith('egg_')) {
       if (st.sleeping) { st.energy = Math.min(100, st.energy + sec * 0.25); st.hunger = Math.max(0, st.hunger - sec * 0.03); }
       else {
         st.hunger = Math.max(0, st.hunger - sec * 0.06); st.energy = Math.max(0, st.energy - sec * 0.04);
         if (Math.random() < sec * 0.004 && st.poops < 3) st.poops += 1;
-        if (st.hunger === 0 && Math.random() < sec * 0.003) st.careMistakes += 1;
+        if ((st.hunger === 0 || st.energy === 0) && Math.random() < sec * 0.004) st.careMistakes += 1;
       }
+      if (st.careMistakes >= 8 || st.ageSec >= st.lifeMax) return rebornToEgg();
     }
     checkEvolution();
   }
   const off = Math.min(3600, Math.floor((Date.now() - (st.lastTick || Date.now())) / 1000));
   if (off > 5) { advanceTime(off); saveGame(); }
   setInterval(() => { advanceTime(2); if (modal.classList.contains('open')) updateUI(); saveGame(); }, 2000);
+  function renderChart() {
+    document.getElementById('vpDexCount').textContent = st.unlocked.length;
+    const wrap = document.getElementById('vpChartWrap'); wrap.innerHTML = '';
+    ['Bebê I', 'Bebê II', 'Novato', 'Campeão', 'Perfeito'].forEach(stage => {
+      const sec = document.createElement('div'); sec.className = 'vp-chart-sec';
+      sec.innerHTML = `<h5>${stage}</h5><div class="vp-chart-grid"></div>`;
+      const grid = sec.querySelector('.vp-chart-grid');
+      DEX.filter(d => d.st === stage).forEach(d => {
+        const has = st.unlocked.includes(d.id);
+        const card = document.createElement('div'); card.className = 'vp-dex-card' + (has ? ' unlocked' : '');
+        const mini = document.createElement('canvas'); mini.width = 36; mini.height = 28; mini.style.imageRendering = 'pixelated';
+        drawSpecies(mini.getContext('2d'), d.id, 6, 3, 2, false, !has);
+        const lbl = document.createElement('span'); lbl.textContent = has ? d.n : '???';
+        card.append(mini, lbl); grid.appendChild(card);
+      });
+      wrap.appendChild(sec);
+    });
+  }
 
   function updateUI() {
-    const info = STAGES[st.species] || STAGES.egg;
-    document.getElementById('vpHeaderTitle').textContent = `🥚 ${info.name} (${info.stage})`;
-    document.getElementById('vpThemeToggle').textContent = st.lcdMode ? '📟 LCD' : '🎨 Cor';
-    document.getElementById('vpHungerTxt').textContent = Math.round(st.hunger) + '%';
-    document.getElementById('vpHungerBar').style.width = Math.round(st.hunger) + '%';
-    document.getElementById('vpEnergyTxt').textContent = Math.round(st.energy) + '%';
-    document.getElementById('vpEnergyBar').style.width = Math.round(st.energy) + '%';
+    const egg = EGGS.find(e => e.id === st.species), cur = DEX_MAP[st.species];
+    document.getElementById('vpHeaderTitle').textContent = st.species === 'choose_egg' ? '🥚 Escolha uma Digitama' : (egg ? `🥚 ${egg.name} (Ovo)` : `🐾 ${cur.n} (${cur.st})`);
+    document.getElementById('vpChartBtn').textContent = `📜 Histórico (${st.unlocked.length}/62)`;
+    const chooser = document.getElementById('vpEggChooser');
+    if (st.species === 'choose_egg') {
+      chooser.classList.add('open'); const eg = document.getElementById('vpEggGrid'); eg.innerHTML = '';
+      EGGS.forEach(e => {
+        const b = document.createElement('button'); b.className = 'vp-egg-btn';
+        b.innerHTML = `<span>🥚 ${e.name}</span><small style="color:#94a3b8">${e.desc}</small>`;
+        b.onclick = () => { st.species = e.id; st.ageSec = 0; st.careMistakes = 0; st.poops = 0; vpBeep('click'); saveGame(); updateUI(); };
+        eg.appendChild(b);
+      });
+    } else chooser.classList.remove('open');
+    const lifePct = Math.max(0, Math.min(100, Math.round(100 - (st.ageSec / st.lifeMax) * 100)));
+    document.getElementById('vpHungerTxt').textContent = Math.round(st.hunger) + '%'; document.getElementById('vpHungerBar').style.width = Math.round(st.hunger) + '%';
+    document.getElementById('vpEnergyTxt').textContent = Math.round(st.energy) + '%'; document.getElementById('vpEnergyBar').style.width = Math.round(st.energy) + '%';
+    document.getElementById('vpLifeTxt').textContent = lifePct + '%'; document.getElementById('vpLifeBar').style.width = lifePct + '%';
     document.getElementById('vpSleepBtn').innerHTML = st.sleeping ? '<span>☀️</span><span>Acordar</span>' : '<span>💤</span><span>Dormir</span>';
     document.getElementById('vpStatsGrid').innerHTML = `<div class="vp-stat-chip">⚖️ Peso: <b>${st.weight}g</b></div><div class="vp-stat-chip">❤️ HP: <b>${st.hp}</b></div><div class="vp-stat-chip">💎 MP: <b>${st.mp}</b></div><div class="vp-stat-chip">⚔️ Atq: <b>${st.atk}</b></div><div class="vp-stat-chip">🛡️ Def: <b>${st.def}</b></div><div class="vp-stat-chip">💨 Vel: <b>${st.spd}</b> | 💡 <b>${st.int}</b></div>`;
   }
@@ -150,84 +236,46 @@
   function renderLoop() {
     if (!modal.classList.contains('open')) return;
     frame++;
-    const lcd = st.lcdMode;
-    ctx.fillStyle = st.sleeping ? (lcd ? '#306230' : '#0f172a') : (lcd ? '#9bbc0f' : '#7dd3fc'); ctx.fillRect(0, 0, 240, 135);
-    if (!lcd && !st.sleeping) {
-      ctx.fillStyle = 'rgba(255,255,255,0.75)';
-      const cx = (frame * 0.25) % 280 - 40;
-      ctx.fillRect(cx, 16, 34, 8); ctx.fillRect(cx + 6, 11, 20, 6);
-      ctx.fillRect((cx + 130) % 280 - 40, 26, 28, 7);
-    }
-    ctx.fillStyle = lcd ? '#8bac0f' : '#22c55e'; ctx.fillRect(0, 102, 240, 33);
-    ctx.fillStyle = lcd ? '#306230' : '#15803d'; ctx.fillRect(0, 102, 240, 3);
-
-    if (!st.sleeping && !anim && st.species !== 'egg' && frame % 3 === 0) {
-      petX += petDir * 1.4;
-      if (petX > 175) petDir = -1;
-      if (petX < 22) petDir = 1;
-    }
-
-    const spList = SPRITES[st.species] || SPRITES.egg;
-    const pose = spList.at(Math.floor(frame / 14) % spList.length);
-    const pal = getPal(st.species);
-
-    if (anim) {
-      anim.t++;
-      if (anim.type === 'eat') {
-        const my = Math.min(76, 16 + anim.t * 2.5);
-        if (anim.t < 65) drawGrid(PROPS.meat, 126, my - (anim.t > 35 ? (anim.t - 35) * 0.2 : 0), 2, false, pal);
-        drawGrid(pose, 78, 62 - (anim.t % 10 < 5 ? 4 : 0), 3, false, pal);
-        if (anim.t > 55) { ctx.fillStyle = lcd ? '#0f380f' : '#ef4444'; ctx.font = '14px sans-serif'; ctx.fillText('♥', 96, 48 - (anim.t - 55) * 0.5); }
-      } else if (anim.type === 'train_atk') {
-        const hit = anim.t > 38;
-        const sw = hit ? Math.sin((anim.t - 38) * 0.45) * 8 : 0;
-        ctx.fillStyle = lcd ? '#0f380f' : '#334155'; ctx.fillRect(172 + sw * 0.4, 24, 2, 24);
-        ctx.fillStyle = lcd ? '#306230' : '#dc2626'; ctx.fillRect(162 + sw, 48, 22, 42);
-        drawGrid(pose, 56, 62, 3, false, pal);
-        if (anim.t >= 18 && anim.t <= 42) drawGrid(PROPS.fire, 104 + ((anim.t - 18) / 24) * 56, 72, 3, false, pal);
-      } else if (anim.type === 'train_spd') {
-        ctx.fillStyle = lcd ? '#0f380f' : '#334155'; ctx.fillRect(76, 98, 88, 6);
-        drawGrid(pose, 98, 58 - (anim.t % 6 < 3 ? 5 : 0), 3, false, pal);
-        ctx.fillStyle = lcd ? '#0f380f' : '#ffffff'; ctx.fillRect(78 - (anim.t % 15), 88, 5, 3);
-      } else if (anim.type === 'train_int') {
-        ctx.fillStyle = lcd ? '#0f380f' : '#1e293b'; ctx.fillRect(156, 44, 42, 30);
-        ctx.strokeStyle = '#ffffff'; ctx.strokeRect(160, 48, 34, 22);
-        drawGrid(pose, 86, 62, 3, false, pal);
-        if (anim.t % 16 < 9) { ctx.font = '15px sans-serif'; ctx.fillText('💡', 102, 46); }
-      } else if (anim.type === 'clean') {
-        drawGrid(pose, petX, 62, 3, petDir < 0, pal);
-        const wx = 240 - (anim.t / anim.dur) * 260;
-        ctx.fillStyle = lcd ? '#0f380f' : '#38bdf8'; ctx.fillRect(wx, 20, 12, 84);
-      } else if (anim.type === 'evolve') {
-        if (anim.t % 6 < 3) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 240, 135); }
-        drawGrid(pose, 96, 56, 3.4, false, pal);
+    ctx.fillStyle = st.sleeping ? '#0f172a' : '#7dd3fc'; ctx.fillRect(0, 0, 240, 130);
+    if (!st.sleeping) { ctx.fillStyle = 'rgba(255,255,255,0.75)'; const cx = (frame * 0.25) % 280 - 40; ctx.fillRect(cx, 14, 34, 8); ctx.fillRect(cx + 6, 9, 20, 6); }
+    ctx.fillStyle = '#22c55e'; ctx.fillRect(0, 98, 240, 32);
+    if (!st.sleeping && !anim && !st.species.startsWith('egg') && st.species !== 'choose_egg' && frame % 3 === 0) { petX += petDir * 1.4; if (petX > 175) petDir = -1; if (petX < 22) petDir = 1; }
+    const bounce = (st.sleeping || st.species === 'choose_egg') ? 0 : (Math.floor(frame / 14) % 2) * 3;
+    if (st.species !== 'choose_egg') {
+      if (anim) {
+        anim.t++;
+        if (anim.type === 'eat') { ctx.fillStyle = '#dc2626'; if (anim.t < 55) ctx.fillRect(128, Math.min(76, 16 + anim.t * 2.5), 14, 9); drawSpecies(ctx, st.species, 82, 66 - (anim.t % 10 < 5 ? 4 : 0), 3, false, false); }
+        else if (anim.type.startsWith('train_')) { const sw = Math.sin(anim.t * 0.45) * 7; ctx.fillStyle = '#dc2626'; ctx.fillRect(164 + sw, 46, 20, 42); drawSpecies(ctx, st.species, 64, 66, 3, false, false); }
+        else if (anim.type === 'clean') { drawSpecies(ctx, st.species, petX, 66, 3, petDir < 0, false); ctx.fillStyle = '#38bdf8'; ctx.fillRect(240 - (anim.t / anim.dur) * 260, 18, 12, 82); }
+        else { if (anim.t % 6 < 3) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 240, 130); } drawSpecies(ctx, st.species, 96, 62, 3.5, false, false); }
+        if (anim.t >= anim.dur) anim = null;
+      } else {
+        drawSpecies(ctx, st.species, petX, 66 + bounce, 3, petDir < 0, false);
+        ctx.fillStyle = '#78350f';
+        for (let i = 0; i < st.poops; i++) { ctx.fillRect(208 - i * 20, 88, 12, 7); ctx.fillRect(211 - i * 20, 84, 6, 4); }
+        if (st.sleeping) { ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace'; ctx.fillText('Zzz', petX + 34, 48 - (frame % 22) * 0.6); }
       }
-      if (anim.t >= anim.dur) anim = null;
-    } else {
-      ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(petX + 8, 99, 32, 4);
-      drawGrid(pose, petX, 62, 3, petDir < 0, pal);
-      for (let i = 0; i < st.poops; i++) drawGrid(PROPS.poop, 208 - i * 22, 86, 2, false, pal);
-      if (st.sleeping) { ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace'; ctx.fillText('Zzz', petX + 36, 48 - (frame % 22) * 0.6); }
     }
     requestAnimationFrame(renderLoop);
   }
 
-  document.getElementById('vpSfxBtn').onclick = (e) => { vpSound = !vpSound; e.target.textContent = vpSound ? '🔊' : '🔇'; if (vpSound) vpBeep('click'); };
-  btn.onclick = () => { vpBeep('click'); modal.classList.add('open'); updateUI(); requestAnimationFrame(renderLoop); };
+  btn.onclick = () => { modal.classList.add('open'); vpBeep('click'); updateUI(); requestAnimationFrame(renderLoop); };
   document.getElementById('closeVpetBtn').onclick = () => modal.classList.remove('open');
-  document.getElementById('vpThemeToggle').onclick = () => { st.lcdMode = !st.lcdMode; saveGame(); updateUI(); };
-  document.getElementById('vpFeedBtn').onclick = () => { if (st.species === 'egg' || st.sleeping) return; st.hunger = Math.min(100, st.hunger + 22); st.weight = Math.min(99, st.weight + 2); st.hp += 5; triggerAnim('eat', 85); saveGame(); updateUI(); };
-  document.getElementById('vpTrainToggleBtn').onclick = () => { if (st.species !== 'egg' && !st.sleeping) document.getElementById('vpTrainPanel').classList.toggle('open'); };
+  document.getElementById('vpSfxBtn').onclick = (e) => { vpSound = !vpSound; e.target.textContent = vpSound ? '🔊' : '🔇'; if (vpSound) vpBeep('click'); };
+  document.getElementById('vpChartBtn').onclick = () => { vpBeep('click'); renderChart(); document.getElementById('vpMainView').style.display = 'none'; document.getElementById('vpChartView').style.display = 'flex'; };
+  document.getElementById('vpBackBtn').onclick = () => { vpBeep('click'); document.getElementById('vpChartView').style.display = 'none'; document.getElementById('vpMainView').style.display = 'flex'; };
+  document.getElementById('vpFeedBtn').onclick = () => { if (st.species.startsWith('egg') || st.species === 'choose_egg' || st.sleeping) return; st.hunger = Math.min(100, st.hunger + 22); st.weight = Math.min(99, st.weight + 2); st.hp += 5; triggerAnim('eat', 75); saveGame(); updateUI(); };
+  document.getElementById('vpTrainToggleBtn').onclick = () => { if (!st.species.startsWith('egg') && st.species !== 'choose_egg' && !st.sleeping) document.getElementById('vpTrainPanel').classList.toggle('open'); };
   document.querySelectorAll('#vpTrainPanel .vp-btn').forEach(tb => {
     tb.onclick = () => {
       if (st.energy < 12) return;
       const k = tb.dataset.tr; st.energy = Math.max(0, st.energy - 14); st.hunger = Math.max(0, st.hunger - 8); st.weight = Math.max(5, st.weight - 1);
       if (k === 'atk') { st.atk += 3; st.hp += 15; } else if (k === 'spd') { st.spd += 3; st.def += 2; } else { st.int += 3; st.mp += 12; }
-      triggerAnim('train_' + k, 85); checkEvolution(); saveGame(); updateUI();
+      triggerAnim('train_' + k, 75); checkEvolution(); saveGame(); updateUI();
     };
   });
   document.getElementById('vpCleanBtn').onclick = () => { st.poops = 0; triggerAnim('clean', 55); saveGame(); updateUI(); };
-  document.getElementById('vpSleepBtn').onclick = () => { if (st.species !== 'egg') { st.sleeping = !st.sleeping; saveGame(); updateUI(); } };
+  document.getElementById('vpSleepBtn').onclick = () => { if (!st.species.startsWith('egg') && st.species !== 'choose_egg') { st.sleeping = !st.sleeping; saveGame(); updateUI(); } };
   document.getElementById('vpSaveCodeBtn').onclick = () => {
     const code = btoa(JSON.stringify(st)), inp = prompt('Copie seu Save ou cole outro código:', code);
     if (inp && inp !== code) { try { st = { ...defSt(), ...JSON.parse(atob(inp.trim())) }; saveGame(); updateUI(); } catch (e) { alert('Código inválido.'); } }
