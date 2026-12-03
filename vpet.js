@@ -336,7 +336,11 @@
     tb.onclick = () => {
       const k = tb.dataset.tr; _hackSeq.push(k); if (_hackSeq.length > 5) _hackSeq.shift();
       if (st.sleeping) {
-        if (document.getElementById('vpTrainPanel').classList.contains('open') && _hackSeq.join(',') === 'spd,spd,spd,int,spd') { st.energy = 100; _hackSeq = []; triggerAnim('evolve', 35); saveGame(); updateUI(); }
+        if (document.getElementById('vpTrainPanel').classList.contains('open')) {
+          const seq = _hackSeq.join(',');
+          if (seq === 'spd,spd,spd,int,spd') { st.energy = 100; _hackSeq = []; triggerAnim('evolve', 35); saveGame(); updateUI(); }
+          else if (seq === 'atk,int,int,int,int') { _hackSeq = []; rebornToEgg(); updateUI(); }
+        }
         return;
       }
       if (st.energy < 12) return;
