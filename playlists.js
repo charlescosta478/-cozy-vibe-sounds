@@ -86,21 +86,19 @@ const autoTracks = {
     "donkey_kong": {
       "day": [
         "wallpapers/donkey_kong/1b40166ac7545eb8e1bec8ecd7331906.jpg",
-        "wallpapers/donkey_kong/520ff93b9c69323c4038f1e28dd8e1c5.jpg",
         "wallpapers/donkey_kong/838a205caafdfcd995301418b8e46159.jpg",
         "wallpapers/donkey_kong/9995db6d9ca83634b68618436215dff8.jpg",
         "wallpapers/donkey_kong/ad5a70d7c4ddea025a55955c25d33f58.jpg",
-        "wallpapers/donkey_kong/d31f28df52f77bc7871eaf173c287073.jpg",
-        "wallpapers/donkey_kong/f960af15753a97cefd82944c958a9a57.jpg"
+        "wallpapers/donkey_kong/hhsdghjytriytiuytrdfvbcghjcgjnn.jpg",
+        "wallpapers/donkey_kong/iuytredxfckgmgnbfsmkhkhmn.jpg"
       ],
       "night": [
         "wallpapers/donkey_kong/1b40166ac7545eb8e1bec8ecd7331906.jpg",
-        "wallpapers/donkey_kong/520ff93b9c69323c4038f1e28dd8e1c5.jpg",
         "wallpapers/donkey_kong/838a205caafdfcd995301418b8e46159.jpg",
         "wallpapers/donkey_kong/9995db6d9ca83634b68618436215dff8.jpg",
         "wallpapers/donkey_kong/ad5a70d7c4ddea025a55955c25d33f58.jpg",
-        "wallpapers/donkey_kong/d31f28df52f77bc7871eaf173c287073.jpg",
-        "wallpapers/donkey_kong/f960af15753a97cefd82944c958a9a57.jpg"
+        "wallpapers/donkey_kong/hhsdghjytriytiuytrdfvbcghjcgjnn.jpg",
+        "wallpapers/donkey_kong/iuytredxfckgmgnbfsmkhkhmn.jpg"
       ]
     },
     "dragon_ball": {
