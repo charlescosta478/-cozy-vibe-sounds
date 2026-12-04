@@ -256,25 +256,6 @@
   @media (max-width: 760px) { .help-corner-btn { bottom: 66px !important; right: 114px !important; } }
 </style>
 <style>
-  .vpet-corner-btn { position: fixed; right: 206px; bottom: 16px; height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(15,23,42,0.52); color: #f8fafc; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; cursor: pointer; z-index: 30; backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0,0,0,0.35); transition: opacity 0.25s ease !important; }
-  body.idle-hide .vpet-corner-btn { opacity: 0 !important; pointer-events: none !important; transition: opacity 1.5s ease !important; }
-  #vpetModal.open { position: fixed !important; inset: auto !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: min(370px, 94vw) !important; z-index: 999 !important; background: rgba(11,16,26,0.97) !important; border: 1px solid rgba(255,255,255,0.22) !important; border-radius: 20px !important; padding: 14px !important; box-shadow: 0 24px 60px rgba(0,0,0,0.85) !important; display: flex !important; flex-direction: column !important; gap: 10px !important; }
-  .vp-top-actions { display: flex; align-items: center; gap: 6px; }
-  .vp-mini-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: #f8fafc; border-radius: 8px; padding: 3px 8px; font-size: 11px; cursor: pointer; }
-  .vp-screen-wrap { border-radius: 14px; overflow: hidden; border: 3px solid #334155; background: #9bbc0f; }
-  #vpetCanvas { width: 100%; height: 170px; display: block; image-rendering: pixelated; }
-  .vp-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11.5px; color: #cbd5e1; }
-  .vp-bar-box { background: rgba(255,255,255,0.06); padding: 5px 8px; border-radius: 8px; }
-  .vp-bar-fill { height: 5px; border-radius: 4px; background: #38bdf8; margin-top: 3px; transition: width 0.3s; }
-  .vp-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .vp-btn { background: rgba(30,41,59,0.85); border: 1px solid rgba(255,255,255,0.16); color: #f8fafc; border-radius: 10px; padding: 7px 4px; font-size: 11.5px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .vp-btn:hover { background: rgba(56,189,248,0.25); border-color: #38bdf8; }
-  .vp-subpanel { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 8px; font-size: 11.5px; color: #e2e8f0; display: none; }
-  .vp-subpanel.open { display: block; }
-  .vp-train-grid, .vp-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
-  .vp-stat-chip { background: rgba(15,23,42,0.7); border-radius: 6px; padding: 4px; font-size: 11px; }
-  @media (max-width: 760px) { .vpet-corner-btn { bottom: 66px !important; right: 202px !important; padding: 0 10px; } }
-</style><style>
   .vp-chart-wrap { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
   .vp-chart-sec h5 { margin: 0 0 4px 0; font-size: 11px; color: #38bdf8; text-transform: uppercase; }
   .vp-chart-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
@@ -285,7 +266,6 @@
   .vp-egg-btn:hover { background: rgba(56,189,248,0.28); }
 </style><style>
   @media (max-width: 760px) {
-    .vpet-corner-btn { right: 16px !important; bottom: 162px !important; padding: 0 13px !important; }
     .help-corner-btn { right: 16px !important; bottom: 114px !important; padding: 0 13px !important; }
     .contact-corner-btn { right: 16px !important; bottom: 66px !important; padding: 0 14px !important; }
   }
@@ -295,42 +275,7 @@
     background: radial-gradient(ellipse 58% 62% at 50% 50%, rgba(10, 15, 28, 0.28) 0%, rgba(10, 15, 28, 0.10) 52%, rgba(10, 15, 28, 0) 78%) !important;
   }
 </style>
-<style>
-  .vp-bubble { position: fixed; right: 206px; bottom: 62px; background: rgba(15,23,42,0.88); color: #f8fafc; border: 1px solid rgba(56,189,248,0.55); border-radius: 12px; padding: 4px 10px; font-size: 15px; line-height: 1.2; z-index: 31; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,0.45); white-space: nowrap; transition: opacity 0.25s ease !important; }
-  .vp-bubble::after { content: ""; position: absolute; bottom: -5px; right: 18px; border-width: 5px 5px 0; border-style: solid; border-color: rgba(56,189,248,0.55) transparent transparent; }
-  body.idle-hide .vp-bubble { opacity: 0 !important; transition: opacity 1.5s ease !important; }
-  @media (max-width: 760px) { .vp-bubble { right: 16px !important; bottom: 208px !important; } }
-</style><style>
-  .vp-bracket { display: grid; grid-template-columns: 1fr 0.85fr 1fr; gap: 6px; align-items: center; background: rgba(15,23,42,0.85); border: 1px solid rgba(56,189,248,0.28); border-radius: 12px; padding: 8px; }
-  .vp-col { display: flex; flex-direction: column; gap: 6px; }
-  .vp-match.active-match { border-color: #facc15 !important; box-shadow: 0 0 10px rgba(250,204,21,0.35); }
-  .vp-slot span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 74px; }
-  .vp-match { background: rgba(30,41,59,0.85); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 4px 6px; display: flex; flex-direction: column; gap: 3px; font-size: 10px; }
-  .vp-slot { display: flex; align-items: center; justify-content: space-between; gap: 4px; color: #e2e8f0; padding: 1px 3px; border-radius: 4px; }
-  .vp-slot.me { color: #38bdf8; font-weight: 700; }
-  .vp-slot.win { background: rgba(34,197,94,0.22); color: #86efac; font-weight: 700; }
-  .vp-slot.lose { opacity: 0.35; text-decoration: line-through; }
-  .vp-final-box { background: rgba(250,204,21,0.14); border: 1px solid rgba(250,204,21,0.5); border-radius: 10px; padding: 6px; text-align: center; font-size: 10.5px; color: #fef08a; }
-</style><style>
-  #vpetModal.open { width: min(330px, 92vw) !important; background: linear-gradient(145deg, #7f1d1d, #450a0a) !important; border: 4px solid #991b1b !important; border-radius: 26px !important; padding: 14px 16px 18px !important; box-shadow: 0 24px 60px rgba(0,0,0,0.88), inset 0 2px 6px rgba(255,255,255,0.25) !important; }
-  .dm-brand { display: flex; justify-content: space-between; align-items: center; color: #fde047; font-family: monospace; font-weight: 900; font-size: 12px; letter-spacing: 1px; text-shadow: 1px 1px 0 #000; }
-  .dm-cage { background: #1e293b; border: 4px solid #334155; border-radius: 14px; padding: 6px; box-shadow: inset 0 3px 10px rgba(0,0,0,0.7); }
-  .dm-icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 3px 0; }
-  .dm-ico { text-align: center; font-size: 15px; padding: 2px 0; border-radius: 6px; opacity: 0.28; cursor: pointer; transition: 0.15s; user-select: none; }
-  .dm-ico.sel { opacity: 1; background: rgba(15,56,15,0.22); transform: scale(1.12); }
-  .dm-ico.alert { opacity: 1; animation: dmBlink 0.8s infinite; }
-  @keyframes dmBlink { 50% { opacity: 0.25; } }
-  .dm-lcd { background: #9bbc0f; border: 3px solid #0f380f; border-radius: 6px; overflow: hidden; }
-  #vpetCanvas { width: 100%; height: 156px; display: block; image-rendering: pixelated; }
-  .dm-hw-btns { display: flex; justify-content: center; gap: 22px; margin-top: 6px; }
-  .dm-hw-btn { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #ca8a04; background: radial-gradient(circle at 35% 35%, #fef08a, #eab308); color: #422006; font-weight: 900; font-size: 15px; cursor: pointer; box-shadow: 0 4px 0 #854d0e, 0 6px 12px rgba(0,0,0,0.5); active: transform: translateY(2px); }
-  .dm-hw-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #854d0e; }
-</style><style>
-  #vpetModal.open { background: linear-gradient(145deg, #1e1b4b, #4c0519) !important; border: 4px solid #f59e0b !important; border-radius: 28px !important; box-shadow: 0 24px 60px rgba(0,0,0,0.9), inset 0 0 0 3px rgba(250,204,21,0.25) !important; }
-  .dm-brand { color: #fde047 !important; letter-spacing: 0.5px; }
-  .dm-cage { border-color: #b45309 !important; background: #0f172a !important; }
-  .dm-lcd { background: #a3e635 !important; border-color: #1a2e05 !important; }
-</style></head>
+</head>
 <body>
   <canvas id="atmosCanvas"></canvas>
   <div class="candle-overlay" id="candleOverlay"></div>
@@ -1379,8 +1324,5 @@ document.body.addEventListener('dblclick', (e) => { if (e.target.closest('.track
     document.body.appendChild(hBtn);
   })();
 </script>
-<script src="bandai_sprites.js"></script>
-<script src="sfx.js"></script>
-<script src="bandai_vpet.js"></script>
 </body>
 </html>
